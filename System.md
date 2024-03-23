@@ -1,9 +1,11 @@
 In the following sections, we will start it up and prepare the operating system for your MobyBolt.
 
 # Preparations
+
 This guide builds on the readily available personal computer. Although, using orchestrators such as Docker Swarm or Kubernetes, the same principles can be applied in a multihost environment, this scenario is considered out-of-scope.
 
 ## Hardware requirements
+
 You need the following hardware:
 - Personal Computer with x86_64/arm64 processor and with 8+ GB RAM
 - Internal storage: 2+ TB, an SSD is recommended
@@ -13,3 +15,13 @@ You need the following hardware:
 
 You might also want to get this optional hardware:
 - UPS (uninterruptible power supply)
+
+## Write down your passwords
+
+You will need several passwords, and it's easiest to write them all down in the beginning, instead of bumping into them throughout the guide. They should be unique and very secure, at least 12 characters in length. **Do not use uncommon special characters**, spaces, or quotes (‘ or “).
+
+[ A ] Master user password
+[ B ] Bitcoin RPC password
+[ C ] LND wallet password
+[ D ] BTC-RPC-Explorer password (optional)
+[ E ] ThunderHub password
