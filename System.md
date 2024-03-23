@@ -5,7 +5,7 @@ This guide builds on the readily available personal computer. Although, using or
 
 ## Hardware requirements
 You need the following hardware:
-- Personal Computer with x86_64/arm64 processor and with 8+ GB RAM is recommended
+- Personal Computer with x86_64/arm64 processor and with 8+ GB RAM
 - Internal storage: 2+ TB, an SSD is recommended
 - Pen drive: 4+ GB
 - Temporary monitor screen or television
