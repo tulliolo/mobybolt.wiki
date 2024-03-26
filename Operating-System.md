@@ -17,9 +17,9 @@ We use the latest stable [Debian](https://www.debian.org/) release (currently **
 
 From your regular PC, direct download Debian by going to the [official website](https://www.debian.org/) and clicking on the **[Download]** button.
 
-## Prepare the installation media on Linux
+## Prepare the installation media on Linux/MacOS
 
-If you are on a **Linux system**, you can open a terminal and point it to the directory where you downloaded the image (usually, `$HOME/Downloads`):
+Open a terminal and point it to the directory where you downloaded the image (usually, `$HOME/Downloads`):
 >```ShellSession
 ># cd $HOME/Downloads
 ># ls | grep debian
@@ -50,8 +50,9 @@ Remove the pen drive.
 
 ## Prepare the installation media on Windows
 
-To flash the operating system .iso to the pen drive, we will use the [Balena Etcher](https://www.balena.io/etcher/) application. Go to the website and [download](https://etcher.balena.io/#download-etcher) the correct binary according to your OS.
+To flash the operating system .iso to the pen drive, we will use the [Balena Etcher](https://www.balena.io/etcher/) application. Go to the website and [download](https://etcher.balena.io/#download-etcher) the installer for Windows.
 
+- Install the Balena Etcher
 - Start the Balena Etcher
 - Select "Flash from file" -> Select the Debian .iso file previously downloaded
 - Attach the pen drive
