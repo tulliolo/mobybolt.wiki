@@ -27,10 +27,9 @@ You might also want to get this optional hardware:
 You will need several passwords, and it's easiest to write them all down in the beginning, instead of bumping into them throughout the guide. They should be unique and very secure, at least 12 characters in length. **Do not use uncommon special characters**, spaces, or quotes (‘ or “).
 
 - [ A ] Master user password
-- [ B ] Bitcoin RPC password
-- [ C ] LND wallet password
-- [ D ] BTC-RPC-Explorer password (optional)
-- [ E ] ThunderHub password
+- [ B ] LND wallet password
+- [ C ] BTC-RPC-Explorer password (optional)
+- [ D ] ThunderHub password
 
 <p align="center">
   <img src="https://github.com/tulliolo/mobybolt/assets/23398432/4995b337-3afa-442e-94ac-f4ee093b4bd1" />
