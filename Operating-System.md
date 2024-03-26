@@ -11,14 +11,14 @@ From your regular PC, direct download Debian by going to the [official website](
 ### Prepare the installation media on Linux
 
 If you are on a **Linux system**, you can open a terminal and point it to the directory where you downloaded the image (usually, `$HOME/Downloads`):
->```terminal
+>```ShellSession
 >$ cd $HOME/Downloads
 >$ ls | grep debian
 >debian-12.5.0-amd64-netinst.iso
 >```
  
 Identify the USB flash drive by running the `sudo fdisk -l` command before and after inserting it (the output will be in the form **`/dev/sdX`**, where X may vary):
->```terminal
+>```ShellSession
 >$ sudo fdisk -l
 >...
 >Disk /dev/sdb: 14,51 GiB, 15581839360 bytes, 30433280 sectors
@@ -32,7 +32,7 @@ Identify the USB flash drive by running the `sudo fdisk -l` command before and a
 >```
 
 Create the USB bootable media:
->```terminal
+>```ShellSession
 >$ cp debian-12.5.0-amd64-netinst.iso /dev/sdX
 >$ sync
 >```
@@ -89,25 +89,22 @@ When the Debian menu appears, choose "**Install**" and proceed with the followin
 Once rebooted, log in as **root** and follow the next instructions.
 
 * Remove the **temp** user (do not worry about the "`userdel: temp mail spool (/var/mail/temp) not found`" message):
-  >```terminal
+  >```ShellSession
   >$ userdel -rf temp
   >```
 * Install **sudo**
-  >```terminal
+  >```ShellSession
   >$ apt install -y sudo
   >```
 * Create the **admin** user with your **Password [ A ]**:
-  >```terminal
+  >```ShellSession
   >$ adduser --comment "" admin
   >```
 * Add the **admin** user to some groups:
-  >```terminal
+  >```ShellSession
   >$ usermod -a -G adm,audio,cdrom,dip,floppy,netdev,plugdev,sudo,users,video admin
   >```
 * Logout:
-  >```terminal
+  >```ShellSession
   >$ logout
   >```
-
-
-
