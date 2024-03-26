@@ -1,5 +1,13 @@
 We configure the PC and install the Linux operating system.
 
+>## Table of contents
+>- [Which operating system to use?](#which-operating-system-to-use-)
+>- [Prepare the installation media](#prepare-the-installation-media)
+>  * [Prepare the installation media on Linux](#prepare-the-installation-media-on-linux)
+>  * [Prepare the installation media on Windows](#prepare-the-installation-media-on-windows)
+>- [Install Debian](#install-debian)
+>- [Configure the admin user](#configure-the-admin-user)
+
 # Which operating system to use?
 
 We use the latest stable [Debian](https://www.debian.org/) release (currently **Debian 12 - Bookworm**), without a graphical user interface. This provides the best stability for the PC and makes the initial setup a breeze.
