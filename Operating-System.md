@@ -131,3 +131,5 @@ To install and run Avahi, run the following command:
   >```ShellSession
   ># logout
   >```
+
+You can now disconnect the keyboard and monitor and continue the installation remotely.
