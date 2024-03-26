@@ -116,7 +116,13 @@ Once rebooted, log in as **root** and follow the next instructions.
 # Install Avahi
 Avahi is a system which facilitates service discovery on a local network via the mDNS/DNS-SD protocol suite. By installing avahi, the node will be reachable on the local network as "**mobybolt.local**", as well as with the IP address, which can then remain dynamic.
 
-* Logout:
+To install and run Avahi, run the following command:
+>```ShellSession
+>$ sudo apt install -y avahi-daemon
+>```
+
+
+Logout:
   >```ShellSession
   >$ logout
   >```
