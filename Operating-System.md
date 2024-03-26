@@ -90,12 +90,22 @@ When the Debian menu appears, choose "**Install**" and proceed with the followin
 10. In "**Software selection**", using the space bar deselect all desktop environments and select only the last two entries ("**SSH server**" and "**standard system utilities**"); then hit "**Continue**"
 11. In "**Finish the installation**", hit "**Continue**" to perform a **reboot** and remove the pen drive
 
+Once rebooted, log in as **root** and follow the next instructions.
+
 ![debian-install_animated](https://github.com/tulliolo/mobybolt/assets/23398432/f691d5f5-d3ae-4a74-9424-e45905bfd7b6)
+
+# Install Avahi
+
+Avahi is a system which facilitates service discovery on a local network via the mDNS/DNS-SD protocol suite. By installing avahi, the node will be reachable on the local network as "**mobybolt.local**", as well as with the IP address, which can then remain dynamic.
+
+To install and run Avahi, run the following command:
+>```ShellSession
+># sudo apt install -y avahi-daemon
+>```
 
 # Configure the admin user
 
-Once rebooted, log in as **root** and follow the next instructions.
-
+Run the following commands to remove the "temp" user, created during installation, and replace it with the "admin" user.
 * Remove the **temp** user (do not worry about the "`userdel: temp mail spool (/var/mail/temp) not found`" message):
   >```ShellSession
   ># userdel -rf temp
@@ -112,17 +122,7 @@ Once rebooted, log in as **root** and follow the next instructions.
   >```ShellSession
   ># usermod -a -G adm,audio,cdrom,dip,floppy,netdev,plugdev,sudo,users,video admin
   >```
-
-# Install Avahi
-Avahi is a system which facilitates service discovery on a local network via the mDNS/DNS-SD protocol suite. By installing avahi, the node will be reachable on the local network as "**mobybolt.local**", as well as with the IP address, which can then remain dynamic.
-
-To install and run Avahi, run the following command:
->```ShellSession
-># sudo apt install -y avahi-daemon
->```
-
-
-Logout:
+* Logout:
   >```ShellSession
   ># logout
   >```
