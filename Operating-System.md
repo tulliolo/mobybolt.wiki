@@ -3,7 +3,7 @@ We configure the PC and install the Linux operating system.
 >## Table of contents
 >- [Which operating system to use?](#which-operating-system-to-use-)
 >- [Prepare the installation media](#prepare-the-installation-media)
->   * [Prepare the installation media on Linux](#prepare-the-installation-media-on-linux)
+>   * [Prepare the installation media on Linux/MacOS](#prepare-the-installation-media-on-linux)
 >   * [Prepare the installation media on Windows](#prepare-the-installation-media-on-windows)
 >- [Install Debian](#install-debian)
 >- [Install Avahi](#install-avahi)
