@@ -101,7 +101,7 @@ Avahi is a system which facilitates service discovery on a local network via the
 
 To install and run Avahi, run the following command:
 >```ShellSession
-># sudo apt install -y avahi-daemon
+># apt install -y avahi-daemon
 >```
 
 # Configure the admin user
