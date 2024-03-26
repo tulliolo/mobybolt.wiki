@@ -37,6 +37,23 @@ Create the USB bootable media:
 >$ sync
 >```
 
+Remove the pendrive.
+
+### Prepare the installation media on Windows
+
+To flash the operating system .iso to the pen drive, we will use the [Balena Etcher](https://www.balena.io/etcher/) application. Go to the website and [download](https://etcher.balena.io/#download-etcher) the correct binary according to your OS.
+
+- Start the Balena Etcher
+- Select "Flash from file" -> Select the Debian .iso file previously downloaded
+- Attach the pendrive
+- Click on "Select target"
+- Select your pen drive unit
+- Click on "Flash!"
+
+Balena Etcher will now flash the operating system to your drive and validate it.
+
+>:heavy_check_mark: It should display a "Flash Complete!" message after
+
 ## Install Debian
 
 Plug the **pen drive** in the target MobyBolt Host, together with a **keyboard**, a **monitor** and a **ethernet wire**.
