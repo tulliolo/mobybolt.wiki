@@ -1,4 +1,8 @@
-We configure the PC and install the latest Debian operating system.
+We configure the PC and install the Linux operating system.
+
+## Which operating system to use?
+
+We use the latest stable [Debian](https://www.debian.org/) release (currently **Debian 12 - Bookwarm**), without a graphical user interface. This provides the best stability for the PC and makes the initial setup a breeze.
 
 ## Download Debian
 
