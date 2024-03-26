@@ -31,12 +31,11 @@ Identify the USB flash drive by running the `sudo fdisk -l` command before and a
 >...
 >```
 
-From your regular PC:
-
-* direct download Debian by going to the [official website](https://www.debian.org/) and clicking on the **[Download]** button;
-* flash the downloaded operating system **debian-x.y.z-amd64-netinst.iso** to the pen drive, using tools like [Balena Etcher](https://www.balena.io/etcher/), [command line](https://wiki.debian.org/DebianInstaller/CreateUSBMedia) or whatever...
-
-Remove the pen drive.
+Create the USB bootable media:
+>```terminal
+>$ cp debian-12.5.0-amd64-netinst.iso /dev/sdX
+>$ sync
+>```
 
 ## Install Debian
 
