@@ -5,14 +5,15 @@ This guide builds on the readily available personal computer. Although, using or
 # Hardware requirements
 
 You need the following hardware:
-- Personal Computer with x86_64 CPU and 8+ GB RAM
-- Internal storage: 2+ TB, an SSD is recommended
-- Pen drive: 4+ GB
-- Temporary monitor screen or television
-- Temporary keyboard USB/PS2
+- **Personal Computer** with x86_64 CPU and 8+ GB RAM
+- **Internal storage**: 2+ TB, an SSD is recommended
+- **Pen drive**: 4+ GB
+- **Temporary monitor** screen or television
+- **Temporary keyboard** USB/PS2
 
 You might also want to get this optional hardware:
-- UPS (uninterruptible power supply)
+- **Internal storage for OS**: 64+ GB, an SSD is recommended
+- **UPS** (uninterruptible power supply)
 
 # Write down your passwords
 
