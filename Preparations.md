@@ -1,8 +1,13 @@
-In the following sections, we will start it up and prepare the operating system for your MobyBolt.
+Let's get all the necessary hardware parts and prepare some passwords.
 
-This guide builds on the readily available personal computer. Although using orchestrators such as [Docker Swarm](https://docs.docker.com/engine/swarm/) or [Kubernetes](https://kubernetes.io/it/) the same principles can be applied in a multihost environment, this scenario is considered out-of-scope.
+>## Table of contents
+>- [Hardware requirements](#hardware-requirements)
+>- [Write down your passwords](#write-down-your-passwords)
+>- [Secure your home network and devices](#secure-your-home-network-and-devices)
 
 # Hardware requirements
+
+This guide builds on the readily available personal computer. Although using orchestrators such as [Docker Swarm](https://docs.docker.com/engine/swarm/) or [Kubernetes](https://kubernetes.io/it/) the same principles can be applied in a multihost environment, this scenario is considered out-of-scope.
 
 You need the following hardware:
 - **Personal Computer** with x86_64 CPU and 8+ GB RAM
