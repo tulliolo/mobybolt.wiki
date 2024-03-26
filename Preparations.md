@@ -28,3 +28,5 @@ You will need several passwords, and it's easiest to write them all down in the 
 <p align="center">
   <img src="https://github.com/tulliolo/mobybolt/assets/23398432/4995b337-3afa-442e-94ac-f4ee093b4bd1" />
 </p>
+
+If you need inspiration for creating your passwords: the [xkcd: Password Strength](https://xkcd.com/936/) comic is funny and contains a lot of truth. Store a copy of your passwords somewhere safe (preferably in an open-source password manager like [KeePassXC](https://keepassxc.org/)), or whatever password manager you're already using, and keep your original notes out of sight once your system is up and running.
