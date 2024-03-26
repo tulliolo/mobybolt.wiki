@@ -54,6 +54,8 @@ Balena Etcher will now flash the operating system to your drive and validate it.
 
 >:heavy_check_mark: It should display a "Flash Complete!" message after
 
+Remove the pen drive.
+
 ## Install Debian
 
 Plug the **pen drive** in the target MobyBolt Host, together with a **keyboard**, a **monitor** and a **ethernet wire**.
