@@ -20,14 +20,14 @@ From your regular PC, direct download Debian by going to the [official website](
 
 If you are on a **Linux system**, you can open a terminal and point it to the directory where you downloaded the image (usually, `$HOME/Downloads`):
 >```ShellSession
->$ cd $HOME/Downloads
->$ ls | grep debian
+># cd $HOME/Downloads
+># ls | grep debian
 >debian-12.5.0-amd64-netinst.iso
 >```
  
 Identify the USB flash drive by running the `sudo fdisk -l` command before and after inserting it (the output will be in the form **`/dev/sdX`**, where X may vary):
 >```ShellSession
->$ sudo fdisk -l
+># sudo fdisk -l
 >...
 >Disk /dev/sdb: 14,51 GiB, 15581839360 bytes, 30433280 sectors
 >Disk model: MyUSB Drive     
@@ -41,8 +41,8 @@ Identify the USB flash drive by running the `sudo fdisk -l` command before and a
 
 Create the USB bootable media:
 >```ShellSession
->$ cp debian-12.5.0-amd64-netinst.iso /dev/sdX
->$ sync
+># cp debian-12.5.0-amd64-netinst.iso /dev/sdX
+># sync
 >```
 
 Remove the pen drive.
@@ -81,7 +81,7 @@ When the Debian menu appears, choose "**Install**" and proceed with the followin
 > :warning: In this example we assume the Italian keyboard, but you should pick your own
 5. In "**Configure the network**", write "**mobybolt**" as the hostname and leave the domain name empty
 6. In "**Set up users and passwords**" write a simple root **password** and configure a username "**temp**" with a simple password
-> :bulb: You can safely choose a simple password for **root**, since we will disable root login in the following steps<br/>
+> :bulb: You can safely choose a simple password for **root**, since we will disable root login in the following steps<br/>#
 > :bulb: You can safely choose a simple password for **temp**, since this user will be replaced by the **admin** user (you can't use the username "admin" during installation)  
 7. In "**Partition disks**", pick "**Guided - use entire disk**", then select your main disk and choose "**All files in one partition**" as partitioning scheme; then hit "**Finish partitioning and write changes to disk**" and hit "**Yes**"
 8. In "**Configure the package manager**", hit "**No**"->"**Italy**"->"**deb.debian.org**" and leave the proxy information blank
@@ -98,19 +98,19 @@ Once rebooted, log in as **root** and follow the next instructions.
 
 * Remove the **temp** user (do not worry about the "`userdel: temp mail spool (/var/mail/temp) not found`" message):
   >```ShellSession
-  >$ userdel -rf temp
+  ># userdel -rf temp
   >```
 * Install **sudo**
   >```ShellSession
-  >$ apt install -y sudo
+  ># apt install -y sudo
   >```
 * Create the **admin** user with your **Password [ A ]**:
   >```ShellSession
-  >$ adduser --comment "" admin
+  ># adduser --comment "" admin
   >```
 * Add the **admin** user to some groups:
   >```ShellSession
-  >$ usermod -a -G adm,audio,cdrom,dip,floppy,netdev,plugdev,sudo,users,video admin
+  ># usermod -a -G adm,audio,cdrom,dip,floppy,netdev,plugdev,sudo,users,video admin
   >```
 
 # Install Avahi
@@ -118,11 +118,11 @@ Avahi is a system which facilitates service discovery on a local network via the
 
 To install and run Avahi, run the following command:
 >```ShellSession
->$ sudo apt install -y avahi-daemon
+># sudo apt install -y avahi-daemon
 >```
 
 
 Logout:
   >```ShellSession
-  >$ logout
+  ># logout
   >```
