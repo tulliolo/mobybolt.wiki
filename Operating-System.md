@@ -106,7 +106,6 @@ To install and run Avahi, run the following command:
 
 # Configure the admin user
 
-Run the following commands to remove the "temp" user, created during installation, and replace it with the "admin" user.
 * Remove the **temp** user (do not worry about the "`userdel: temp mail spool (/var/mail/temp) not found`" message):
   >```ShellSession
   ># userdel -rf temp
