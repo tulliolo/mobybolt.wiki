@@ -12,7 +12,7 @@ From your regular PC, direct download Debian by going to the [official website](
 
 If you are on a **Linux system**, you can open a terminal and point it to the directory where you downloaded the image (usually, `$HOME/Downloads`):
 >```terminal
->$ cd Downloads
+>$ cd $HOME/Downloads
 >$ ls | grep debian
 >debian-12.5.0-amd64-netinst.iso
 >```
