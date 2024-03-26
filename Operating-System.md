@@ -4,22 +4,20 @@ We configure the PC and install the Linux operating system.
 
 We use the latest stable [Debian](https://www.debian.org/) release (currently **Debian 12 - Bookworm**), without a graphical user interface. This provides the best stability for the PC and makes the initial setup a breeze.
 
-## Download Debian
+## Prepare the installation media
 
 From your regular PC, direct download Debian by going to the [official website](https://www.debian.org/) and clicking on the **[Download]** button.
 
-## Prepare the installation media
-
-From your regular PC, create a bootable USB drive from the downloaded image.
-
 ### Prepare the installation media on Linux
-If you are on a **Linux system**, you can open a terminal and point it to the directory where you downloaded the image:
+
+If you are on a **Linux system**, you can open a terminal and point it to the directory where you downloaded the image (usually, `$HOME/Downloads`):
 >```terminal
 >$ cd Downloads
 >$ ls | grep debian
 >debian-12.5.0-amd64-netinst.iso
->```
+```
  
+Identify the USB flash drive by running the `sudo fdisk -l` command before and after inserting it (the output will be in the form **`/dev/sdX`**, where "X" may vary)
 
 From your regular PC:
 
