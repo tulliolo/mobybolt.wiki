@@ -1,6 +1,6 @@
 In the following sections, we will start it up and prepare the operating system for your MobyBolt.
 
-This guide builds on the readily available personal computer. Although, using orchestrators such as Docker Swarm or Kubernetes, the same principles can be applied in a multihost environment, this scenario is considered out-of-scope.
+This guide builds on the readily available personal computer. Although, using orchestrators such as [Docker Swarm](https://docs.docker.com/engine/swarm/) or [Kubernetes](https://kubernetes.io/it/), the same principles can be applied in a multihost environment, this scenario is considered out-of-scope.
 
 # Hardware requirements
 
