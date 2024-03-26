@@ -1,14 +1,14 @@
 We configure the PC and install the Linux operating system.
 
-## Which operating system to use?
+# Which operating system to use?
 
 We use the latest stable [Debian](https://www.debian.org/) release (currently **Debian 12 - Bookworm**), without a graphical user interface. This provides the best stability for the PC and makes the initial setup a breeze.
 
-## Prepare the installation media
+# Prepare the installation media
 
 From your regular PC, direct download Debian by going to the [official website](https://www.debian.org/) and clicking on the **[Download]** button.
 
-### Prepare the installation media on Linux
+## Prepare the installation media on Linux
 
 If you are on a **Linux system**, you can open a terminal and point it to the directory where you downloaded the image (usually, `$HOME/Downloads`):
 >```ShellSession
@@ -39,7 +39,7 @@ Create the USB bootable media:
 
 Remove the pen drive.
 
-### Prepare the installation media on Windows
+## Prepare the installation media on Windows
 
 To flash the operating system .iso to the pen drive, we will use the [Balena Etcher](https://www.balena.io/etcher/) application. Go to the website and [download](https://etcher.balena.io/#download-etcher) the correct binary according to your OS.
 
@@ -56,7 +56,7 @@ Balena Etcher will now flash the operating system to your drive and validate it.
 
 Remove the pen drive.
 
-## Install Debian
+# Install Debian
 
 Plug the **pen drive** in the target MobyBolt Host, together with a **keyboard**, a **monitor** and a **ethernet wire**.
 
@@ -84,7 +84,7 @@ When the Debian menu appears, choose "**Install**" and proceed with the followin
 
 ![debian-install_animated](https://github.com/tulliolo/mobybolt/assets/23398432/f691d5f5-d3ae-4a74-9424-e45905bfd7b6)
 
-## Configure the admin user
+# Configure the admin user
 
 Once rebooted, log in as **root** and follow the next instructions.
 
