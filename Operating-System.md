@@ -21,14 +21,14 @@ From your regular PC, direct download Debian by going to the [official website](
 
 Open a terminal and point it to the directory where you downloaded the image (usually, `$HOME/Downloads`):
 >```ShellSession
-># cd $HOME/Downloads
-># ls | grep debian
+>$ cd $HOME/Downloads
+>$ ls | grep debian
 >debian-12.5.0-amd64-netinst.iso
 >```
  
 Identify the USB flash drive by running the `sudo fdisk -l` command before and after inserting it (the output will be in the form **`/dev/sdX`**, where X may vary):
 >```ShellSession
-># sudo fdisk -l
+>$ sudo fdisk -l
 >...
 >Disk /dev/sdb: 14,51 GiB, 15581839360 bytes, 30433280 sectors
 >Disk model: MyUSB Drive     
@@ -42,8 +42,8 @@ Identify the USB flash drive by running the `sudo fdisk -l` command before and a
 
 Create the USB bootable media:
 >```ShellSession
-># cp debian-12.5.0-amd64-netinst.iso /dev/sdX
-># sync
+>$ cp debian-12.5.0-amd64-netinst.iso /dev/sdX
+>$ sync
 >```
 
 Remove the pen drive.
