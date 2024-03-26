@@ -5,6 +5,7 @@
 2. ## MobyBolt
    1. ### Basic services
    2. ### Bitcoin
+   3. ### Lightning
 3. ## Bonus Guides
    1. ### System
       1. [Static IP](static-ip)
