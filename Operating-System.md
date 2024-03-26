@@ -97,7 +97,7 @@ Once rebooted, log in as **root** and follow the next instructions.
 
 # Install Avahi
 
-Avahi is a system which facilitates service discovery on a local network via the mDNS/DNS-SD protocol suite. By installing avahi, the node will be reachable on the local network as "**[mobybolt.local](ssh://mobybolt.local)**", as well as with the IP address, which can then stay dynamic.
+Avahi is a system which facilitates service discovery on a local network via the mDNS/DNS-SD protocol suite. By installing avahi, the node will be reachable on the local network as "**mobybolt.local**", as well as with the IP address, which can then stay dynamic.
 
 >:bulb: To check your current IP address, you can type the command **`ip address`** and look for an interface name like **`enp0s1`** (wired) or **`wlp2s0`** (wifi). You should then see a line similar to **`inet 192.168.X.Y`**, which is your IP address.
 >![ip_address](https://github.com/tulliolo/mobybolt/assets/23398432/8fab0d67-0385-4a6b-add8-40168b40d3f5)
