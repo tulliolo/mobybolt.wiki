@@ -79,7 +79,7 @@ When the Debian menu appears, choose "**Install**" and proceed with the followin
 8. In "**Configure the package manager**", hit "**No**"->"**Italy**"->"**deb.debian.org**" and leave the proxy information blank
 > :warning: In this example we assume the Italian location, but you should pick your own
 9. In "**Configuring popularity context**", hit "**No**"
-10. In "**Software selection**", using the space bar deselect all desktop environments and select only the last two entries ("**SSH server**" and "**standard system utilities**"; then hit "**Continue**"
+10. In "**Software selection**", using the space bar deselect all desktop environments and select only the last two entries ("**SSH server**" and "**standard system utilities**"); then hit "**Continue**"
 11. In "**Finish the installation**", hit "**Continue**" to perform a **reboot** and remove the pen drive
 
 ![debian-install_animated](https://github.com/tulliolo/mobybolt/assets/23398432/f691d5f5-d3ae-4a74-9424-e45905bfd7b6)
@@ -88,24 +88,24 @@ When the Debian menu appears, choose "**Install**" and proceed with the followin
 
 Once rebooted, log in as **root** and follow the next instructions.
 
-* Remove the **temp** user (do not worry about the "```userdel: temp mail spool (/var/mail/temp) not found```" message):
-  >```console
+* Remove the **temp** user (do not worry about the "`userdel: temp mail spool (/var/mail/temp) not found`" message):
+  >```terminal
   >$ userdel -rf temp
   >```
 * Install **sudo**
-  >```console
+  >```terminal
   >$ apt install -y sudo
   >```
 * Create the **admin** user with your **Password [ A ]**:
-  >```console
+  >```terminal
   >$ adduser --comment "" admin
   >```
 * Add the **admin** user to some groups:
-  >```console
+  >```terminal
   >$ usermod -a -G adm,audio,cdrom,dip,floppy,netdev,plugdev,sudo,users,video admin
   >```
 * Logout:
-  >```console
+  >```terminal
   >$ logout
   >```
 
