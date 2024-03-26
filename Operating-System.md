@@ -37,7 +37,7 @@ Create the USB bootable media:
 >$ sync
 >```
 
-Remove the pendrive.
+Remove the pen drive.
 
 ### Prepare the installation media on Windows
 
@@ -45,7 +45,7 @@ To flash the operating system .iso to the pen drive, we will use the [Balena Etc
 
 - Start the Balena Etcher
 - Select "Flash from file" -> Select the Debian .iso file previously downloaded
-- Attach the pendrive
+- Attach the pen drive
 - Click on "Select target"
 - Select your pen drive unit
 - Click on "Flash!"
