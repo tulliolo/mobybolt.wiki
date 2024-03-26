@@ -2,7 +2,7 @@ In the following sections, we will start it up and prepare the operating system 
 
 This guide builds on the readily available personal computer. Although, using orchestrators such as Docker Swarm or Kubernetes, the same principles can be applied in a multihost environment, this scenario is considered out-of-scope.
 
-## Hardware requirements
+# Hardware requirements
 
 You need the following hardware:
 - **Personal Computer** with x86_64 CPU and 8+ GB RAM
@@ -15,7 +15,7 @@ You might also want to get this optional hardware:
 - **Internal storage for OS**: 64+ GB, an SSD is recommended
 - **UPS** (uninterruptible power supply)
 
-## Write down your passwords
+# Write down your passwords
 
 You will need several passwords, and it's easiest to write them all down in the beginning, instead of bumping into them throughout the guide. They should be unique and very secure, at least 12 characters in length. **Do not use uncommon special characters**, spaces, or quotes (‘ or “).
 
