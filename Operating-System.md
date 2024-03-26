@@ -4,11 +4,11 @@ We configure the PC and install the Linux operating system.
 
 We use the latest stable [Debian](https://www.debian.org/) release (currently **Debian 12 - Bookworm**), without a graphical user interface. This provides the best stability for the PC and makes the initial setup a breeze.
 
-## Download Debian
+## Prepare the installation media
 
 From your regular PC:
 
-* direct download Debian by going to the official [website](https://www.debian.org/) and clicking on the **[Download]** button;
+* direct download Debian by going to the [official website](https://www.debian.org/) and clicking on the **[Download]** button;
 * flash the downloaded operating system **debian-x.y.z-amd64-netinst.iso** to the pen drive, using tools like [Balena Etcher](https://www.balena.io/etcher/), [command line](https://wiki.debian.org/DebianInstaller/CreateUSBMedia) or whatever...
 
 Remove the pen drive.
