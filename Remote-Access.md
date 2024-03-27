@@ -26,7 +26,7 @@ Now it's time to connect to the MobyBolt via Secure Shell (SSH) and get to work.
 >- hostname: mobybolt.local (or IP address)
 >- port: 22
 >- username: admin
->- password: password [ A ] 
+>- password: Password [ A ] 
 
 ## Access with Secure Shell in Linux/MacOS
 
