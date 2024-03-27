@@ -16,4 +16,17 @@ Your personal computer is starting and gets a new address from your home network
 
 - If the ping command fails or does not return anything, you need to manually look for your IP. This is a common challenge: just follow the method suggested [above](https://github.com/tulliolo/mobybolt/wiki/operating-system#install-avahi).
 
-You should now be able to reach your PC, either with the hostname **`mobybolt.local`** or an IP address like 192.168.X.Y.
+You should now be able to reach your PC, either with the hostname **`mobybolt.local`** or an IP address like **`192.168.X.Y`**.
+
+# Access with Secure Shell
+
+Now it's time to connect to the MobyBolt via Secure Shell (SSH) and get to work. For that, we need an SSH client.
+
+## Access with Secure Shell in Linux/MacOS
+
+Open a terminal and type:
+>```ShellSession
+>$ ssh admin@mobybolt.local
+>```
+
+Type **`yes`** when the security banner appears (only the first time) and then insert **`Password [A]`** when prompted. 
