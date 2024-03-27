@@ -41,7 +41,7 @@ Open a terminal and type:
 >$ ssh admin@mobybolt.local
 >```
 
-Type "**`yes`**" when the security banner appears (only the first time) and then insert **`Password [ A ]`** when prompted. 
+Type **`yes`** when the security banner appears (only the first time) and then insert **`Password [ A ]`** when prompted. 
 
 >:bulb: if you have problems logging in, you can try using the IP address in the form `192.168.X.Y`, instead of `mobybolt.local`, for example:
 >```ShellSession
