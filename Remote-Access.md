@@ -41,5 +41,5 @@ Type "**`yes`**" when the security banner appears (only the first time) and then
 Download and install [Putty](https://www.putty.org/).
 
 Start Putty. To the left tree, select "`Session`" and type the following values in the boxes to the right:
-- **"`Hostname (or IP Address)`"**: "`admin@mobybolt.local`" (or the IP Address in the form "`admin@192.168.X.Y`")
-- **`Port`**: 22
+- "**`Hostname (or IP Address)`**": "`admin@mobybolt.local`" (or the IP Address in the form "`admin@192.168.X.Y`")
+- "**`Port`**": 22
