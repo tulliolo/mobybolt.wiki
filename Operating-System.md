@@ -4,7 +4,7 @@ We configure the PC and install the Linux operating system.
 >- [Which operating system to use?](#which-operating-system-to-use-)
 >- [Prepare the installation media](#prepare-the-installation-media)
 >   * [Prepare the installation media on Linux](#prepare-the-installation-media-on-linux)
->   * [Prepare the installation media on Windows](#prepare-the-installation-media-on-windows)
+>   * [Prepare the installation media on Windows/MacOS](#prepare-the-installation-media-on-windowsmacos)
 >- [Install Debian](#install-debian)
 >- [Install Avahi](#install-avahi)
 >- [Configure the admin user](#configure-the-admin-user)
@@ -48,9 +48,9 @@ Create the USB bootable media:
 
 Remove the pen drive.
 
-## Prepare the installation media on Windows
+## Prepare the installation media on Windows/MacOS
 
-To flash the operating system .iso to the pen drive, we will use the [Balena Etcher](https://www.balena.io/etcher/) application. Go to the website and [download](https://etcher.balena.io/#download-etcher) the installer for Windows.
+To flash the operating system .iso to the pen drive, we will use the [Balena Etcher](https://www.balena.io/etcher/) application. Go to the website and [download](https://etcher.balena.io/#download-etcher) the installer for your OS.
 
 - Install the Balena Etcher
 - Start the Balena Etcher
