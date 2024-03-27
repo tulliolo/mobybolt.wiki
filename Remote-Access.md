@@ -1,5 +1,11 @@
 We connect to your MobyBolt PC by using the Secure Shell.
 
+>## Table of contents
+>- [Find your PC](#find-your-pc)
+>- [Access with Secure Shell](#access-with-secure-shell)
+>  * [Access with Secure Shell in Linux/MacOS](#access-with-secure-shell-in-linux-macos)
+>  * [Access with Secure Shell in Windows](#access-with-secure-shell-in-windows)
+
 # Find your PC
 
 Your personal computer is starting and gets a new address from your home network. Give it a few minutes to come to life.
