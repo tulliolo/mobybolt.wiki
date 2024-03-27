@@ -3,7 +3,7 @@ We configure the PC and install the Linux operating system.
 >## Table of contents
 >- [Which operating system to use?](#which-operating-system-to-use-)
 >- [Prepare the installation media](#prepare-the-installation-media)
->   * [Prepare the installation media on Linux/MacOS](#prepare-the-installation-media-on-linuxmacos)
+>   * [Prepare the installation media on Linux/MacOS](#prepare-the-installation-media-on-linux)
 >   * [Prepare the installation media on Windows](#prepare-the-installation-media-on-windows)
 >- [Install Debian](#install-debian)
 >- [Install Avahi](#install-avahi)
@@ -17,7 +17,7 @@ We use the latest stable [Debian](https://www.debian.org/) release (currently **
 
 From your regular PC, direct download Debian by going to the [official website](https://www.debian.org/) and clicking on the **[Download]** button.
 
-## Prepare the installation media on Linux/MacOS
+## Prepare the installation media on Linux
 
 Open a terminal and point it to the directory where you downloaded the image (usually, `$HOME/Downloads`):
 >```ShellSession
