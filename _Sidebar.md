@@ -5,6 +5,7 @@
    3. [Remote Access](remote-access) 
 2. ## MobyBolt
    1. ### Basic services
+      1. [Reverse Proxy (nginx)](reverse-proxy-nginx)
    2. ### Bitcoin
    3. ### Lightning
 3. ## Bonus Guides
