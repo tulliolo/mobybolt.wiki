@@ -6,7 +6,7 @@ Your personal computer is starting and gets a new address from your home network
 
 - On your regular computer, open the Terminal (also known as "command line"). Here are a few links with additional details how to do that for [Windows](https://www.computerhope.com/issues/chusedos.htm), [MacOS](https://macpaw.com/how-to/use-terminal-on-mac) and [Linux](https://www.howtogeek.com/140679/beginner-geek-how-to-start-using-the-linux-terminal/).
 
-- Try to ping the MobyBolt PC using the hostname `mobybolt.local` you configured [above](https://github.com/tulliolo/mobybolt/wiki/operating-system#install-debian). Press Ctrl-C to interrupt.
+- Try to ping the MobyBolt PC using the hostname **`mobybolt.local`** you configured [above](https://github.com/tulliolo/mobybolt/wiki/operating-system#install-debian). Press Ctrl-C to interrupt.
   >```ShellSession
   >$ ping mobybolt.local
   > PING mobybolt.local (192.168.122.106) 56(84) bytes of data.
@@ -34,12 +34,16 @@ Open a terminal and type:
 >$ ssh admin@192.168.122.106
 >```
 
-Type "**`yes`**" when the security banner appears (only the first time) and then insert **`Password [A]`** when prompted. 
+Type "**`yes`**" when the security banner appears (only the first time) and then insert **`Password [ A ]`** when prompted. 
 
 ## Access with Secure Shell in Windows
 
 Download and install [Putty](https://www.putty.org/).
 
-Start Putty. To the left tree, select `Session` and type the following values in the boxes to the right:
+Start Putty. 
+
+To the left tree, select `Session` and type the following values in the boxes to the right:
 - **`Hostname (or IP Address)`**: `admin@mobybolt.local` (or the IP Address in the form `admin@192.168.X.Y`)
 - **`Port`**: 22
+
+Press the button **`OPEN`**. When a `PuTTy security alert` banner appears, press the **`Accept`** button and finally type your **`Password [ A ]`**  
