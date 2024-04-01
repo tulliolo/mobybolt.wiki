@@ -79,6 +79,11 @@ Type **`yes`** when the security banner appears (only the first time) and then i
 >> Last login: Mon Apr  1 16:45:21 2024 from 192.168.122.1
 >```
 
+You can exit your session at any time by:
+>```ShellSession
+>$ exit
+>```
+
 ## Access with Secure Shell in Windows
 
 Download and install [Putty](https://www.putty.org/).
