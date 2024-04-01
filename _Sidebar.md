@@ -2,7 +2,8 @@
 1. ## System
    1. [Preparations](preparations)
    2. [Operating System](operating-system)
-   3. [Remote Access](remote-access) 
+   3. [Remote Access](remote-access)
+   4. [Configuration](configuration) 
 2. ## MobyBolt
    1. ### Basic services
       1. [Reverse Proxy (nginx)](reverse-proxy-nginx)
