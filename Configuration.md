@@ -19,3 +19,7 @@ We will disable root access for security reasons.
   >> PermitRootLogin no
   >> # the setting of "PermitRootLogin prohibit-password".
   >```
+- Restart the sshd service
+  >```ShellSession
+  >$ sudo systemctl restart sshd
+  >```
