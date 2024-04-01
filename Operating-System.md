@@ -82,8 +82,8 @@ When the Debian menu appears, choose **`Install`** and proceed with the followin
 4. In **`Configure the keyboard`**, pick **`Italian`**
 > :warning: In this example we assume the Italian keyboard, but you should pick your own
 5. In **`Configure the network`**, write **`mobybolt`** as the hostname and leave the domain name empty
-6. In **`Set up users and passwords`** write a simple root **password** and configure a username **`temp`** with a simple password
-> :bulb: You can safely choose a simple password for **root**, since we will disable root login in the following steps<br/>#
+6. In **`Set up users and passwords`** write a simple root password and configure a username **`temp`** with a simple password
+> :bulb: You can safely choose a simple password for **root**, since we will disable root login in the following steps<br/>
 > :bulb: You can safely choose a simple password for **temp**, since this user will be replaced by the **admin** user (you can't use the username "admin" during installation)  
 7. In **`Partition disks`**, pick **`Guided - use entire disk`**, then select your main disk and choose **`All files in one partition`** as partitioning scheme; then hit **`Finish partitioning and write changes to disk`** and hit **`Yes`**
 8. In **`Configure the package manager`**, hit **`No->Italy->deb.debian.org`** and leave the proxy information blank
