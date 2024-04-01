@@ -118,7 +118,7 @@ To install and run Avahi, run the following command:
   >```
 * Install **sudo**
   >```ShellSession
-  >$ apt install -y sudo
+  >$ apt install -y sudo vim
   >```
 * Create the **admin** user with your **Password [ A ]**:
   >```ShellSession
