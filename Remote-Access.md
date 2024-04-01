@@ -61,6 +61,22 @@ Type **`yes`** when the security banner appears (only the first time) and then i
 >:bulb: if you have problems logging in, you can try using the IP address in the form `192.168.X.Y`, instead of `mobybolt.local`, for example:
 >```ShellSession
 >$ ssh admin@192.168.122.58
+>> The authenticity of host '192.168.122.58 (192.168.122.58)' can't be established.
+>> ED25519 key fingerprint is SHA256:RbaJtfc7Xl0OM7VIDZj8WfvT8HhzRyRWK1pbs5BJp+M.
+>> This host key is known by the following other names/addresses:
+>>     ~/.ssh/known_hosts:8: mobybolt.local
+>> Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+>> Warning: Permanently added '192.168.122.58' (ED25519) to the list of known hosts.
+>> admin@192.168.122.58's password: 
+>> Linux mobybolt 6.1.0-18-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.76-1 (2024-02-01) x86_64
+>>
+>> The programs included with the Debian GNU/Linux system are free software;
+>> the exact distribution terms for each program are described in the
+>> individual files in /usr/share/doc/*/copyright.
+>>
+>> Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+>> permitted by applicable law.
+>> Last login: Mon Apr  1 16:45:21 2024 from 192.168.122.1
 >```
 
 ## Access with Secure Shell in Windows
