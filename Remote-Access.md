@@ -5,6 +5,7 @@ We connect to your MobyBolt PC by using the Secure Shell.
 >- [Access with Secure Shell](#access-with-secure-shell)
 >   * [Access with Secure Shell in Linux/MacOS](#access-with-secure-shell-in-linux-macos)
 >   * [Access with Secure Shell in Windows](#access-with-secure-shell-in-windows)
+>   * [Exit from Secure Shell](#exit-from-secure-shell)
 
 # Find your PC
 
