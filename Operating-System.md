@@ -1,161 +1,61 @@
-We configure the PC and install the Linux operating system.
+We connect to your MobyBolt PC by using the Secure Shell.
 
 >## Table of contents
->- [Which operating system to use?](#which-operating-system-to-use-)
->- [Prepare the installation media](#prepare-the-installation-media)
->   * [Prepare the installation media on Linux](#prepare-the-installation-media-on-linux)
->   * [Prepare the installation media on Windows/MacOS](#prepare-the-installation-media-on-windowsmacos)
->- [Install Debian](#install-debian)
->- [Install Avahi](#install-avahi)
->- [Configure the admin user](#configure-the-admin-user)
+>- [Find your PC](#find-your-pc)
+>- [Access with Secure Shell](#access-with-secure-shell)
+>   * [Access with Secure Shell in Linux/MacOS](#access-with-secure-shell-in-linux-macos)
+>   * [Access with Secure Shell in Windows](#access-with-secure-shell-in-windows)
 
-# Which operating system to use?
+# Find your PC
 
-We use the latest stable [Debian](https://www.debian.org/) release (currently **Debian 12 - Bookworm**), without a graphical user interface. This provides the best stability for the PC and makes the initial setup a breeze.
+Your personal computer is starting and gets a new address from your home network. Give it a few minutes to come to life.
 
-# Prepare the installation media
+- On your regular computer, open the Terminal (also known as "command line"). Here are a few links with additional details how to do that for [Windows](https://www.computerhope.com/issues/chusedos.htm), [MacOS](https://macpaw.com/how-to/use-terminal-on-mac) and [Linux](https://www.howtogeek.com/140679/beginner-geek-how-to-start-using-the-linux-terminal/).
 
-From your regular PC, direct download Debian by going to the [official website](https://www.debian.org/) and clicking on the **[Download]** button.
-
-## Prepare the installation media on Linux
-
-Open a terminal and point it to the directory where you downloaded the image (usually, `$HOME/Downloads`):
->```ShellSession
->$ cd $HOME/Downloads
->$ ls | grep debian
->> debian-12.5.0-amd64-netinst.iso
->```
- 
-Identify the USB flash drive by running the `sudo fdisk -l` command before and after inserting it (the output will be in the form **`/dev/sdX`**, where X may vary):
->```ShellSession
->$ sudo fdisk -l
->...
->> Disk /dev/sdb: 14,51 GiB, 15581839360 bytes, 30433280 sectors
->> Disk model: MyUSB Drive     
->> Units: sectors of 1 * 512 = 512 bytes
->> Sector size (logical/physical): 512 bytes / 512 bytes
->> I/O size (minimum/optimal): 512 bytes / 512 bytes
->> Disklabel type: dos
->> Disk identifier: 0x1a92d911
->...
->```
-
-Create the USB bootable media:
->```ShellSession
->$ cp debian-12.5.0-amd64-netinst.iso /dev/sdX
->$ sync
->```
-
-Remove the pen drive.
-
-## Prepare the installation media on Windows/MacOS
-
-To flash the operating system .iso to the pen drive, we will use the [Balena Etcher](https://www.balena.io/etcher/) application. Go to the website and [download](https://etcher.balena.io/#download-etcher) the installer for your OS.
-
-- Install the Balena Etcher
-- Start the Balena Etcher
-- Select "Flash from file" -> Select the Debian .iso file previously downloaded
-- Attach the pen drive
-- Click on "Select target"
-- Select your pen drive unit
-- Click on "Flash!"
-
-Balena Etcher will now flash the operating system to your drive and validate it.
-
->:heavy_check_mark: It should display a "Flash Complete!" message after
-
-Remove the pen drive.
-
-# Install Debian
-
-Plug the **pen drive** in the target MobyBolt Host, together with a **keyboard**, a **monitor** and a **ethernet wire**.
-
->:warning: A wired connection is recommended, but if you prefer you can configure wifi during installation
-
-Turn on the PC and press the key quickly to **enter to BIOS setup** or directly to the **boot menu** to select the **pen drive as the 1st boot priority device** (normally, F9, Esc, F12, or Supr keys). Save and exit.
-
-When the Debian menu appears, choose **`Install`** and proceed with the following steps:
-1. In **`Select a language`**, pick **`English`**
-2. In **`Select your location`**, pick **`Other->Europe->Italy`**
-> :warning: In this example we assume the Italian location, but you should pick your own
-3. In **`Configure locales`**, pick **`United States`**
-4. In **`Configure the keyboard`**, pick **`Italian`**
-> :warning: In this example we assume the Italian keyboard, but you should pick your own
-5. In **`Configure the network`**, write **`mobybolt`** as the hostname and leave the domain name empty
-6. In **`Set up users and passwords`** write a simple root password and configure a username **`temp`** with a simple password
-> :bulb: You can safely choose a simple password for **root**, since we will disable root login in the following steps<br/>
-> :bulb: You can safely choose a simple password for **temp**, since this user will be replaced by the **admin** user (you can't use the username "admin" during installation)  
-7. In **`Partition disks`**, pick **`Guided - use entire disk`**, then select your main disk and choose **`All files in one partition`** as partitioning scheme; then hit **`Finish partitioning and write changes to disk`** and hit **`Yes`**
-8. In **`Configure the package manager`**, hit **`No->Italy->deb.debian.org`** and leave the proxy information blank
-> :warning: In this example we assume the Italian location, but you should pick your own
-9. In **`Configuring popularity context`**, hit **`No`**
-10. In **`Software selection`**, using the space bar deselect all desktop environments and select only the last two entries (**`SSH server`** and **`standard system utilities`**); then hit **`Continue`**
-11. In **`Finish the installation`**, hit **`Continue`** to perform a **reboot** and remove the pen drive
-
-![debian-install_animated](https://github.com/tulliolo/mobybolt/assets/23398432/f691d5f5-d3ae-4a74-9424-e45905bfd7b6)
-
-Once rebooted, log in as **root** and follow the next instructions.
-
-# Install Avahi
-
-Avahi is a system which facilitates service discovery on a local network via the mDNS/DNS-SD protocol suite. By installing avahi, the node will be reachable on the local network as **`mobybolt.local`**, as well as with the IP address, which can then stay dynamic.
-
->:bulb: To check your current IP address, you can type the command **`ip addr`** and look for an interface name like **`enp0s1`** (wired) or **`wlp2s0`** (wifi). You should then see a line similar to **`inet 192.168.X.Y`**, which is your IP address.
->
->In the following **example** we detect the IP 192.168.122.58 associated with the wired interface enp1s0:
->```ShellSession
->$ ip addr
->> 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
->>     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
->>     inet 127.0.0.1/8 scope host lo
->>        valid_lft forever preferred_lft forever
->>     inet6 ::1/128 scope host noprefixroute 
->>        valid_lft forever preferred_lft forever
->> 2: enp1s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
->>     link/ether 52:54:00:e6:0a:2f brd ff:ff:ff:ff:ff:ff
->>     inet 192.168.122.58/24 brd 192.168.122.255 scope global dynamic enp1s0
->>        valid_lft 3335sec preferred_lft 3335sec
->>     inet6 fe80::5054:ff:fee6:a2f/64 scope link 
->>        valid_lft forever preferred_lft forever
->```
-
-To install and run Avahi, run the following command:
->```ShellSession
->$ apt install -y avahi-daemon
->```
-
-# Configure the admin user
-
-* Remove the **temp** user (do not worry about the "`userdel: temp mail spool (/var/mail/temp) not found`" message):
+- Try to ping the MobyBolt PC using the hostname **`mobybolt.local`** you configured [above](https://github.com/tulliolo/mobybolt/wiki/operating-system#install-avahi). Press Ctrl-C to interrupt.
   >```ShellSession
-  >$ userdel -rf temp
-  >> userdel: temp mail spool (/var/mail/temp) not found
-  >```
-* Install **sudo**
-  >```ShellSession
-  >$ apt install -y sudo vim
-  >```
-* Create the **admin** user with your **Password [ A ]**:
-  >```ShellSession
-  >$ adduser --comment "" admin
-  >> Adding user `admin' ...
-  >> Adding new group `admin' (1000) ...
-  >> Adding new user `admin' (1000) with group `admin (1000)' ...
-  >> Creating home directory `/home/admin' ...
-  >> Copying files from `/etc/skel' ...
-  >> New password: 
-  >> Retype new password: 
-  >> passwd: password updated successfully
-  >> Adding new user `admin' to supplemental / extra groups `users' ...
-  >> Adding user `admin' to group `users' ...
-  >```
-* Add the **admin** user to some groups:
-  >```ShellSession
-  >$ usermod -a -G adm,audio,cdrom,dip,floppy,netdev,plugdev,sudo,users,video admin
-  >```
-* Logout:
-  >```ShellSession
-  >$ logout
+  >$ ping mobybolt.local
+  >> PING mobybolt.local (192.168.122.58) 56(84) bytes of data.
+  >> 64 bytes from 192.168.122.58 (192.168.122.58): icmp_seq=1 ttl=64 time=88.1 ms
+  >> 64 bytes from 192.168.122.58 (192.168.122.58): icmp_seq=2 ttl=64 time=61.5 ms
   >```
 
-You can now disconnect the keyboard and monitor and continue the installation remotely.
+- If the ping command fails or does not return anything, you need to manually look for your IP. This is a common challenge: just follow the method suggested [above](https://github.com/tulliolo/mobybolt/wiki/operating-system#install-avahi).
+
+You should now be able to reach your PC, either with the hostname **`mobybolt.local`** or an IP address like **`192.168.X.Y`**.
+
+# Access with Secure Shell
+
+Now it's time to connect to the MobyBolt via Secure Shell (SSH) and get to work. For that, we need an SSH client.
+
+>ℹ️ Note, connection details:
+>- hostname: mobybolt.local (or IP address)
+>- port: 22
+>- username: admin
+>- password: Password [ A ] 
+
+## Access with Secure Shell in Linux/MacOS
+
+Open a terminal and type:
+>```ShellSession
+>$ ssh admin@mobybolt.local
+>```
+
+Type **`yes`** when the security banner appears (only the first time) and then insert **`Password [ A ]`** when prompted. 
+
+>:bulb: if you have problems logging in, you can try using the IP address in the form `192.168.X.Y`, instead of `mobybolt.local`, for example:
+>```ShellSession
+>$ ssh admin@192.168.122.58
+>```
+
+## Access with Secure Shell in Windows
+
+Download and install [Putty](https://www.putty.org/).
+
+Start Putty. 
+
+To the left tree, select `Session` and type the following values in the boxes to the right:
+- **`Hostname (or IP Address)`**: `admin@mobybolt.local` (or the IP Address in the form `admin@192.168.X.Y`)
+- **`Port`**: 22
+
+Press the button **`OPEN`**. When a `PuTTy security alert` banner appears, press the **`Accept`** button and finally type your **`Password [ A ]`**  
