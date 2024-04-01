@@ -60,3 +60,7 @@ It is important to keep the system up-to-date with security patches and applicat
 >```
 
 >:bulb: Do this regularly every few months to get security-related updates.
+
+# Firewall
+
+You don't need to set up a firewall for applications running under Docker, as Docker will directly manipulate [iptables](https://www.digitalocean.com/community/tutorials/iptables-essentials-common-firewall-rules-and-commands) rules to provide network isolation.
