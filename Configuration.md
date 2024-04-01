@@ -13,3 +13,9 @@ We will disable root access for security reasons.
   >$ sudo sed -i 's/^#PermitRootLogin .*$/PermitRootLogin no/' /etc/ssh/sshd_config
   >> [sudo] password for admin:
   >```
+- Verify the configuration (the output should look like below):
+  >```ShellSession
+  >$ cat /etc/ssh/sshd_config | grep PermitRootLogin
+  >> PermitRootLogin no
+  >> # the setting of "PermitRootLogin prohibit-password".
+  >```
