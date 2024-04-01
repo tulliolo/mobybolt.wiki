@@ -52,7 +52,7 @@ You can start to access MobyBolt without a password by following the [SSH keys b
 
 # Docker
 
-It's finally time to install and configure Docker.
+It's finally time to install and configure [Docker](https://docs.docker.com/get-started/overview/).
 
 ## Overview
 
