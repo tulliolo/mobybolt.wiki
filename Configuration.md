@@ -5,3 +5,11 @@ From now on, all operations will be performed by [connecting in ssh](remote-acce
 # Disable root access
 
 We will disable root access for security reasons.
+
+## Disable Secure Shell root access
+
+- Type the following command:
+  >```ShellSession
+  >$ sudo sed -i 's/^#PermitRootLogin .*$/PermitRootLogin no/' /etc/ssh/sshd_config
+  >> [sudo] password for admin:
+  >```
