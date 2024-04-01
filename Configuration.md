@@ -66,3 +66,5 @@ It is important to keep the system up-to-date with security patches and applicat
 You don't need to set up a firewall for applications running under Docker, as [Docker will directly manipulate iptables](https://docs.docker.com/network/packet-filtering-firewalls/) rules to provide network isolation.
 
 However, it can be useful to integrate these rules to also manage the services that we have installed at the host level: `ssh` and `avahi`.
+
+With the next configurations, we'll put in rules to close all host-level ports except those used by ssh, avahi, and Docker applications. These configurations will work in any case, with or without Docker running.
