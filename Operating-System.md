@@ -23,20 +23,20 @@ Open a terminal and point it to the directory where you downloaded the image (us
 >```ShellSession
 >$ cd $HOME/Downloads
 >$ ls | grep debian
->>debian-12.5.0-amd64-netinst.iso
+>> debian-12.5.0-amd64-netinst.iso
 >```
  
 Identify the USB flash drive by running the `sudo fdisk -l` command before and after inserting it (the output will be in the form **`/dev/sdX`**, where X may vary):
 >```ShellSession
 >$ sudo fdisk -l
 >...
->>Disk /dev/sdb: 14,51 GiB, 15581839360 bytes, 30433280 sectors
->>Disk model: MyUSB Drive     
->>Units: sectors of 1 * 512 = 512 bytes
->>Sector size (logical/physical): 512 bytes / 512 bytes
->>I/O size (minimum/optimal): 512 bytes / 512 bytes
->>Disklabel type: dos
->>Disk identifier: 0x1a92d911
+>> Disk /dev/sdb: 14,51 GiB, 15581839360 bytes, 30433280 sectors
+>> Disk model: MyUSB Drive     
+>> Units: sectors of 1 * 512 = 512 bytes
+>> Sector size (logical/physical): 512 bytes / 512 bytes
+>> I/O size (minimum/optimal): 512 bytes / 512 bytes
+>> Disklabel type: dos
+>> Disk identifier: 0x1a92d911
 >...
 >```
 
@@ -114,7 +114,7 @@ To install and run Avahi, run the following command:
 * Remove the **temp** user (do not worry about the "`userdel: temp mail spool (/var/mail/temp) not found`" message):
   >```ShellSession
   >$ userdel -rf temp
-  >>userdel: temp mail spool (/var/mail/temp) not found
+  >> userdel: temp mail spool (/var/mail/temp) not found
   >```
 * Install **sudo**
   >```ShellSession
