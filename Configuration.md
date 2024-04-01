@@ -23,3 +23,12 @@ We will disable root access for security reasons.
   >```ShellSession
   >$ sudo systemctl restart sshd
   >```
+
+## Disable root password
+
+- Type the following command:
+  >```ShellSession
+  >$ sudo passwd -l root
+  >>passwd: password changed.
+  >```
+- Try to become root using the root password defined during [installation](operating-system#install-debian) (you shouldn't be able to do this):
