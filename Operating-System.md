@@ -102,7 +102,7 @@ Avahi is a system which facilitates service discovery on a local network via the
 
 >:bulb: To check your current IP address, you can type the command **`ip addr`** and look for an interface name like **`enp0s1`** (wired) or **`wlp2s0`** (wifi). You should then see a line similar to **`inet 192.168.X.Y`**, which is your IP address.
 >
->Here is an **example** output:
+>in the following **example** we detect the IP 192.168.122.58 associated with the wired interface enp1s0:
 >```ShellSession
 >$ ip addr
 >> 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
