@@ -46,11 +46,11 @@ Open a terminal and type:
 >> Warning: Permanently added 'mobybolt.local' (ED25519) to the list of known hosts.
 >> admin@mobybolt.local's password: 
 >> Linux mobybolt 6.1.0-18-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.76-1 (2024-02-01) x86_64
-
+>>
 >> The programs included with the Debian GNU/Linux system are free software;
 >> the exact distribution terms for each program are described in the
 >> individual files in /usr/share/doc/*/copyright.
-
+>>
 >> Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
 >> permitted by applicable law.
 >> Last login: Mon Apr  1 12:10:27 2024 from 192.168.122.1
