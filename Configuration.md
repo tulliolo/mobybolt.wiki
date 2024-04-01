@@ -2,6 +2,13 @@ You are now on the command line of your own Bitcoin node. Let's start with the c
 
 From now on, all operations will be performed by [connecting in ssh](remote-access#access-with-secure-shell) as `admin` user.
 
+>## Table of contents
+>- [Disable root access](#disable-root-access)
+>  * [Disable Secure Shell root access](#disable-secure-shell-root-access)
+>  * [Disable root password](#disable-root-password)
+>- [Login with SSH keys (optional)](#login-with-ssh-keys--optional-)
+>- [System update](#system-update)
+
 # Disable root access
 
 We will disable root access for security reasons.
