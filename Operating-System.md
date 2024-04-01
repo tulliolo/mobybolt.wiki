@@ -114,6 +114,7 @@ To install and run Avahi, run the following command:
 * Remove the **temp** user (do not worry about the "`userdel: temp mail spool (/var/mail/temp) not found`" message):
   >```ShellSession
   >$ userdel -rf temp
+  >>userdel: temp mail spool (/var/mail/temp) not found
   >```
 * Install **sudo**
   >```ShellSession
