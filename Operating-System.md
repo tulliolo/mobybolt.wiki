@@ -104,8 +104,6 @@ Avahi is a system which facilitates service discovery on a local network via the
 >
 >![ip_address](https://github.com/tulliolo/mobybolt/assets/23398432/8fab0d67-0385-4a6b-add8-40168b40d3f5)
 
->:warning: The configuration of a [static IP](static-ip) is only needed if you want to implement SSH access via Tor
-
 To install and run Avahi, run the following command:
 >```ShellSession
 >$ apt install -y avahi-daemon
