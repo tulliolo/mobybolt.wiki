@@ -4,8 +4,8 @@ From now on, all operations will be performed by [connecting in ssh](remote-acce
 
 >## Table of contents
 >- [Disable root access](#disable-root-access)
->  * [Disable Secure Shell root access](#disable-secure-shell-root-access)
->  * [Disable root password](#disable-root-password)
+>   * [Disable Secure Shell root access](#disable-secure-shell-root-access)
+>   * [Disable root password](#disable-root-password)
 >- [Login with SSH keys (optional)](#login-with-ssh-keys--optional-)
 >- [System update](#system-update)
 
