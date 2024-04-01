@@ -50,6 +50,17 @@ We will disable root access for security reasons.
 
 You can start to access MobyBolt without a password by following the [SSH keys bonus guide](login-with-ssh-keys)
 
+# System update
+
+It is important to keep the system up-to-date with security patches and application updates. The "Advanced Packaging Tool" (apt) makes this easy. To update the operating system and all installed software packages, run the following commands:
+
+>```ShellSession
+>$ sudo apt update
+>$ sudo apt full-upgrade
+>```
+
+>:bulb: Do this regularly every few months to get security-related updates.
+
 # Docker
 
 It's finally time to install and configure [Docker](https://docs.docker.com/get-started/overview/).
