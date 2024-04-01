@@ -12,7 +12,7 @@ Your personal computer is starting and gets a new address from your home network
 
 - On your regular computer, open the Terminal (also known as "command line"). Here are a few links with additional details how to do that for [Windows](https://www.computerhope.com/issues/chusedos.htm), [MacOS](https://macpaw.com/how-to/use-terminal-on-mac) and [Linux](https://www.howtogeek.com/140679/beginner-geek-how-to-start-using-the-linux-terminal/).
 
-- Try to ping the MobyBolt PC using the hostname **`mobybolt.local`** you configured [above](https://github.com/tulliolo/mobybolt/wiki/operating-system#install-debian). Press Ctrl-C to interrupt.
+- Try to ping the MobyBolt PC using the hostname **`mobybolt.local`** you configured [above](https://github.com/tulliolo/mobybolt/wiki/operating-system#install-avahi). Press Ctrl-C to interrupt.
   >```ShellSession
   >$ ping mobybolt.local
   >> PING mobybolt.local (192.168.122.58) 56(84) bytes of data.
