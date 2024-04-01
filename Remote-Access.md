@@ -39,6 +39,21 @@ Now it's time to connect to the MobyBolt via Secure Shell (SSH) and get to work.
 Open a terminal and type:
 >```ShellSession
 >$ ssh admin@mobybolt.local
+>> The authenticity of host 'mobybolt.local (192.168.122.58)' can't be established.
+>> ED25519 key fingerprint is SHA256:RbaJtfc7Xl0OM7VIDZj8WfvT8HhzRyRWK1pbs5BJp+M.
+>> This key is not known by any other names.
+>> Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+>> Warning: Permanently added 'mobybolt.local' (ED25519) to the list of known hosts.
+>> admin@mobybolt.local's password: 
+>> Linux mobybolt 6.1.0-18-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.76-1 (2024-02-01) x86_64
+
+>> The programs included with the Debian GNU/Linux system are free software;
+>> the exact distribution terms for each program are described in the
+>> individual files in /usr/share/doc/*/copyright.
+
+>> Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+>> permitted by applicable law.
+>> Last login: Mon Apr  1 12:10:27 2024 from 192.168.122.1
 >```
 
 Type **`yes`** when the security banner appears (only the first time) and then insert **`Password [ A ]`** when prompted. 
