@@ -45,3 +45,14 @@ We will disable root access for security reasons.
   >> [sudo] password for admin:
   >$ exit
   >```
+
+# Login with SSH keys (optional)
+
+You can start to access MobyBolt without a password by following the [SSH keys bonus guide](login-with-ssh-keys)
+
+# Docker
+
+It's finally time to install and configure Docker.
+
+## Overview
+
