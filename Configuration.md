@@ -29,6 +29,11 @@ We will disable root access for security reasons.
 - Type the following command:
   >```ShellSession
   >$ sudo passwd -l root
-  >>passwd: password changed.
+  >> passwd: password changed.
   >```
 - Try to become root using the root password defined during [installation](operating-system#install-debian) (you shouldn't be able to do this):
+  >```ShellSession
+  >$ su -
+  >> Password: 
+  >> su: Authentication failure
+  >```
