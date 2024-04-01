@@ -37,3 +37,11 @@ We will disable root access for security reasons.
   >> Password: 
   >> su: Authentication failure
   >```
+
+>:bulb: From now on you will still have emergency root access using sudo and Password [ A ]:
+>
+>```ShellSession
+>$ sudo su -
+>> [sudo] password for admin:
+>$ exit
+>```
