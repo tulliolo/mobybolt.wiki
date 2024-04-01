@@ -1,4 +1,4 @@
-It's finally time to install and configure [Docker](https://docs.docker.com/get-started/overview/).
+It's finally time to install and configure [Docker](https://docs.docker.com/get-started/overview/) and [Docker Compose](https://docs.docker.com/compose/).
 
 # Overview
 
