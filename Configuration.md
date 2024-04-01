@@ -63,4 +63,4 @@ It is important to keep the system up-to-date with security patches and applicat
 
 # Firewall
 
-You don't need to set up a firewall for applications running under Docker, as Docker will directly manipulate [iptables](https://www.digitalocean.com/community/tutorials/iptables-essentials-common-firewall-rules-and-commands) rules to provide network isolation.
+You don't need to set up a firewall for applications running under Docker, as [Docker will directly manipulate iptables](https://docs.docker.com/network/packet-filtering-firewalls/) rules to provide network isolation.
