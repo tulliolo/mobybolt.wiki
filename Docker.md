@@ -16,4 +16,4 @@ However, it can be useful to integrate these rules to also manage the services t
 
 With the next configurations, we'll put in rules to close all host-level ports except those used by ssh, avahi, and Docker applications. These configurations will work in any case, with or without Docker running.
 
->:warning: Do not install other firewalls such as firewalld or ufw, as they will be unusable with Docker. 
+>:warning: Do not install firewall frontends such as `firewalld` or `ufw`, as they will be unusable with Docker. 
