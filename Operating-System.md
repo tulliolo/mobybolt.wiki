@@ -100,8 +100,24 @@ Once rebooted, log in as **root** and follow the next instructions.
 
 Avahi is a system which facilitates service discovery on a local network via the mDNS/DNS-SD protocol suite. By installing avahi, the node will be reachable on the local network as **`mobybolt.local`**, as well as with the IP address, which can then stay dynamic.
 
->:bulb: To check your current IP address, you can type the command **`ip address`** and look for an interface name like **`enp0s1`** (wired) or **`wlp2s0`** (wifi). You should then see a line similar to **`inet 192.168.X.Y`**, which is your IP address.
+>:bulb: To check your current IP address, you can type the command **`ip addr`** and look for an interface name like **`enp0s1`** (wired) or **`wlp2s0`** (wifi). You should then see a line similar to **`inet 192.168.X.Y`**, which is your IP address.
 >
+>Here is an **example** output:
+>```ShellSession
+>$ ip addr
+>> 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+>>     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+>>     inet 127.0.0.1/8 scope host lo
+>>        valid_lft forever preferred_lft forever
+>>     inet6 ::1/128 scope host noprefixroute 
+>>        valid_lft forever preferred_lft forever
+>> 2: enp1s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+>>     link/ether 52:54:00:e6:0a:2f brd ff:ff:ff:ff:ff:ff
+>>     inet 192.168.122.58/24 brd 192.168.122.255 scope global dynamic enp1s0
+>>        valid_lft 3335sec preferred_lft 3335sec
+>>     inet6 fe80::5054:ff:fee6:a2f/64 scope link 
+>>        valid_lft forever preferred_lft forever
+>```
 >![ip_address](https://github.com/tulliolo/mobybolt/assets/23398432/8fab0d67-0385-4a6b-add8-40168b40d3f5)
 
 To install and run Avahi, run the following command:
