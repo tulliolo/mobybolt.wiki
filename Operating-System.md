@@ -118,7 +118,6 @@ Avahi is a system which facilitates service discovery on a local network via the
 >>     inet6 fe80::5054:ff:fee6:a2f/64 scope link 
 >>        valid_lft forever preferred_lft forever
 >```
->![ip_address](https://github.com/tulliolo/mobybolt/assets/23398432/8fab0d67-0385-4a6b-add8-40168b40d3f5)
 
 To install and run Avahi, run the following command:
 >```ShellSession
