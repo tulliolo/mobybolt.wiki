@@ -23,20 +23,20 @@ Open a terminal and point it to the directory where you downloaded the image (us
 >```ShellSession
 >$ cd $HOME/Downloads
 >$ ls | grep debian
->debian-12.5.0-amd64-netinst.iso
+>>debian-12.5.0-amd64-netinst.iso
 >```
  
 Identify the USB flash drive by running the `sudo fdisk -l` command before and after inserting it (the output will be in the form **`/dev/sdX`**, where X may vary):
 >```ShellSession
 >$ sudo fdisk -l
 >...
->Disk /dev/sdb: 14,51 GiB, 15581839360 bytes, 30433280 sectors
->Disk model: MyUSB Drive     
->Units: sectors of 1 * 512 = 512 bytes
->Sector size (logical/physical): 512 bytes / 512 bytes
->I/O size (minimum/optimal): 512 bytes / 512 bytes
->Disklabel type: dos
->Disk identifier: 0x1a92d911
+>>Disk /dev/sdb: 14,51 GiB, 15581839360 bytes, 30433280 sectors
+>>Disk model: MyUSB Drive     
+>>Units: sectors of 1 * 512 = 512 bytes
+>>Sector size (logical/physical): 512 bytes / 512 bytes
+>>I/O size (minimum/optimal): 512 bytes / 512 bytes
+>>Disklabel type: dos
+>>Disk identifier: 0x1a92d911
 >...
 >```
 
@@ -74,23 +74,23 @@ Plug the **pen drive** in the target MobyBolt Host, together with a **keyboard**
 
 Turn on the PC and press the key quickly to **enter to BIOS setup** or directly to the **boot menu** to select the **pen drive as the 1st boot priority device** (normally, F9, Esc, F12, or Supr keys). Save and exit.
 
-When the Debian menu appears, choose "**Install**" and proceed with the following steps:
-1. In "**Select a language**", pick "**English**"
-2. In "**Select your location**", pick "**Other**"->"**Europe**"->"**Italy**"
+When the Debian menu appears, choose **`Install`** and proceed with the following steps:
+1. In **`Select a language`**, pick **`English`**
+2. In **`Select your location`**, pick **`Other->Europe->Italy`**
 > :warning: In this example we assume the Italian location, but you should pick your own
-3. In "**Configure locales**", pick "**United States**"
-4. In "**Configure the keyboard**", pick "**Italian**"
+3. In **`Configure locales`**, pick **`United States`**
+4. In **`Configure the keyboard`**, pick **`Italian`**
 > :warning: In this example we assume the Italian keyboard, but you should pick your own
-5. In "**Configure the network**", write "**mobybolt**" as the hostname and leave the domain name empty
-6. In "**Set up users and passwords**" write a simple root **password** and configure a username "**temp**" with a simple password
+5. In **`Configure the network`**, write **`mobybolt`** as the hostname and leave the domain name empty
+6. In **`Set up users and passwords`** write a simple root **password** and configure a username **`temp`** with a simple password
 > :bulb: You can safely choose a simple password for **root**, since we will disable root login in the following steps<br/>#
 > :bulb: You can safely choose a simple password for **temp**, since this user will be replaced by the **admin** user (you can't use the username "admin" during installation)  
-7. In "**Partition disks**", pick "**Guided - use entire disk**", then select your main disk and choose "**All files in one partition**" as partitioning scheme; then hit "**Finish partitioning and write changes to disk**" and hit "**Yes**"
-8. In "**Configure the package manager**", hit "**No**"->"**Italy**"->"**deb.debian.org**" and leave the proxy information blank
+7. In **`Partition disks`**, pick **`Guided - use entire disk`**, then select your main disk and choose **`All files in one partition`** as partitioning scheme; then hit **`Finish partitioning and write changes to disk`** and hit **`Yes`**
+8. In **`Configure the package manager`**, hit **`No->Italy->deb.debian.org`** and leave the proxy information blank
 > :warning: In this example we assume the Italian location, but you should pick your own
-9. In "**Configuring popularity context**", hit "**No**"
-10. In "**Software selection**", using the space bar deselect all desktop environments and select only the last two entries ("**SSH server**" and "**standard system utilities**"); then hit "**Continue**"
-11. In "**Finish the installation**", hit "**Continue**" to perform a **reboot** and remove the pen drive
+9. In **`Configuring popularity context`**, hit **`No`**
+10. In **`Software selection`**, using the space bar deselect all desktop environments and select only the last two entries (**`SSH server`** and **`standard system utilities`**); then hit **`Continue`**
+11. In **`Finish the installation`**, hit **`Continue`** to perform a **reboot** and remove the pen drive
 
 ![debian-install_animated](https://github.com/tulliolo/mobybolt/assets/23398432/f691d5f5-d3ae-4a74-9424-e45905bfd7b6)
 
@@ -98,7 +98,7 @@ Once rebooted, log in as **root** and follow the next instructions.
 
 # Install Avahi
 
-Avahi is a system which facilitates service discovery on a local network via the mDNS/DNS-SD protocol suite. By installing avahi, the node will be reachable on the local network as "**mobybolt.local**", as well as with the IP address, which can then stay dynamic.
+Avahi is a system which facilitates service discovery on a local network via the mDNS/DNS-SD protocol suite. By installing avahi, the node will be reachable on the local network as **`mobybolt.local`**, as well as with the IP address, which can then stay dynamic.
 
 >:bulb: To check your current IP address, you can type the command **`ip address`** and look for an interface name like **`enp0s1`** (wired) or **`wlp2s0`** (wifi). You should then see a line similar to **`inet 192.168.X.Y`**, which is your IP address.
 >
@@ -108,30 +108,30 @@ Avahi is a system which facilitates service discovery on a local network via the
 
 To install and run Avahi, run the following command:
 >```ShellSession
-># apt install -y avahi-daemon
+>$ apt install -y avahi-daemon
 >```
 
 # Configure the admin user
 
 * Remove the **temp** user (do not worry about the "`userdel: temp mail spool (/var/mail/temp) not found`" message):
   >```ShellSession
-  ># userdel -rf temp
+  >$ userdel -rf temp
   >```
 * Install **sudo**
   >```ShellSession
-  ># apt install -y sudo
+  >$ apt install -y sudo
   >```
 * Create the **admin** user with your **Password [ A ]**:
   >```ShellSession
-  ># adduser --comment "" admin
+  >$ adduser --comment "" admin
   >```
 * Add the **admin** user to some groups:
   >```ShellSession
-  ># usermod -a -G adm,audio,cdrom,dip,floppy,netdev,plugdev,sudo,users,video admin
+  >$ usermod -a -G adm,audio,cdrom,dip,floppy,netdev,plugdev,sudo,users,video admin
   >```
 * Logout:
   >```ShellSession
-  ># logout
+  >$ logout
   >```
 
 You can now disconnect the keyboard and monitor and continue the installation remotely.
