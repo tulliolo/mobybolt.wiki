@@ -20,6 +20,6 @@ In addition, Docker makes it much easier to migrate applications from one machin
 ## How to build MobyBolt
 You can follow the step-by-step instructions on these pages.
 
-The guide will allow you to build your own node from scratch, but if you prefer you can refer to the [Releases](https://github.com/tulliolo/mobybolt/releases) page, where you will find an archive with all the files ready.
+The guide will allow you to build your own node from scratch, but if you prefer you can refer to the [Releases](https://github.com/tulliolo/mobybolt/releases) page, where you will find an archive with all the files ready (sercrets and sensitive data excluded).
 
 You are strongly encouraged to report any issues you encounter on the [Issues](https://github.com/tulliolo/mobybolt/issues) page.
