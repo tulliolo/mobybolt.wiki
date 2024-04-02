@@ -25,6 +25,8 @@ Open a terminal and point it to the directory where you downloaded the image (us
 >$ ls | grep debian
 >> debian-12.5.0-amd64-netinst.iso
 >```
+
+>:warning: This is the latest version at the time of writing, in general the output will be like this: `debian-12.X.Y-amd64-netinst.iso`
  
 Identify the USB flash drive by running the `sudo fdisk -l` command before and after inserting it (the output will be in the form **`/dev/sdX`**, where X may vary):
 >```ShellSession
