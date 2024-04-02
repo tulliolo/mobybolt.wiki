@@ -44,7 +44,7 @@ Identify the USB flash drive by running the `sudo fdisk -l` command before and a
 
 Create the USB bootable media:
 >```ShellSession
->$ cp debian-12.5.0-amd64-netinst.iso /dev/sdX
+>$ cp debian-12.X.Y-amd64-netinst.iso /dev/sdX
 >$ sync
 >```
 
