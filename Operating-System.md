@@ -74,7 +74,7 @@ Plug the **pen drive** in the target MobyBolt Host, together with a **keyboard**
 
 >:warning: A wired connection is recommended, but if you prefer you can configure wifi during installation
 
-Turn on the PC and press the key quickly to **enter to BIOS setup** or directly to the **boot menu** to select the **pen drive as the 1st boot priority device** (normally, F9, Esc, F12, or Supr keys). Save and exit.
+Turn on the PC and press the key quickly to **enter to BIOS setup** or directly to the **boot menu** to select the **pen drive as the 1st boot priority device** (normally, `F9`, `Esc`, `F12`, or `Supr` keys). Save and exit.
 
 When the Debian menu appears, choose **`Install`** and proceed with the following steps:
 1. In **`Select a language`**, pick **`English`**
