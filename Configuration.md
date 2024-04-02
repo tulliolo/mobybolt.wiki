@@ -16,17 +16,22 @@ We will disable root access for security reasons.
 ## Disable Secure Shell root access
 
 - Type the following command:
+
   >```ShellSession
   >$ sudo sed -i 's/^#PermitRootLogin .*$/PermitRootLogin no/' /etc/ssh/sshd_config
   >> [sudo] password for admin:
   >```
+
 - Verify the configuration (the output should look like below):
+
   >```ShellSession
   >$ cat /etc/ssh/sshd_config | grep PermitRootLogin
   >> PermitRootLogin no
   >> # the setting of "PermitRootLogin prohibit-password".
   >```
+
 - Restart the sshd service
+
   >```ShellSession
   >$ sudo systemctl restart sshd
   >```
@@ -34,11 +39,14 @@ We will disable root access for security reasons.
 ## Disable root password
 
 - Type the following command:
+
   >```ShellSession
   >$ sudo passwd -l root
   >> passwd: password changed.
   >```
+
 - Try to become root using the root password defined during [installation](operating-system#install-debian) (you shouldn't be able to do this):
+  
   >```ShellSession
   >$ su -
   >> Password: 
