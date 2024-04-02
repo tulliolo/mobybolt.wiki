@@ -134,15 +134,20 @@ To install and run Avahi, run the following command:
 # Configure the admin user
 
 * Remove the **temp** user (do not worry about the "`userdel: temp mail spool (/var/mail/temp) not found`" message):
+
   >```ShellSession
   >$ userdel -rf temp
   >> userdel: temp mail spool (/var/mail/temp) not found
   >```
+
 * Install **sudo**
+
   >```ShellSession
   >$ apt install -y sudo vim
   >```
+
 * Create the **admin** user with your **Password [ A ]**:
+
   >```ShellSession
   >$ adduser --comment "" admin
   >> Adding user `admin' ...
@@ -156,11 +161,15 @@ To install and run Avahi, run the following command:
   >> Adding new user `admin' to supplemental / extra groups `users' ...
   >> Adding user `admin' to group `users' ...
   >```
+
 * Add the **admin** user to some groups:
+
   >```ShellSession
   >$ usermod -a -G adm,audio,cdrom,dip,floppy,netdev,plugdev,sudo,users,video admin
   >```
+
 * Logout:
+
   >```ShellSession
   >$ logout
   >```
