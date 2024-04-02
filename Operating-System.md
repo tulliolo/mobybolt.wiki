@@ -15,7 +15,7 @@ We use the latest stable [Debian](https://www.debian.org/) release (currently **
 
 # Prepare the installation media
 
-From your regular PC, direct download Debian by going to the [official website](https://www.debian.org/) and clicking on the **[Download]** button.
+From your regular PC, direct download Debian by going to the [official website](https://www.debian.org/) and clicking on the **`Download`** button.
 
 ## Prepare the installation media on Linux
 
