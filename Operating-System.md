@@ -20,6 +20,7 @@ From your regular PC, direct download Debian by going to the [official website](
 ## Prepare the installation media on Linux
 
 Open a terminal and point it to the directory where you downloaded the image (usually, `$HOME/Downloads`):
+
 >```ShellSession
 >$ cd $HOME/Downloads
 >$ ls | grep debian
@@ -29,6 +30,7 @@ Open a terminal and point it to the directory where you downloaded the image (us
 >:warning: This is the latest version at the time of writing, in general the output will be like this: `debian-12.X.Y-amd64-netinst.iso`
  
 Identify the USB flash drive by running the `sudo fdisk -l` command before and after inserting it (the output will be in the form **`/dev/sdX`**, where X may vary):
+
 >```ShellSession
 >$ sudo fdisk -l
 >...
@@ -43,6 +45,7 @@ Identify the USB flash drive by running the `sudo fdisk -l` command before and a
 >```
 
 Create the USB bootable media:
+
 >```ShellSession
 >$ cp debian-12.X.Y-amd64-netinst.iso /dev/sdX
 >$ sync
@@ -105,6 +108,7 @@ Avahi is a system which facilitates service discovery on a local network via the
 >:bulb: To check your current IP address, you can type the command **`ip addr`** and look for an interface name like **`enp0s1`** (wired) or **`wlp2s0`** (wifi). You should then see a line similar to **`inet 192.168.X.Y`**, which is your IP address.
 >
 >In the following **example** we detect the IP 192.168.122.58 associated with the wired interface enp1s0:
+>
 >```ShellSession
 >$ ip addr
 >> 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
@@ -122,6 +126,7 @@ Avahi is a system which facilitates service discovery on a local network via the
 >```
 
 To install and run Avahi, run the following command:
+
 >```ShellSession
 >$ apt install -y avahi-daemon
 >```
