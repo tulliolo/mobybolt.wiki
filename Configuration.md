@@ -53,7 +53,7 @@ We will disable root access for security reasons.
   >> su: Authentication failure
   >```
 
-  >:bulb: From now on you will still have emergency root access using **`sudo`** and **`Password [ A ]`**:
+  >:bulb: From now on you will only have root access using **`sudo`** and **`Password [ A ]`**:
   >
   >```ShellSession
   >$ sudo su -
