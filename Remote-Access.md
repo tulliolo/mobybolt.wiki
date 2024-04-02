@@ -14,6 +14,7 @@ Your personal computer is starting and gets a new address from your home network
 - On your regular computer, open the Terminal (also known as "command line"). Here are a few links with additional details how to do that for [Windows](https://www.computerhope.com/issues/chusedos.htm), [MacOS](https://macpaw.com/how-to/use-terminal-on-mac) and [Linux](https://www.howtogeek.com/140679/beginner-geek-how-to-start-using-the-linux-terminal/).
 
 - Try to ping the MobyBolt PC using the hostname **`mobybolt.local`** you configured [above](https://github.com/tulliolo/mobybolt/wiki/operating-system#install-avahi). Press Ctrl-C to interrupt.
+
   >```ShellSession
   >$ ping mobybolt.local
   >> PING mobybolt.local (192.168.122.58) 56(84) bytes of data.
@@ -38,6 +39,7 @@ Now it's time to connect to the MobyBolt via Secure Shell (SSH) and get to work.
 ## Access with Secure Shell in Linux/MacOS
 
 Open a terminal and type:
+
 >```ShellSession
 >$ ssh admin@mobybolt.local
 >> The authenticity of host 'mobybolt.local (192.168.122.58)' can't be established.
@@ -60,6 +62,7 @@ Open a terminal and type:
 Type **`yes`** when the security banner appears (only the first time) and then insert **`Password [ A ]`** when prompted. 
 
 >:bulb: if you have problems logging in, you can try using the IP address in the form `192.168.X.Y`, instead of `mobybolt.local`, for example:
+>
 >```ShellSession
 >$ ssh admin@192.168.122.58
 >> The authenticity of host '192.168.122.58 (192.168.122.58)' can't be established.
@@ -95,6 +98,7 @@ Press the button **`OPEN`**. When a `PuTTy security alert` banner appears, press
 ## Exit from Secure Shell
 
 You can exit your session at any time by:
+
 >```ShellSession
 >$ exit
 >```
