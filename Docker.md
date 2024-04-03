@@ -51,9 +51,9 @@ Here is an overview of the main objects managed by Docker:
    >$ docker run hello-world
    >```
 
-# Disable automatic upgrade (optional)
+# Disable update (optional)
 
-:warning: When you perform a [system update](configuration#system-update), Docker will also be updated (if a new version is available). This will cause a restart of all active containers.
+:warning: When you perform a [system update](configuration#system-update), Docker will also be updated (if a new version is available). This will cause a restart of all running containers.
 
 To avoid this behavior, you can use the following command to disable the Docker upgrade and freeze the current version:
 
