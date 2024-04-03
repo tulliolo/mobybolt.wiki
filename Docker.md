@@ -51,6 +51,27 @@ Here is an overview of the main objects managed by Docker:
    >$ docker run hello-world
    >```
 
+# Disable automatic upgrade (optional)
+
+:warning: When you perform a [system update](configuration#system-update), Docker will also be updated (if a new version is available). This will cause a restart of all active containers.
+
+To avoid this behavior, you can use the following command to disable the Docker upgrade and freeze the current version:
+
+>```
+>$ sudo apt-mark hold docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+>> ... set on hold
+>```
+
+When you want to update Docker, you can temporarily unlock the update, and then re-enter the lock:
+
+>```
+>$ sudo apt-mark unhold docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+>> Canceled hold on ...
+>$ sudo apt update
+>$ sudo apt full-upgrade
+>$ sudo apt-mark hold docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+>```
+
 # Firewall
 
 You don't need to set up a firewall for applications running under Docker, as [Docker will directly manipulate iptables](https://docs.docker.com/network/packet-filtering-firewalls/) rules to provide network isolation.
