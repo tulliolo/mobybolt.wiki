@@ -14,7 +14,7 @@ Here is an overview of the main objects managed by Docker:
 
 1. Setup Docker's `apt` repository:
 
-   >```Shell
+   >```bash
    ># Add Docker's official GPG key:
    >$ sudo apt-get update
    >$ sudo apt-get install ca-certificates curl
@@ -32,13 +32,13 @@ Here is an overview of the main objects managed by Docker:
 
 2. Install the Docker packages:
 
-   >```Shell
+   >```bash
    >$ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
    >```
 
 3. Add the `admin` user to the `docker` group:
 
-   >```Shell
+   >```bash
    >$ sudo usermod -a -G docker admin
    >$ su - $USER
    >$ groups
@@ -47,7 +47,7 @@ Here is an overview of the main objects managed by Docker:
 
 4. Verify that the installation is successful by running the `hello-world` image:
 
-   >```Shell
+   >```bash
    >$ docker run hello-world
    >```
 
