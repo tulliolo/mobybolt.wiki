@@ -17,14 +17,14 @@ We will disable root access for security reasons.
 
 - Type the following command:
 
-  >```bash
+  >```
   >$ sudo sed -i 's/^#PermitRootLogin .*$/PermitRootLogin no/' /etc/ssh/sshd_config
   >> [sudo] password for admin:
   >```
 
 - Verify the configuration (the output should look like below):
 
-  >```bash
+  >```
   >$ cat /etc/ssh/sshd_config | grep PermitRootLogin
   >> PermitRootLogin no
   >> # the setting of "PermitRootLogin prohibit-password".
@@ -32,7 +32,7 @@ We will disable root access for security reasons.
 
 - Restart the sshd service
 
-  >```bash
+  >```
   >$ sudo systemctl restart sshd
   >```
 
@@ -40,14 +40,14 @@ We will disable root access for security reasons.
 
 - Type the following command:
 
-  >```bash
+  >```
   >$ sudo passwd -l root
   >> passwd: password changed.
   >```
 
 - Try to become root using the root password defined during [installation](operating-system#install-debian) (you shouldn't be able to do this):
   
-  >```bash
+  >```
   >$ su -
   >> Password: 
   >> su: Authentication failure
@@ -55,7 +55,7 @@ We will disable root access for security reasons.
 
   >:bulb: From now on you will only have root access using **`sudo`** and **`Password [ A ]`**:
   >
-  >```bash
+  >```
   >$ sudo su -
   >> [sudo] password for admin:
   >$ exit
@@ -69,7 +69,7 @@ You can start to access MobyBolt without a password by following the [SSH keys b
 
 It is important to keep the system up-to-date with security patches and application updates. The "Advanced Packaging Tool" (apt) makes this easy. To update the operating system and all installed software packages, run the following commands:
 
->```bash
+>```
 >$ sudo apt update
 >$ sudo apt full-upgrade
 >```
