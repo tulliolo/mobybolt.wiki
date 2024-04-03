@@ -21,7 +21,7 @@ From your regular PC, direct download Debian by going to the [official website](
 
 Open a terminal and point it to the directory where you downloaded the image (usually, `$HOME/Downloads`):
 
->```bash
+>```
 >$ cd $HOME/Downloads
 >$ ls | grep debian
 >> debian-12.5.0-amd64-netinst.iso
@@ -31,7 +31,7 @@ Open a terminal and point it to the directory where you downloaded the image (us
  
 Identify the USB flash drive by running the `sudo fdisk -l` command before and after inserting it (the output will be in the form **`/dev/sdX`**, where X may vary):
 
->```bash
+>```
 >$ sudo fdisk -l
 >...
 >> Disk /dev/sdb: 14,51 GiB, 15581839360 bytes, 30433280 sectors
@@ -46,7 +46,7 @@ Identify the USB flash drive by running the `sudo fdisk -l` command before and a
 
 Create the USB bootable media:
 
->```bash
+>```
 >$ cp debian-12.X.Y-amd64-netinst.iso /dev/sdX
 >$ sync
 >```
@@ -109,7 +109,7 @@ Avahi is a system which facilitates service discovery on a local network via the
 >
 >In the following **example** we detect the IP 192.168.122.58 associated with the wired interface enp1s0:
 >
->```bash
+>```
 >$ ip addr
 >> 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
 >>     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -127,7 +127,7 @@ Avahi is a system which facilitates service discovery on a local network via the
 
 To install and run Avahi, run the following command:
 
->```bash
+>```
 >$ apt install -y avahi-daemon
 >```
 
@@ -135,20 +135,20 @@ To install and run Avahi, run the following command:
 
 * Remove the **temp** user (do not worry about the "`userdel: temp mail spool (/var/mail/temp) not found`" message):
 
-  >```bash
+  >```
   >$ userdel -rf temp
   >> userdel: temp mail spool (/var/mail/temp) not found
   >```
 
 * Install **sudo**
 
-  >```bash
+  >```
   >$ apt install -y sudo vim
   >```
 
 * Create the **admin** user with your **Password [ A ]**:
 
-  >```bash
+  >```
   >$ adduser --comment "" admin
   >> Adding user `admin' ...
   >> Adding new group `admin' (1000) ...
@@ -164,13 +164,13 @@ To install and run Avahi, run the following command:
 
 * Add the **admin** user to some groups:
 
-  >```bash
+  >```
   >$ usermod -a -G adm,audio,cdrom,dip,floppy,netdev,plugdev,sudo,users,video admin
   >```
 
 * Logout:
 
-  >```bash
+  >```
   >$ logout
   >```
 
