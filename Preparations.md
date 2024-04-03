@@ -52,7 +52,7 @@ Additional comments begin with `#` and must not be entered.
 
 In the following example, just enter `ls -la` and press the `enter/return` key:
 
-```Shell
+```bash
 $ ls -la
 > example system response
 # This is a comment, don't enter this on the command line
