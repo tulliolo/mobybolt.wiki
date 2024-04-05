@@ -48,6 +48,14 @@ Now we can install Docker and Docker Compose by following the next steps:
    >    $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
    >    sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
    >$ sudo apt-get update
+   >>Hit:1 http://security.debian.org/debian-security bookworm-security InRelease
+   >>Hit:2 http://deb.debian.org/debian bookworm InRelease       
+   >>Hit:3 http://deb.debian.org/debian bookworm-updates InRelease
+   >>Get:4 https://download.docker.com/linux/debian bookworm InRelease [43.3 kB]
+   >>Get:5 https://download.docker.com/linux/debian bookworm/stable amd64 Packages [19.7 kB]
+Fetched 63.0 kB in 1s (73.9 kB/s)
+Reading package lists... Done
+
    >```
 
 2. Install the Docker packages:
