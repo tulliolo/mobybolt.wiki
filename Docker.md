@@ -149,7 +149,8 @@ Let's create a configuration file for `iptables` with the following content:
 
 >```
 >$ sudo nano /etc/iptables.conf
->
+>```
+>```
 >*filter
 >:INPUT ACCEPT [0:0]
 >:FORWARD DROP [0:0]
