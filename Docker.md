@@ -193,7 +193,7 @@ Now, let's create a configuration file for `iptables` with the following content
 You can temporary load the configuration into the kernel with:
 
 >```
-sudo iptables-restore -n /etc/iptables.conf
+>$ sudo iptables-restore -n /etc/iptables.conf
 >```
 
 :warning: That -n flag is crucial to avoid breaking Docker.
