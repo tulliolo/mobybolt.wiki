@@ -198,4 +198,10 @@ You can temporary load the configuration into the kernel with:
 
 :warning: That -n flag is crucial to avoid breaking Docker.
 
+Whats going on here?
+
+- This firewall avoids touching areas Docker is likely to interfere with. You can restart Docker over and over again and it will not harm or hinder our rules in INPUT, DOCKER-USER or FILTERS.
+
+- We have an explicit FILTERS chain. This is used by the INPUT chain. But Docker traffic actually goes via the FORWARD chain. And that's why ufw has always been problematic. This is where DOCKER-USER comes in. We just add a rule that passes any traffic from the external physical network interface to our FILTERS chain. This means that when I want to allow access to a port I update the FILTERS chain once. I don’t have to add a rule in INPUT and a rule in DOCKER-USER. I don't have to think about which part of the firewall a rule will or won't work in. My FILTERS chain is the place to go.
+
 Now, you can test the configuration and verify if you can still connect to the MobyBolt PC by Secure Shell.
