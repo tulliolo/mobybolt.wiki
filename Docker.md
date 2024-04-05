@@ -28,7 +28,7 @@ Copy the following contents into the newly created file (`Ctrl-O` to save and `C
 >}
 >```
 
-With the `live-restore` configuration we will make sure that the containers remain active even in the event of a (brief) unavailability of the daemon (due to malfunction or **minor** release upgrades). In addition, we will instruct Docker to use a `log-driver` of type `local`: the logs will be written inside the containers themselves.
+With the `live-restore` configuration we will make sure that the containers remain active even in the event of a (brief) unavailability of the daemon (due to malfunction or **minor** release upgrades). In addition, we will instruct Docker to use a `log-driver` of type `local`: the logs will be written inside the containers themselves, and can be read with the command `docker logs <container_name>`.
 
 1. Setup Docker's `apt` repository:
 
