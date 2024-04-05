@@ -156,7 +156,9 @@ First, identify the name of your network interface with the following command:
 >>     link/ether 02:42:78:52:ed:8b brd ff:ff:ff:ff:ff:ff
 >```
 
-Now, let's create a configuration file for `iptables` with the following content:
+>:bulb: The interface name is something like **enp0s1** (wired) or **wlp2s0** (wifi)
+
+Now, let's create a configuration file for `iptables` with the following content (replacing **<YOUR_INTERFACE> with your interface name):
 
 >```
 >$ sudo nano /etc/iptables.conf
