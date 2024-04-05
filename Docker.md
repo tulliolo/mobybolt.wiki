@@ -189,3 +189,13 @@ Now, let's create a configuration file for `iptables` with the following content
 >
 >COMMIT
 >```
+
+You can temporary load the configuration into the kernel with:
+
+>```
+sudo iptables-restore -n /etc/iptables.conf
+>```
+
+:warning: That -n flag is crucial to avoid breaking Docker.
+
+Now, you can test the configuration and verify if you can still connect to the MobyBolt PC by Secure Shell.
