@@ -114,13 +114,14 @@ Now we can install Docker and Docker Compose by following the next steps:
 
 # Disable update (optional)
 
-:warning: When you perform a [system update](configuration#system-update), Docker will also be updated (if a new version is available). This will cause a restart of all running containers.
+:warning: When you perform a [system update](configuration#system-update), Docker will also be updated (if a new version is available). This could cause a restart of all running containers, especially in the presence of a major release upgrade, and also with the `live-restore` configuration.
 
-To avoid this behavior, you can use the following command to disable the Docker upgrade and freeze the current version:
+To avoid this behavior, and keep your containers active, you can use the following command to disable the Docker upgrade and freeze the current version:
 
 >```
->$ sudo apt-mark hold docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
->> ... set on hold
+>$ sudo apt-mark hold docker-ce docker-ce-cli
+>> docker-ce set on hold.
+>> docker-ce-cli set on hold.
 >```
 
 When you want to update Docker, you can temporarily unlock the update, and then re-enter the lock:
