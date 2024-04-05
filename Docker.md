@@ -12,12 +12,23 @@ Here is an overview of the main objects managed by Docker:
 
 # Install
 
-First, let's create a configuration file with nano:
+First, let's create a configuration file with `nano`:
 
 >```
 >$ sudo mkdir -p /etc/docker
 >$ sudo nano /etc/docker/daemon.json
 >```
+
+Copy the following contents into the newly created file (`Ctrl-O` to save and `Ctrl-X` to exit):
+
+>```json
+>{
+>   "live-restore": true,
+>   "log-driver": "local"
+>}
+>```
+
+With the `live-restore` configuration we will make sure that the containers remain active even in the event of a (brief) unavailability of the daemon (due to malfunction or **minor** release upgrades). In addition, we will instruct Docker to use a `log-driver` of type `local`: the logs will be written inside the containers themselves.
 
 1. Setup Docker's `apt` repository:
 
