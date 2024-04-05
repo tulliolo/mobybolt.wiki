@@ -165,7 +165,7 @@ Let's create a configuration file for `iptables` with the following content:
 >-A INPUT -p icmp --icmp-type any -j ACCEPT
 >-A INPUT -j FILTERS
 >
->-A DOCKER-USER -i <your_interface> -j FILTERS
+>-A DOCKER-USER -i <YOUR_INTERFACE> -j FILTERS
 >
 >-A FILTERS -m state --state ESTABLISHED,RELATED -j ACCEPT
 >-A FILTERS -m state --state NEW -s 1.2.3.4/32 -j ACCEPT
