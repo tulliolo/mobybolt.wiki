@@ -183,7 +183,6 @@ Now, let's create a configuration file for `iptables` with the following content
 >-A DOCKER-USER -i <YOUR_INTERFACE> -j FILTERS
 >
 >-A FILTERS -m state --state ESTABLISHED,RELATED -j ACCEPT
->-A FILTERS -m state --state NEW -s 1.2.3.4/32 -j ACCEPT
 >-A FILTERS -m state --state NEW -m tcp -p tcp --dport 22 -j ACCEPT
 >-A FILTERS -m state --state NEW -m udp -p udp --dport 5353 -j ACCEPT
 >-A FILTERS -j REJECT --reject-with icmp-host-prohibited
