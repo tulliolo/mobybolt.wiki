@@ -12,6 +12,13 @@ Here is an overview of the main objects managed by Docker:
 
 # Install
 
+First, let's create a configuration file with nano:
+
+>```
+>$ sudo mkdir -p /etc/docker
+>$ sudo nano /etc/docker/daemon.json
+>```
+
 1. Setup Docker's `apt` repository:
 
    >```
