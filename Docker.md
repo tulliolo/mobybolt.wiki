@@ -127,11 +127,11 @@ To avoid this behavior, and keep your containers active, you can use the followi
 When you want to update Docker, you can temporarily unlock the update, and then re-enter the lock:
 
 >```
->$ sudo apt-mark unhold docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+>$ sudo apt-mark unhold docker-ce docker-ce-cli
 >> Canceled hold on ...
 >$ sudo apt update
 >$ sudo apt full-upgrade
->$ sudo apt-mark hold docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+>$ sudo apt-mark hold docker-ce docker-ce-cli
 >```
 
 # Firewall
