@@ -145,7 +145,18 @@ With the next configurations, we'll put in rules to close all host-level ports e
 
 >:warning: Do not install firewall frontends such as `firewalld` or `ufw`, as they will be unusable with Docker.
 
-Let's create a configuration file for `iptables` with the following content:
+First, identify the name of your network interface with the following command:
+>```
+>$ ip link
+>> 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+>>     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+>> 2: enp1s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000
+>>     link/ether 52:54:00:e6:0a:2f brd ff:ff:ff:ff:ff:ff
+>> 3: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN mode DEFAULT group default 
+>>     link/ether 02:42:78:52:ed:8b brd ff:ff:ff:ff:ff:ff
+>```
+
+Now, let's create a configuration file for `iptables` with the following content:
 
 >```
 >$ sudo nano /etc/iptables.conf
