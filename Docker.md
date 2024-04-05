@@ -75,7 +75,7 @@ Now we can install Docker and Docker Compose by following the next steps:
    >$ sudo usermod -a -G docker admin
    >$ su - $USER
    >$ groups
-   >> ...docker...
+   >> admin adm cdrom floppy sudo audio dip video plugdev users netdev docker
    >```
 
 4. Verify that the installation is successful by running the `hello-world` image:
