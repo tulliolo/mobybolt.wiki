@@ -143,4 +143,35 @@ However, it can be useful to integrate these rules to also manage the services t
 
 With the next configurations, we'll put in rules to close all host-level ports except those used by ssh, avahi, and Docker applications. These configurations will work in any case, with or without Docker running.
 
->:warning: Do not install firewall frontends such as `firewalld` or `ufw`, as they will be unusable with Docker. 
+>:warning: Do not install firewall frontends such as `firewalld` or `ufw`, as they will be unusable with Docker.
+
+Let's create a configuration file for `iptables` with the following content:
+
+>```
+>$ sudo nano /etc/iptables.conf
+>
+>*filter
+>:INPUT ACCEPT [0:0]
+>:FORWARD DROP [0:0]
+>:OUTPUT ACCEPT [0:0]
+>:FILTERS - [0:0]
+>:DOCKER-USER - [0:0]
+>
+>-F INPUT
+>-F DOCKER-USER
+>-F FILTERS
+>
+>-A INPUT -i lo -j ACCEPT
+>-A INPUT -p icmp --icmp-type any -j ACCEPT
+>-A INPUT -j FILTERS
+>
+>-A DOCKER-USER -i <your_interface> -j FILTERS
+>
+>-A FILTERS -m state --state ESTABLISHED,RELATED -j ACCEPT
+>-A FILTERS -m state --state NEW -s 1.2.3.4/32 -j ACCEPT
+>-A FILTERS -m state --state NEW -m tcp -p tcp --dport 22 -j ACCEPT
+>-A FILTERS -m state --state NEW -m udp -p udp --dport 5353 -j ACCEPT
+>-A FILTERS -j REJECT --reject-with icmp-host-prohibited
+>
+>COMMIT
+>```
