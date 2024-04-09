@@ -4,7 +4,8 @@
    2. [Operating System](operating-system)
    3. [Remote Access](remote-access)
    4. [Configuration](configuration)
-   5. [Docker](docker) 
+   5. [Docker](docker)
+   6. [Store data in a secondary disk](store-data-in-a-secondary-disk) 
 2. ## MobyBolt
    1. ### Basic services
       1. [Reverse Proxy (nginx)](reverse-proxy-nginx)
