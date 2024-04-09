@@ -13,7 +13,7 @@ Run the following command:
 >> ├─sda1 /boot/efi  ED3D-37B3                            vfat    512M       
 >> ├─sda2 /          b6649e30-d00b-4fd8-8ce0-b85be4c3075b ext4   18.5G       
 >> └─sda3 [SWAP]     b39d91f1-065d-41fd-be35-cbd96ac1ff3a swap    976M       
->> sdb                                                             1.9T      SPCC Solid State Disk
+>> sdb                                                            1.9T       SPCC Solid State Disk
 >```
 
-:information_source: Here we will see if the new disk has been detected by the system and what unit name has been assigned to it. Normally `sda` is the name assigned for the primary disk and `sdb` for the secondary disk, but your case could be different, pay attention to the `MODEL` column to identify each one, e.g: `SPCC Solid State Disk`
+:information_source: Here we will see if the new disk has been detected by the system and what unit name has been assigned to it. Normally `sda` is the name assigned for the primary disk and `sdb` for the secondary disk, but your case could be different, pay attention to the `SIZE` and `MODEL` columns to identify each one, e.g: `1.9T`, `SPCC Solid State Disk`
