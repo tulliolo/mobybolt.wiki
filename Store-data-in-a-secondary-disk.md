@@ -20,6 +20,6 @@ Run the following command:
 
 # Create a new partition
 
-:warning: This will erase any data that may be on the disk!
+**:warning: This will erase any data that may be on the disk!**
 
-:warning: Remember to replace sdb with your device, detected during the previous step.
+**:warning: Remember to replace sdb with your device, detected during the previous step.**
