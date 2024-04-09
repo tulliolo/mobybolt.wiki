@@ -3,7 +3,7 @@ It's finally time to install and configure [Docker](https://docs.docker.com/get-
 >## Table of contents
 >- [Overview](#overview)
 >- [Install](#install)
->- [Disable update (optional)](#disable-update--optional-)
+>- [Disable update (optional)](#disable-update-optional)
 
 # Overview
 
