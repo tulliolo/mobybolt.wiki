@@ -1,3 +1,19 @@
 If you want to use a different disk to store Docker data (with blockchain and other databases) independently of the disk of the system, you can follow these instructions.
 
 :warning: This configuration is optional, but highly recommended: in this way, in case of migration to another PC, it will be enough to reinstall the operating system and Docker, reconnect the secondary disk, and all Docker applications will restart in the same state as before.
+
+# Identify the secondary disk
+
+Run the following command:
+
+>```
+>$ lsblk -o NAME,MOUNTPOINT,UUID,FSTYPE,SIZE,LABEL,MODEL
+>> NAME   MOUNTPOINT UUID                                 FSTYPE  SIZE LABEL MODEL
+>> sda                                                             20G       CYX-SSD-S1000
+>> ├─sda1 /boot/efi  ED3D-37B3                            vfat    512M       
+>> ├─sda2 /          b6649e30-d00b-4fd8-8ce0-b85be4c3075b ext4   18.5G       
+>> └─sda3 [SWAP]     b39d91f1-065d-41fd-be35-cbd96ac1ff3a swap    976M       
+>> sdb                                                             1.9T      SPCC Solid State Disk
+>```
+
+:information_source: Here we will see if the new disk has been detected by the system and what unit name has been assigned to it. Normally `sda` is the name assigned for the primary disk and `sdb` for the secondary disk, but your case could be different, pay attention to the `MODEL` column to identify each one, e.g: `SPCC Solid State Disk`
