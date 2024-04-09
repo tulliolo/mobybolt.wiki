@@ -4,7 +4,7 @@ If you want to use a different disk to store Docker data (with blockchain and ot
 
 # Identify the secondary disk
 
-Run the following command:
+Run the following command (with **example** output):
 
 >```
 >$ lsblk -o NAME,MOUNTPOINT,UUID,FSTYPE,SIZE,LABEL,MODEL
