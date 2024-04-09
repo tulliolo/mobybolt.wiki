@@ -17,3 +17,5 @@ Run the following command:
 >```
 
 :information_source: Here we will see if the new disk has been detected by the system and what unit name has been assigned to it. Normally `sda` is the name assigned for the primary disk and `sdb` for the secondary disk, but your case could be different, pay attention to the `SIZE` and `MODEL` columns to identify each one, e.g: `1.9T`, `SPCC Solid State Disk`.
+
+# Delete the existing partition & create a new one
