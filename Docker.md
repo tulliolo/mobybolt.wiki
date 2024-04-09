@@ -23,14 +23,11 @@ Copy the following contents into the newly created file (`Ctrl-O` to save and `C
 
 >```json
 >{
->   "live-restore": true,
 >   "log-driver": "local"
 >}
 >```
 
-With the `live-restore` configuration we will make sure that the containers remain active even in the event of a (brief) unavailability of the daemon (due to malfunction or release upgrades). In addition, we will instruct Docker to use a `log-driver` of type `local`: the logs will be written inside the containers themselves, and can be read with the command `docker logs <container_name>`.
-
->:warning: The `live-restore` will only work with a **minor release upgrade** (e.g. from version 25.x to version 25.y) and **not** with a **major release upgrade** (e.g. from version 25.y to version 26.0).
+With this configuration we will instruct Docker to use a `log-driver` of type `local`: the logs will be written (with rotation) inside the containers themselves, and can be read with the command `docker logs <container_name>`.
 
 Now we can install Docker and Docker Compose by following the next steps:
 
@@ -114,9 +111,9 @@ Now we can install Docker and Docker Compose by following the next steps:
 
 # Disable update (optional)
 
-:warning: When you perform a [system update](configuration#system-update), Docker will also be updated (if a new version is available). This could cause a restart of all running containers, especially in the presence of a major release upgrade, and also with the `live-restore` configuration.
+:warning: When you perform a [system update](configuration#system-update), Docker will also be updated (if a new version is available). This will cause a restart of all running containers.
 
-To avoid this behavior, and keep your containers active, you can use the following command to disable the Docker upgrade and freeze the current version:
+To avoid this behavior, you can use the following command to disable the Docker upgrade and freeze the current version:
 
 >```
 >$ sudo apt-mark hold docker-ce docker-ce-cli
