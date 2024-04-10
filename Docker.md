@@ -17,7 +17,7 @@ Here is an overview of the main objects managed by Docker:
 
 In addition, we'll be using the [Docker Compose](https://docs.docker.com/compose/) plugin.
 
-Docker Compose is a tool for defining and running multi-container applications. Compose simplifies the control of your entire application stack, making it easy to manage services, networks, and volumes in a single, comprehensible YAML configuration file. Then, with a single command, you create and start all the services from your configuration file. It also has commands for managing the whole lifecycle of your application:
+Docker Compose is a tool for defining and running multi-container applications. Compose simplifies the control of your entire application stack, making it easy to manage services, networks, and volumes in a single, comprehensible [YAML](https://yaml.org/) configuration file. Then, with a single command, you create and start all the services from your configuration file. It also has commands for managing the whole lifecycle of your application:
 
 - Start, stop, and rebuild services
 - View the status of running services
