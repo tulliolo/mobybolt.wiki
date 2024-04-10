@@ -40,3 +40,6 @@ You will be in the fdisk prompt, where you'll need to follow the following steps
 
    ℹ️ This will create a new partition called probably `sdb1`.
 
+AGGIUNGERE IMMAGINI
+
+Finally, 
