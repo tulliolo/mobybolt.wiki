@@ -31,7 +31,7 @@ Let's check if your drive works well as-is:
 
 **:warning: Remember to replace `sdb` with your device, detected during the previous step.**
 
-ℹ️ If the mesured speed is more than 150MB/sec, you're good.
+ℹ️ If the measured speed is more than 150MB/sec, you're good.
 
 # Create a new partition
 
