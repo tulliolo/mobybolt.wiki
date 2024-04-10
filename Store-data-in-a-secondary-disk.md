@@ -38,3 +38,5 @@ You will be in the fdisk prompt, where you'll need to follow the following steps
 
 3. Type `w` and `ENTER` in order to save the configuration and exit.
 
+   ℹ️ This will create a new partition called probably `sdb1`.
+
