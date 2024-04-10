@@ -42,4 +42,8 @@ You will be in the fdisk prompt, where you'll need to follow the following steps
 
 AGGIUNGERE IMMAGINI
 
-Finally, 
+Finally, format the new partition to `Ext4` and obtain the `UUID`:
+
+>```
+>$ sudo mkfs.ext4 /dev/sdb1
+>```
