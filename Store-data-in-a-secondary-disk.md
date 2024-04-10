@@ -47,11 +47,11 @@ Type this command to use the `fdisk` utility and manage the secondary disk:
 
 You will be in the fdisk prompt, where you'll need to follow the next steps:
 
-1. Type `g` and `ENTER` in order to create a new GPT Partition Table.
+1. Type `g` and `enter/return` key in order to create a new GPT Partition Table.
 
-2. Type `n` in order to create a new primary partition, and then press `ENTER` until the prompt shows you: `Created a new partition X of type 'Linux filesystem'`.
+2. Type `n` in order to create a new primary partition, and then press `enter/return` key until the prompt shows you: `Created a new partition X of type 'Linux filesystem'`.
 
-3. Type `w` and `ENTER` in order to save the configuration and exit.
+3. Type `w` and `enter/return` key in order to save the configuration and exit.
 
    ℹ️ This will create a new partition called probably `sdb1`.
 
