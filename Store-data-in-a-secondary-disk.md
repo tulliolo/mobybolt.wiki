@@ -33,8 +33,5 @@ Type this command to use the `fdisk` utility and manage the secondary disk:
 You will be in the fdisk prompt, where you'll need to follow the following steps:
 
 1. Press `g` and `ENTER` in order to create a new GPT Partition Table
-2. Press `n` in order to create a new primary partition, and then press `ENTER` until the prompt shows you:
-   >```
-   >> Created a new partition X of type 'Linux filesystem'
-   >```
+2. Press `n` in order to create a new primary partition, and then press `ENTER` until the prompt shows you: `Created a new partition X of type 'Linux filesystem'`
 
