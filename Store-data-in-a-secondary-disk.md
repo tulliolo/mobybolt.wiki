@@ -23,3 +23,9 @@ Here we will see if the new disk has been detected by the system and what unit n
 **:warning: This will erase any data that may be on the disk!**
 
 **:warning: Remember to replace `sdb` with your device, detected during the previous step.**
+
+Type this command to use the `fdisk` utility and manage the secondary disk:
+
+>```
+>$ sudo fdisk /dev/sdb
+>```
