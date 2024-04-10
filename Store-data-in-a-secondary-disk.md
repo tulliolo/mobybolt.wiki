@@ -49,3 +49,5 @@ Finally, format the new partition to `Ext4` and obtain the `UUID`:
 >```
 
 **:warning: Remember to replace `sdb1` with your partition, created during the previous step.**
+
+The output will look similar to the following as an example:
