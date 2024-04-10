@@ -18,10 +18,13 @@ You need the following hardware:
 - **Temporary keyboard** USB/PS2
 
 You might also want to get this optional hardware:
-- **Internal storage for OS**: 64+ GB, an SSD is recommended<br/>
-  > :warning: a disk dedicated to the operating system is recommended 
-- **UPS** (uninterruptible power supply)<br/>
-  > :warning: if you intend to implement the lightning node, please consider getting it
+- **Internal storage for OS**: 64+ GB, an SSD is recommended
+
+  :warning: a disk dedicated to the operating system is recommended
+
+- **UPS** (uninterruptible power supply)
+
+  :warning: if you intend to implement the lightning node, please consider getting it
 
 # Write down your passwords
 
