@@ -18,6 +18,21 @@ Run the following command (with **example** output):
 
 Here we will see if the new disk has been detected by the system and what unit name has been assigned to it. Normally `sda` is the name assigned for the primary disk and `sdb` for the secondary disk, but your case could be different, pay attention to the `SIZE` and `MODEL` columns to identify each one, e.g: `1.9T`, `SPCC Solid State Disk`.
 
+# Check drive performance
+
+A performant SATA/USB3 unit storage is essential for your node.
+
+Let's check if your drive works well as-is:
+
+>```
+>$ sudo hdparm -t --direct /dev/sdb
+>> Timing O_DIRECT disk reads: 932 MB in  3.00 seconds = 310.23 MB/sec
+>```
+
+>ℹ️ If the mesured speed is more than 150MB/sec, you're good
+
+**:warning: Remember to replace `sdb` with your device, detected during the previous step.**
+
 # Create a new partition
 
 **:warning: This will erase any data that may be on the disk!**
