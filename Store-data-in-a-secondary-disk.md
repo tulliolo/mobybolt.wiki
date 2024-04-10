@@ -47,3 +47,5 @@ Finally, format the new partition to `Ext4` and obtain the `UUID`:
 >```
 >$ sudo mkfs.ext4 /dev/sdb1
 >```
+
+**:warning: Remember to replace `sdb1` with your partition, created during the previous step.**
