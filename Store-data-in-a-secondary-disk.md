@@ -45,7 +45,7 @@ Type this command to use the `fdisk` utility and manage the secondary disk:
 
 **:warning: Remember to replace `sdb` with your device, detected during the previous step.**
 
-You will be in the fdisk prompt, where you'll need to follow the following steps:
+You will be in the fdisk prompt, where you'll need to follow the next steps:
 
 1. Type `g` and `ENTER` in order to create a new GPT Partition Table.
 
