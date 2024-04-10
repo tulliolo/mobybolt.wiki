@@ -53,7 +53,7 @@ You will be in the fdisk prompt, where you'll need to follow the next steps:
 
 3. Type `w` and `enter/return` key in order to save the configuration and exit.
 
->⚠️ If you have pre-existing partitions, you may encounter a message like: `Partition X contains a Y signature. Do you want to remove the >signature? [Y]es/[N]o`. In this case, type `y` and press `enter/return` key until the prompt shows you: `The signature will be removed by a write >command`.
+⚠️ If you have pre-existing partitions, you may encounter a message like: `Partition X contains a Y signature. Do you want to remove the signature? [Y]es/[N]o`. In this case, type `y` and press `enter/return` key until the prompt shows you: `The signature will be removed by a write command`.
 
 ℹ️ This will create a new partition called probably `sdb1`.
 
