@@ -29,9 +29,9 @@ Let's check if your drive works well as-is:
 >> Timing O_DIRECT disk reads: 932 MB in  3.00 seconds = 310.23 MB/sec
 >```
 
->ℹ️ If the mesured speed is more than 150MB/sec, you're good
-
 **:warning: Remember to replace `sdb` with your device, detected during the previous step.**
+
+ℹ️ If the mesured speed is more than 150MB/sec, you're good.
 
 # Create a new partition
 
