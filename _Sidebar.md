@@ -4,8 +4,7 @@
    2. [Operating System](operating-system)
    3. [Remote Access](remote-access)
    4. [Configuration](configuration)
-   5. [Docker](docker)
-   6. [Docker data in a secondary disk (optional)](docker-data-in-a-secondary-disk-(optional)) 
+   5. [Docker](docker) 
 2. ## MobyBolt
    1. ### Basic services
       1. [Reverse Proxy (nginx)](reverse-proxy-nginx)
@@ -13,5 +12,5 @@
    3. ### Lightning
 3. ## Bonus Guides
    1. ### System
-      1. [Static IP](static-ip)
-      2. [Portainer](portainer)
+      1. [Portainer](portainer)
+      2. [Docker data in a secondary disk](docker-data-in-a-secondary-disk)
