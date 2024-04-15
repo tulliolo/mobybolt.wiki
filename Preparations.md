@@ -18,7 +18,7 @@ You need the following **minimal hardware**:
 - **Temporary monitor** screen or television
 - **Temporary keyboard** USB/PS2
 
-You might want the following **recommended hardware**:
+You should get the following **recommended hardware**:
 
 - **Personal Computer** with x86_64 CPU and 8+ GB RAM
 - **Internal storage for OS**: 64+ GB, an SSD is recommended
