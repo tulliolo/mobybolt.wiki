@@ -18,7 +18,7 @@ Follow the next instructions to create a network for your project.
    $ nano docker-compose.yml
    ```
 
-   ```
+   ```yml
    networks:
     default:
       name: ${COMPOSE_PROJECT_NAME}_default
