@@ -18,7 +18,7 @@ Follow the next instructions to create a network for your project.
    $ nano .env
    ```
 
-   ```Dotenv
+   ```dotenv
    NETWORK_SUBNET=172.16.21.0/24
    NETWORK_GATEWAY=172.16.21.1
    NETWORK_IPRANGE=172.16.21.128/25
@@ -51,4 +51,10 @@ Follow the next instructions to create a network for your project.
 
    source .env
    docker network create --subnet $NETWORK_SUBNET --gateway $NETWORK_GATEWAY --ip-range $NETWORK_IPRANGE "$COMPOSE_PROJECT_NAME"_default
+   ```
+
+6. Assign execute permissions to the `create_network.sh` file:
+
+   ```
+   $ chmod 700 create_network.sh
    ```
