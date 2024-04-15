@@ -1,3 +1,27 @@
 Let's create a network for our project.
 
 ℹ️ Docker relies on networks for internal container communication. Containers that reside on the same network will be able to reach each other using either the internal IP address or the name of the service. Containers that need external visibility (from the host) will need to publish a port via the file `docker-compose.yml` (Docker will automatically handle NAT, firewall, and port forwarding).
+
+Follow the next instructions to create a network for your project.
+
+1. Log in to your node as `admin` user via Secure Shell (SSH).
+
+2. Access the project directory:
+
+   ```
+   $ cd apps/mobybolt
+   ```
+
+3. Create the create_network.sh file and populate it with the following content:
+
+   ```
+   $ nano create_network.sh
+   ```
+
+   ```bash
+   #!/bin/bash
+   set -euo pipefail
+
+   source .env
+   docker network create --subnet $NETWORK_SUBNET --gateway $NETWORK_GATEWAY --ip-range $NETWORK_IPRANGE "$COMPOSE_PROJECT_NAME"_default
+   ```
