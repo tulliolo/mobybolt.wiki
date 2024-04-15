@@ -20,3 +20,9 @@ Let's start creating the base directory structure and files.
 
    COMPOSE_PROJECT_NAME=mobybolt
    ```
+
+4. Create the base [docker compose file](https://docs.docker.com/compose/compose-file/compose-file-v3/):
+
+   ```
+   $ echo "include:" > docker-compose.yml
+   ```
