@@ -5,7 +5,7 @@ Let's start creating the base directory structure and files.
 2. Create the base directory structure and access it:
 
    ```
-   $ mkdir -p apps/mobybolt
+   $ mkdir -m 700 -p apps/mobybolt
    $ cd apps/mobybolt
    ```
 
