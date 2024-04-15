@@ -10,17 +10,33 @@ Let's get all the necessary hardware parts and prepare some passwords.
 
 This guide builds on the readily available personal computer. Although using orchestrators such as [Docker Swarm](https://docs.docker.com/engine/swarm/) or [Kubernetes](https://kubernetes.io/it/) the same principles can be applied in a multihost environment, this scenario is considered out-of-scope.
 
-You need the following hardware:
+You need the following **minimal** hardware:
+
 - **Personal Computer** with x86_64 CPU and 8+ GB RAM
+
 - **Internal storage**: 2+ TB, an SSD is recommended
+
 - **Pen drive**: 4+ GB
+
 - **Temporary monitor** screen or television
+
+- **Temporary keyboard** USB/PS2
+
+You might want the following **recommended** hardware:
+
+- **Personal Computer** with x86_64 CPU and 8+ GB RAM
+
+- **Internal storage for OS**: 64+ GB, an SSD is recommended
+
+- **Internal or USB3 storage for data**: 2+ TB, an SSD is recommended
+
+- **Pen drive**: 4+ GB
+
+- **Temporary monitor** screen or television
+
 - **Temporary keyboard** USB/PS2
 
 You might also want to get this optional hardware:
-- **Internal storage for OS**: 64+ GB, an SSD is recommended
-
-  :warning: a disk dedicated to the operating system is recommended
 
 - **UPS** (uninterruptible power supply)
 
