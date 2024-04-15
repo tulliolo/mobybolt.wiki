@@ -56,5 +56,5 @@ Follow the next instructions to create a network for your project.
 6. Assign execute permissions to the `create_network.sh` file:
 
    ```
-   $ chmod 700 create_network.sh
+   $ chmod u+x create_network.sh
    ```
