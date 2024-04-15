@@ -12,7 +12,15 @@ Follow the next instructions to create a network for your project.
    $ cd apps/mobybolt
    ```
 
-3. Open the `docker-compose.yml` file and append the following content to the end (after the `include` directive):
+3. Open the `.env` file and append the following content to the end:
+
+   ```
+   $ nano .env
+   ```
+
+   
+
+4. Open the `docker-compose.yml` file and append the following content to the end (after the `include` directive):
 
    ```
    $ nano docker-compose.yml
@@ -27,7 +35,7 @@ Follow the next instructions to create a network for your project.
 
    **⚠️ Be sure to follow the exact indentation above... YAML is very sensitive to this!**   
 
-4. Create the create_network.sh script and populate it with the following content:
+5. Create the create_network.sh script and populate it with the following content:
 
    ```
    $ nano create_network.sh
