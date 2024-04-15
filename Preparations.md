@@ -31,7 +31,7 @@ You might also want to get this **optional hardware**:
 
 - **UPS** (uninterruptible power supply)
 
-❗ It is **highly recommended** to have the **secondary storage (SSD, 2+ TB) for data** ([Docker objects](docker#overview) such as images, containers, networks and volumes with all the related data - e.g. timechain, Fulcrum database, etc...). This configuration will simplify the portability of all Docker services in the event of a migration to a new PC, or operating system / primary disk issues. Even in the single-disk configuration, however, we'll still create a separate partition for Docker. You can still migrate the data to a secondary disk at a later time by following this [bonus guide](migrate-docker-data-to-another-disk).
+❗ It is **highly recommended** to have the **secondary storage for data** ([Docker objects](docker#overview) such as images, containers, networks and volumes with all the related data - e.g. timechain, Fulcrum database, etc...). This configuration will simplify the portability of all Docker services in the event of a migration to a new PC, or operating system / primary disk issues. Even in the single-disk configuration, however, we'll still create a separate partition for Docker. You can still migrate the data to a secondary disk at a later time by following this [bonus guide](migrate-docker-data-to-another-disk).
 
 ⚠️ **UPS** is totally optional, but if you intend to implement the lightning node, please consider getting it.
 
