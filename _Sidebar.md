@@ -7,8 +7,8 @@
    5. [Docker](docker) 
 2. ## MobyBolt
    1. ### Setup
-      1. [Project setup](project-setup)
-      2. [Network setup](network-setup)
+      1. [Project Setup](project-setup)
+      2. [Network Setup](network-setup)
    2. ### Basic services
       1. [Reverse Proxy (nginx)](reverse-proxy-nginx)
    3. ### Bitcoin
@@ -16,4 +16,4 @@
 3. ## Bonus Guides
    1. ### System
       1. [Portainer](portainer)
-      2. [Docker data in a secondary disk](docker-data-in-a-secondary-disk)
+      2. [Docker Data in a Secondary Disk](docker-data-in-a-secondary-disk)
