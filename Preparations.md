@@ -27,7 +27,9 @@ You should get the following **recommended hardware**:
 - **Temporary monitor** screen or television
 - **Temporary keyboard** USB/PS2
 
-❗ It is **highly recommended** to have a **secondary storage (SSD, 2+ TB) for Docker data** (images, containers, networks, volumes with all the related data - e.g. timechain, Fulcrum database, etc...). This configuration will allow the portability of all Docker services in the event of a migration to a new PC, or operating system / primary disk issues. Even in the single-disk configuration, however, we'll still create a separate partition for Docker.
+❗ It is **highly recommended** to have a **secondary storage (SSD, 2+ TB) for Docker data** (images, containers, networks, volumes with all the related data - e.g. timechain, Fulcrum database, etc...). This configuration will allow the portability of all Docker services in the event of a migration to a new PC, or operating system / primary disk issues.
+
+ℹ️ Even in the single-disk configuration, however, we'll still create a separate partition for Docker. You can still migrate the data to a secondary disk at a later time by following this [guide](migrate-docker-data-to-another-disk), contained in the Bonus section.
 
 You might also want to get this **optional hardware**:
 
