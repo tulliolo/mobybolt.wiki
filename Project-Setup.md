@@ -27,4 +27,5 @@ Let's start creating the base directory structure and files.
    $ echo "include:" > docker-compose.yml
    ```
 
-ℹ️ The `docker compose` command will operate on the `docker-compose.yml` file located in the same directory where it is run. It will also automatically load all the environment variables contained in the `.env` file.
+ℹ️ The `docker compose` command will operate on the `docker-compose.yml` file located in the same directory where it is run. The `include` directive in the file `docker-compose.yml` will allow us to include the YAML files of the Docker services that we will deploy later.<br/>
+The `docker compose` command will also automatically load all the environment variables contained in the `.env` file.
