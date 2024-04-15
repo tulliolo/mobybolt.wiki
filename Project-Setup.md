@@ -17,7 +17,6 @@ Let's start creating the base directory structure and files.
 
    ```dotenv
    # base env
-
    COMPOSE_PROJECT_NAME=mobybolt
    ```
 
