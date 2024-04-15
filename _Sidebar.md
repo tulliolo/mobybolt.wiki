@@ -7,8 +7,8 @@
    5. [Docker](docker) 
 2. ## MobyBolt
    1. ### Setup
-      1. [Project setup](project setup)
-      2. [Network setup](network setup)
+      1. [Project setup](project-setup)
+      2. [Network setup](network-setup)
    2. ### Basic services
       1. [Reverse Proxy (nginx)](reverse-proxy-nginx)
    3. ### Bitcoin
