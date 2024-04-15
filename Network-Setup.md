@@ -1,6 +1,6 @@
 Let's create a network for our project.
 
-ℹ️ Docker relies on networks for internal container communication. Containers that reside on the same network will be able to reach each other using either the internal IP address or the name of the service. Containers that need external visibility (from the host) will need to publish a port via the file `docker-compose.yml` (Docker will automatically handle NAT, firewall, and port forwarding).
+ℹ️ Docker relies on networks for internal container communication. Containers that reside on the same network will be able to reach each other using either the internal IP address or the name of the service. Containers that need external visibility (from the host) will need to publish a port via the `docker-compose.yml` file (Docker will automatically handle NAT, firewall, and port forwarding).
 
 Follow the next instructions to create a network for your project.
 
@@ -12,7 +12,22 @@ Follow the next instructions to create a network for your project.
    $ cd apps/mobybolt
    ```
 
-3. Create the create_network.sh file and populate it with the following content:
+3. Open the `docker-compose.yml` file and append the following content to the end (after the `include` directive):
+
+   ```
+   $ nano docker-compose.yml
+   ```
+
+   ```
+   networks:
+    default:
+      name: ${COMPOSE_PROJECT_NAME}_default
+      external: true
+   ```
+
+   **⚠️ Be sure to follow the exact indentation above... YAML is very sensitive to this!**   
+
+4. Create the create_network.sh script and populate it with the following content:
 
    ```
    $ nano create_network.sh
