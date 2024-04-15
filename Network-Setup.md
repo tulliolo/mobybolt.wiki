@@ -18,7 +18,11 @@ Follow the next instructions to create a network for your project.
    $ nano .env
    ```
 
-   
+   ```Dotenv
+   NETWORK_SUBNET=172.16.21.0/24
+   NETWORK_GATEWAY=172.16.21.1
+   NETWORK_IPRANGE=172.16.21.128/25
+   ```   
 
 4. Open the `docker-compose.yml` file and append the following content to the end (after the `include` directive):
 
