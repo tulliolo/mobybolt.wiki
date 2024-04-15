@@ -151,4 +151,4 @@ When you want to update Docker, you can temporarily unlock the update, and then 
 
 ❗ It is **highly recommended to [install a secondary disk](docker-data-in-a-secondary-disk)** (SSD, 2+ TB) in which to store all Docker data (images, containers, networks, volumes with all the related data - e.g. timechain, Fulcrum database, etc...). This configuration will allow the portability of all Docker services in the event of a migration to a new PC, or operating system / primary disk issues.
 
-ℹ️ In this guide, all operations will be performed from the command line. If you prefer to have a web/graphical tool to manage Docker and (especially) to easily monitor the status of containers, you can refer to the guide on [Portainer](portainer) in the Bunus section.
+ℹ️ In this guide, all operations will be performed from the command line. If you prefer to have a web/graphical tool to manage Docker and (especially) to easily monitor the status of containers, you can refer to the guide on [Portainer](portainer) in the Bonus section.
