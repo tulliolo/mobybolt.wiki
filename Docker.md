@@ -145,3 +145,7 @@ When you want to update Docker, you can temporarily unlock the update, and then 
 >$ sudo apt full-upgrade
 >$ sudo apt-mark hold docker-ce docker-ce-cli
 >```
+
+# Extras
+
+❗ It is **highly recommended** to [install a secondary disk](docker-data-in-a-secondary-disk) (SSD, 2+ TB) on which to save all Docker data (images, containers, networks, volumes with all the related data - e.g. timechain, Fulcrum database, etc...). This configuration will allow the portability of all Docker services in the event of a migration to a new PC, or operating system issues.
