@@ -1,4 +1,4 @@
-Let's start creating the base directory structure and files.
+Let's start creating the base directory structure and files:
 
 1. Log in to your node as `admin` user via Secure Shell (SSH).
 
@@ -26,6 +26,6 @@ Let's start creating the base directory structure and files.
    $ echo "include:" > docker-compose.yml
    ```
 
-ℹ️ The `docker compose` command will operate on the `docker-compose.yml` file located in the same directory where it is run. The `include` directive in the file `docker-compose.yml` will allow us to include the [YAML](https://yaml.org/) files of the Docker services that we will deploy later.
+💡 The `docker compose` command will operate on the `docker-compose.yml` file located in the same directory where it is run. The `include` directive in the file `docker-compose.yml` will allow us to include the [YAML](https://yaml.org/) files of the Docker services that we will deploy later.
 
-ℹ️ The `docker compose` command will also automatically load all the environment variables contained in the `.env` file.
+💡 The `docker compose` command will also automatically load all the environment variables contained in the `.env` file.
