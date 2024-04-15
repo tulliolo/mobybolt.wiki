@@ -73,9 +73,11 @@ Remove the pen drive.
 
 # Install Debian
 
+Let's install Debian.
+
 ## Install with a secondary drive for data
 
-**⚠️ Follow these instructions if you have the recommended setup with a separate secondary disk for data, otherwise go to the [next section](#install-without-a-secondary-drive-for-data).**
+**⚠️ Follow these instructions if you have the recommended setup with separate disks for the operating system and data, otherwise go to the [next section](#install-without-a-secondary-drive-for-data).**
 
 Plug the **pen drive** in the target MobyBolt Host, together with a **keyboard**, a **monitor** and a **ethernet wire**.
 
@@ -106,6 +108,8 @@ When the Debian menu appears, choose **`Install`** and proceed with the followin
 Once rebooted, log in as **root** and follow the next instructions.
 
 ## Install without a secondary drive for data
+
+**⚠️ Follow these instructions if you have a single disk for OS and data, otherwise go to the [previous section](#install-with-a-secondary-drive-for-data).**
 
 # Install Avahi
 
