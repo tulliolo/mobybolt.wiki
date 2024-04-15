@@ -23,35 +23,35 @@ From your regular PC, direct download Debian by going to the [official website](
 
 Open a terminal and point it to the directory where you downloaded the image (usually, `$HOME/Downloads`):
 
->```
->$ cd $HOME/Downloads
->$ ls | grep debian
->> debian-12.5.0-amd64-netinst.iso
->```
+```
+$ cd $HOME/Downloads
+$ ls | grep debian
+> debian-12.5.0-amd64-netinst.iso
+```
 
->:warning: This is the latest version at the time of writing, in general the output will be like this: `debian-12.X.Y-amd64-netinst.iso`
+:warning: This is the latest version at the time of writing, in general the output will be like this: `debian-12.X.Y-amd64-netinst.iso`
  
 Identify the USB flash drive by running the `sudo fdisk -l` command before and after inserting it (the output will be in the form **`/dev/sdX`**, where X may vary):
 
->```
->$ sudo fdisk -l
->...
->> Disk /dev/sdb: 14,51 GiB, 15581839360 bytes, 30433280 sectors
->> Disk model: MyUSB Drive     
->> Units: sectors of 1 * 512 = 512 bytes
->> Sector size (logical/physical): 512 bytes / 512 bytes
->> I/O size (minimum/optimal): 512 bytes / 512 bytes
->> Disklabel type: dos
->> Disk identifier: 0x1a92d911
->...
->```
+```
+$ sudo fdisk -l
+> ...
+> Disk /dev/sdb: 14,51 GiB, 15581839360 bytes, 30433280 sectors
+> Disk model: MyUSB Drive     
+> Units: sectors of 1 * 512 = 512 bytes
+> Sector size (logical/physical): 512 bytes / 512 bytes
+> I/O size (minimum/optimal): 512 bytes / 512 bytes
+> Disklabel type: dos
+> Disk identifier: 0x1a92d911
+> ...
+```
 
 Create the USB bootable media:
 
->```
->$ cp debian-12.X.Y-amd64-netinst.iso /dev/sdX
->$ sync
->```
+```
+$ cp debian-12.X.Y-amd64-netinst.iso /dev/sdX
+$ sync
+```
 
 Remove the pen drive.
 
@@ -69,7 +69,7 @@ To flash the operating system .iso to the pen drive, we will use the [Balena Etc
 
 Balena Etcher will now flash the operating system to your drive and validate it.
 
->:heavy_check_mark: It should display a "Flash Complete!" message after
+✔️ It should display a "Flash Complete!" message after
 
 Remove the pen drive.
 
@@ -83,24 +83,24 @@ Let's install Debian.
 
 Plug the **pen drive** in the target MobyBolt Host, together with a **keyboard**, a **monitor** and a **ethernet wire**.
 
->:warning: A wired connection is recommended, but if you prefer you can configure wifi during installation
+⚠️ A wired connection is recommended, but if you prefer you can configure wifi during installation
 
 Turn on the PC and press the key quickly to **enter to BIOS setup** or directly to the **boot menu** to select the **pen drive as the 1st boot priority device** (normally, `F9`, `Esc`, `F12`, or `Supr` keys). Save and exit.
 
 When the Debian menu appears, choose **`Install`** and proceed with the following steps:
 1. In **`Select a language`**, pick **`English`**
-2. In **`Select your location`**, pick **`Other->Europe->Italy`**
-> :warning: In this example we assume the Italian location, but you should pick your own
+2. In **`Select your location`**, pick **`Other->Europe->Italy`**<br/>
+   ⚠️ In this example we assume the Italian location, but you should pick your own
 3. In **`Configure locales`**, pick **`United States`**
-4. In **`Configure the keyboard`**, pick **`Italian`**
-> :warning: In this example we assume the Italian keyboard, but you should pick your own
+4. In **`Configure the keyboard`**, pick **`Italian`**<br/>
+   ⚠️ In this example we assume the Italian keyboard, but you should pick your own
 5. In **`Configure the network`**, write **`mobybolt`** as the hostname and leave the domain name empty
-6. In **`Set up users and passwords`** write a simple root password and configure a username **`temp`** with a simple password
-> :bulb: You can safely choose a simple password for **root**, since we will disable root login in the following steps<br/>
-> :bulb: You can safely choose a simple password for **temp**, since this user will be replaced by the **admin** user (you can't use the username "admin" during installation)  
+6. In **`Set up users and passwords`** write a simple root password and configure a username **`temp`** with a simple password<br/>
+   💡 You can safely choose a simple password for **root**, since we will disable root login in the following steps<br/>
+   💡 You can safely choose a simple password for **temp**, since this user will be replaced by the **admin** user (you can't use the username "admin" during installation)  
 7. In **`Partition disks`**, pick **`Guided - use entire disk`**, then select your main disk and choose **`All files in one partition`** as partitioning scheme; then hit **`Finish partitioning and write changes to disk`** and hit **`Yes`**
-8. In **`Configure the package manager`**, hit **`No->Italy->deb.debian.org`** and leave the proxy information blank
-> :warning: In this example we assume the Italian location, but you should pick your own
+8. In **`Configure the package manager`**, hit **`No->Italy->deb.debian.org`** and leave the proxy information blank<br/>
+   ⚠️ In this example we assume the Italian location, but you should pick your own
 9. In **`Configuring popularity context`**, hit **`No`**
 10. In **`Software selection`**, using the space bar deselect all desktop environments and select only the last two entries (**`SSH server`** and **`standard system utilities`**); then hit **`Continue`**
 11. In **`Finish the installation`**, hit **`Continue`** to perform a **reboot** and remove the pen drive
@@ -117,73 +117,73 @@ Once rebooted, log in as **root** and follow the next instructions.
 
 Avahi is a system which facilitates service discovery on a local network via the mDNS/DNS-SD protocol suite. By installing avahi, the node will be reachable on the local network as **`mobybolt.local`**, as well as with the IP address, which can then stay dynamic.
 
->:bulb: To check your current IP address, you can type the command **`ip addr`** and look for an interface name like **`enp0s1`** (wired) or **`wlp2s0`** (wifi). You should then see a line similar to **`inet 192.168.X.Y`**, which is your IP address.
->
->In the following **example** we detect the IP 192.168.122.58 associated with the wired interface enp1s0:
->
->```
->$ ip addr
->> 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
->>     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
->>     inet 127.0.0.1/8 scope host lo
->>        valid_lft forever preferred_lft forever
->>     inet6 ::1/128 scope host noprefixroute 
->>        valid_lft forever preferred_lft forever
->> 2: enp1s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
->>     link/ether 52:54:00:e6:0a:2f brd ff:ff:ff:ff:ff:ff
->>     inet 192.168.122.58/24 brd 192.168.122.255 scope global dynamic enp1s0
->>        valid_lft 3335sec preferred_lft 3335sec
->>     inet6 fe80::5054:ff:fee6:a2f/64 scope link 
->>        valid_lft forever preferred_lft forever
->```
+💡 To check your current IP address, you can type the command **`ip addr`** and look for an interface name like **`enp0s1`** (wired) or **`wlp2s0`** (wifi). You should then see a line similar to **`inet 192.168.X.Y`**, which is your IP address.
+
+In the following **example** we detect the IP 192.168.122.58 associated with the wired interface enp1s0:
+
+```
+$ ip addr
+> 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+>     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+>     inet 127.0.0.1/8 scope host lo
+>        valid_lft forever preferred_lft forever
+>     inet6 ::1/128 scope host noprefixroute 
+>        valid_lft forever preferred_lft forever
+> 2: enp1s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+>     link/ether 52:54:00:e6:0a:2f brd ff:ff:ff:ff:ff:ff
+>     inet 192.168.122.58/24 brd 192.168.122.255 scope global dynamic enp1s0
+>        valid_lft 3335sec preferred_lft 3335sec
+>     inet6 fe80::5054:ff:fee6:a2f/64 scope link 
+>        valid_lft forever preferred_lft forever
+```
 
 To install and run Avahi, run the following command:
 
->```
->$ apt install -y avahi-daemon
->```
+```
+$ apt install -y avahi-daemon
+```
 
 # Configure the admin user
 
 * Remove the **temp** user (do not worry about the "`userdel: temp mail spool (/var/mail/temp) not found`" message):
 
-  >```
-  >$ userdel -rf temp
-  >> userdel: temp mail spool (/var/mail/temp) not found
-  >```
+  ```
+  $ userdel -rf temp
+  > userdel: temp mail spool (/var/mail/temp) not found
+  ```
 
 * Install **sudo**
 
-  >```
-  >$ apt install -y sudo vim
-  >```
+  ```
+  $ apt install -y sudo vim
+  ```
 
 * Create the **admin** user with your **Password [ A ]**:
 
-  >```
-  >$ adduser --comment "" admin
-  >> Adding user `admin' ...
-  >> Adding new group `admin' (1000) ...
-  >> Adding new user `admin' (1000) with group `admin (1000)' ...
-  >> Creating home directory `/home/admin' ...
-  >> Copying files from `/etc/skel' ...
-  >> New password: 
-  >> Retype new password: 
-  >> passwd: password updated successfully
-  >> Adding new user `admin' to supplemental / extra groups `users' ...
-  >> Adding user `admin' to group `users' ...
-  >```
+  ```
+  $ adduser --comment "" admin
+  > Adding user `admin' ...
+  > Adding new group `admin' (1000) ...
+  > Adding new user `admin' (1000) with group `admin (1000)' ...
+  > Creating home directory `/home/admin' ...
+  > Copying files from `/etc/skel' ...
+  > New password: 
+  > Retype new password: 
+  > passwd: password updated successfully
+  > Adding new user `admin' to supplemental / extra groups `users' ...
+  > Adding user `admin' to group `users' ...
+  ```
 
 * Add the **admin** user to some groups:
 
-  >```
-  >$ usermod -a -G adm,audio,cdrom,dip,floppy,netdev,plugdev,sudo,users,video admin
-  >```
+  ```
+  $ usermod -a -G adm,audio,cdrom,dip,floppy,netdev,plugdev,sudo,users,video admin
+  ```
 
 * Logout:
 
-  >```
-  >$ logout
-  >```
+  ```
+  $ logout
+  ```
 
 You can now disconnect the keyboard and monitor and continue the installation remotely.
