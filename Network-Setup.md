@@ -2,7 +2,11 @@ Let's create a network for our project.
 
 ℹ️ Docker relies on networks for internal container communication. Containers that reside on the same network will be able to reach each other using either the internal IP address or the name of the service. Containers that need external visibility (from the host) will need to publish a port via the `docker-compose.yml` file (Docker will automatically handle NAT, firewall, and port forwarding).
 
-Follow the next instructions to create a network for your project.
+Follow the next instructions to create a **`mobybolt_default`** network with the following values:
+
+**Subnet (NETWORK_SUBNET)** | **Gateway (NETWORK_GATEWAY)** | **DHCP Range (NETWORK_IPRANGE)**
+:---:|:---:|:---:
+172.16.21.0/24 | 172.16.21.1 | 172.16.21.128-255
 
 1. Log in to your node as `admin` user via Secure Shell (SSH).
 
