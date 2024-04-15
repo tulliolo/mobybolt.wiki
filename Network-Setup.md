@@ -1,0 +1,3 @@
+Let's create a network for our project.
+
+ℹ️ Docker relies on networks for internal container communication. Containers that reside on the same network will be able to reach each other using either the internal IP address or the name of the service. Containers that need external visibility (from the host) will need to publish a port via the file `docker-compose.yml` (Docker will automatically handle NAT, firewall, and port forwarding).
