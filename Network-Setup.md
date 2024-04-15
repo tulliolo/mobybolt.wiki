@@ -39,7 +39,7 @@ Follow the next instructions to create a network for your project.
 
    **⚠️ Be sure to follow the exact indentation above... YAML is very sensitive to this!**   
 
-5. Create the create_network.sh script and populate it with the following content:
+5. Create the `create_network.sh` script and populate it with the following content:
 
    ```
    $ nano create_network.sh
@@ -57,4 +57,16 @@ Follow the next instructions to create a network for your project.
 
    ```
    $ chmod u+x create_network.sh
+   ```
+
+7. Run the `create_network.sh` script:
+
+   ```
+   $ ./create_network.sh
+   ```
+
+8. Verify the creation of the `mobybolt_default` network:
+
+   ```
+   $ docker network ls
    ```
