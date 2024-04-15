@@ -1,6 +1,6 @@
 If you want to use a different disk to store Docker data (with blockchain and other databases) independently of the disk of the system, you can follow these instructions.
 
-:warning: This configuration is **optional, but highly recommended**: in this way, in case of migration to another PC, it will be enough to reinstall the operating system and Docker, reconnect the secondary disk, and all Docker applications will restart in the same state as before.
+:warning: This configuration is optional, but **highly recommended**: in this way, in case of migration to another PC, it will be enough to reinstall the operating system and Docker, reconnect the secondary disk, and all Docker applications will restart in the same state as before.
 
 # Identify the secondary disk
 
