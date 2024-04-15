@@ -2,11 +2,13 @@ Let's create a network for our project.
 
 ℹ️ Docker relies on networks for internal container communication. Containers that reside on the same network will be able to reach each other using either the internal IP address or the name of the service. Containers that need external visibility (from the host) will need to publish a port via the `docker-compose.yml` file (Docker will automatically handle NAT, firewall, and port forwarding).
 
-Follow the next instructions to create a **`mobybolt_default`** network with the following values:
+Follow the next instructions to create a project network with the following values:
 
-**Subnet (NETWORK_SUBNET)** | **Gateway (NETWORK_GATEWAY)** | **DHCP Range (NETWORK_IPRANGE)**
-:---:|:---:|:---:
-172.16.21.0/24 | 172.16.21.1 | 172.16.21.128-255
+**Name** | **Subnet<br/>(NETWORK_SUBNET)** | **Gateway<br/>(NETWORK_GATEWAY)** | **DHCP Range<br/>(NETWORK_IPRANGE)**
+:---:|:---:|:---:|:---:
+mobybolt_default | 172.16.21.0/24 | 172.16.21.1 | 172.16.21.128-254
+
+***
 
 1. Log in to your node as `admin` user via Secure Shell (SSH).
 
@@ -74,3 +76,5 @@ Follow the next instructions to create a **`mobybolt_default`** network with the
    ```
    $ docker network ls
    ```
+
+💡 Each container will automatically receive an address from the configured DHCP range. Alternatively, we keep an address range (172.16.0.2-127) reserved for static addressing. Static addressing (generally not necessary, since services can be invoked by name) will only be used for containers to be reached within the bitcoin service. In fact, if you wanted to implement the (optional) configuration in Bitcoin Core to reject non-private networks, name resolution would be disabled and you could only reach other containers via IP address.
