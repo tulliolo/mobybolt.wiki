@@ -4,11 +4,11 @@ Let's create a network for our project.
 
 Follow the next instructions to create a project network with the following values:
 
-**Name** | **Subnet<br/>(NETWORK_SUBNET)** | **Gateway<br/>(NETWORK_GATEWAY)** | **DHCP Range<br/>(NETWORK_IPRANGE)** | **Static Range** |
+**Name** | **Subnet<br/>(NETWORK_SUBNET)** | **Gateway<br/>(NETWORK_GATEWAY)** | **Dynamic Range<br/>(NETWORK_IPRANGE)** | **Static Range** |
 :---:|:---:|:---:|:---:|:---:
 **mobybolt_default** | 172.16.21.0-255 | 172.16.21.1 | 172.16.21.128-254 | 172.16.21.2-127 |
 
-💡 Each container will automatically receive an address from the configured **DHCP address range** (172.16.21.128-254). In addition, we keep a **static address range** (172.16.21.2-127). Static addressing (generally not necessary, since services can be invoked by name) will be used exclusively for the bitcoin service itself and for the containers that the bitcoin service needs to reach (tor, i2p). In fact, if you wanted to implement the (optional) configuration in Bitcoin Core to reject non-private networks, name resolution would be disabled and you could only reach other containers via the IP address (which will therefore have to be static).
+💡 Each container will automatically receive an address from the configured **dynamic DHCP address range** (172.16.21.128-254). In addition, we keep a **static address range** (172.16.21.2-127). Static addressing (generally not necessary, since services can be invoked by name) will be used exclusively for the bitcoin service itself and for the containers that the bitcoin service needs to reach (tor, i2p). In fact, if you wanted to implement the (optional) configuration in Bitcoin Core to reject non-private networks, name resolution would be disabled and you could only reach other containers via the IP address (which will therefore have to be static).
 
 # Operational Steps
 
