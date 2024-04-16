@@ -21,7 +21,7 @@ You need the following **minimal hardware**:
 You should get the following **recommended hardware**:
 
 - **Personal Computer** with x86_64 CPU and 8+ GB RAM
-- **Primary internal storage for OS**: 32+ GB, an SSD is recommended
+- **Primary internal storage for OS**: 64+ GB, an SSD is recommended
 - **Secondary internal or USB3 storage for data**: 2+ TB, an SSD is recommended
 - **Pen drive**: 4+ GB
 - **Temporary monitor** screen or television
