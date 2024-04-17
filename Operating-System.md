@@ -86,49 +86,49 @@ Turn on the PC and press the key quickly to **enter to BIOS setup** or directly 
 
 When the Debian menu appears, choose **`Graphical install`** and proceed with the following steps:
 
-1. In **`Select a language`** pick `English` and hit `enter/continue`
+1. In **`Select a language`** pick `English` and hit `Enter/Continue`
 2. In **`Select your location`**:
-   1. pick `other` and hit `enter/continue`
-   2. pick `Europe` and hit `enter/continue`
-   3. pick `Italy` and hit `enter/continue`
-3. In **`Configure locales`** pick `United States` and hit `enter/continue`
-4. In **`Configure the keyboard`** pick `Italian` and hit `enter/continue`
+   1. pick `other` and hit `Enter/Continue`
+   2. pick `Europe` and hit `Enter/Continue`
+   3. pick `Italy` and hit `Enter/Continue`
+3. In **`Configure locales`** pick `United States` and hit `Enter/Continue`
+4. In **`Configure the keyboard`** pick `Italian` and hit `Enter/Continue`
 5. In **`Configure the network`**:
-   1. in `Hostname` write `mobybolt` and hit `enter/continue`
-   2. leave the `Domain name` field blank and hit `enter/continue`
+   1. in `Hostname` write `mobybolt` and hit `Enter/Continue`
+   2. leave the `Domain name` field blank and hit `Enter/Continue`
 6. In **`Set up users and passwords`**:
-   1. write twice a _simple root password_ it in the proper fields and hit `enter/continue`
-   2. leave the `Full name for the new user` field blank and hit `enter/continue`
-   3. in `Username for your account` write `temp` and hit `enter/continue`
-   4. write twice a _simple temp password_ it in the proper fields and hit `enter/continue`
+   1. write twice a _simple root password_ it in the proper fields and hit `Enter/Continue`
+   2. leave the `Full name for the new user` field blank and hit `Enter/Continue`
+   3. in `Username for your account` write `temp` and hit `Enter/Continue`
+   4. write twice a _simple temp password_ it in the proper fields and hit `Enter/Continue`
 
    ℹ️ You can safely choose a simple password for the **root** user, since we will disable root login in the following steps<br/>
    ℹ️ You can safely choose a simple password for the **temp** user, since this user will be replaced by the **admin** user (you can't use the username "admin" during installation)
 
 7. In **`Partition disks`**:
-   1. pick `Guided - use entire disk` and hit `enter/continue`
-   2. in `Select disk to partition` pick the smallest disk and hit `enter/continue`
-   3. in `Partitioning scheme` pick `All files in one partition (recommended for new users)` and hit `enter/continue`
+   1. pick `Guided - use entire disk` and hit `Enter/Continue`
+   2. in `Select disk to partition` pick the smallest disk and hit `Enter/Continue`
+   3. in `Partitioning scheme` pick `All files in one partition (recommended for new users)` and hit `Enter/Continue`
    4. in the overwiew window, ⚠️ **only if you have a secondary storage for data** ⚠️: 
-      1. pick the largest disk and hit `enter/continue`
-      2. in `Create new empty partition table for this device?` pick `Yes` and hit `enter/continue`
-      3. in the overview window pick the `FREE SPACE` related to the secondary drive and hit `enter/continue`
-      4. in `How to use this free space` pick `Create a new partition` and hit `enter/continue`
-      5. in `New partition size` write `max` and hit `enter/continue`
-      6. in `Partition settings` pick `Mount point` and hit `enter/continue`
-      7. in `Mount point for this partition` pick `Enter manually` and hit `enter/continue`
-      8. in `Mount point for this partition` write `/var/lib/docker` and hit `enter/continue`
-      9. in `Partition settings` pick `Done setting up the partition` and hit `enter/continue`
-   5. in the overview window pick `Finish partitioning and write changes to disk` and hit `enter/continue`
-   6. in `Write the changes to disks?` pick `Yes` and hit `enter/continue`
+      1. pick the largest disk and hit `Enter/Continue`
+      2. in `Create new empty partition table for this device?` pick `Yes` and hit `Enter/Continue`
+      3. in the overview window pick the `FREE SPACE` related to the secondary drive and hit `Enter/Continue`
+      4. in `How to use this free space` pick `Create a new partition` and hit `Enter/Continue`
+      5. in `New partition size` write `max` and hit `Enter/Continue`
+      6. in `Partition settings` pick `Mount point` and hit `Enter/Continue`
+      7. in `Mount point for this partition` pick `Enter manually` and hit `Enter/Continue`
+      8. in `Mount point for this partition` write `/var/lib/docker` and hit `Enter/Continue`
+      9. in `Partition settings` pick `Done setting up the partition` and hit `Enter/Continue`
+   5. in the overview window pick `Finish partitioning and write changes to disk` and hit `Enter/Continue`
+   6. in `Write the changes to disks?` pick `Yes` and hit `Enter/Continue`
 8. In **`Configure the package manager`**:
-   1. in `Scan extra installation media` pick `No` and hit `enter/continue`
-   2. in `Debian archive mirror country` pick `Italy` and hit `enter/continue`
-   3. in `Debian archive mirror` pick `deb.debian.org` and hit `enter/continue`
-   4. leave the `HTTP proxy information` field blank and hit `enter/continue`
-9. In **`Configure the popularity-context`** pick `No` and hit `enter/continue`
-10. In **`Software selection`** pick only `SSH server` and `standard system utilities`, uncheck all the other options, and hit `enter/continue`
-11. In **`Finish the installation`** hit `enter/continue` to reboot and remove the pen drive
+   1. in `Scan extra installation media` pick `No` and hit `Enter/Continue`
+   2. in `Debian archive mirror country` pick `Italy` and hit `Enter/Continue`
+   3. in `Debian archive mirror` pick `deb.debian.org` and hit `Enter/Continue`
+   4. leave the `HTTP proxy information` field blank and hit `Enter/Continue`
+9. In **`Configure the popularity-context`** pick `No` and hit `Enter/Continue`
+10. In **`Software selection`** pick only `SSH server` and `standard system utilities`, uncheck all the other options, and hit `Enter/Continue`
+11. In **`Finish the installation`** hit `Enter/Continue` to reboot and remove the pen drive
 
 ![debian-install_animated](https://github.com/tulliolo/mobybolt/assets/23398432/6e62c855-237a-46eb-8f9c-fc7191f41609)
 
