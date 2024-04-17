@@ -43,3 +43,39 @@ After specifying your private key file in the PuTTY configuration, you’re all 
   ```
   $ brew install ssh-copy-id
   ```
+
+# Disable password login
+
+- Log in to the MobyBolt PC as `admin` using SSH with your SSH key. You shouldn't be prompted for the admin's password anymore.
+
+- Edit the ssh configuration file `/etc/ssh/sshd_config` to harden our security:
+
+  ``` 
+  $ sudo nano /etc/ssh/sshd_config
+  ```
+
+- Uncomment the following option to disable password authentication:
+
+  ```editor-config
+  PasswordAuthentication no
+  ```
+
+- Below the commented out `ChallengeResponseAuthentication` option, add the following line to disable s/key, a one-time password authentification. Save and exit.
+
+  ```editor-config
+  #ChallengeResponseAuthentication no
+  KbdInteractiveAuthentication no
+  ```
+
+- Restart the SSH daemon, then exit your session:
+
+  ```
+  $ sudo systemctl restart sshd
+  $ exit
+  ```
+
+- Log in again with user `admin`
+
+You can no longer log in with a password. User `admin` is the only user that has the necessary SSH keys, no other user can log in remotely.
+
+❗ Backup your SSH keys! You will need to attach a screen and keyboard to your MobyBolt PC if you lose them.
