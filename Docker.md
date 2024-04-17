@@ -29,18 +29,18 @@ Docker Compose is a tool for defining and running multi-container applications. 
 
 First, let's create a configuration file with `nano`:
 
->```
->$ sudo mkdir -p /etc/docker
->$ sudo nano /etc/docker/daemon.json
->```
+```
+$ sudo mkdir -p /etc/docker
+$ sudo nano /etc/docker/daemon.json
+```
 
 Copy the following contents into the newly created file (`Ctrl-O` to save and `Ctrl-X` to exit):
 
->```json
->{
->   "log-driver": "local"
->}
->```
+```json
+{
+   "log-driver": "local"
+}
+```
 
 With this configuration we will instruct Docker to use a `log-driver` of type `local`: the logs will be written (with rotation) inside the containers themselves, and can be read with the command `docker logs <container_name>`.
 
@@ -48,81 +48,79 @@ Now we can install Docker and Docker Compose by following the next steps:
 
 1. Setup Docker's `apt` repository:
 
-   >```
-   ># Add Docker's official GPG key:
-   >$ sudo apt-get update
-   >$ sudo apt-get install ca-certificates curl
-   >$ sudo install -m 0755 -d /etc/apt/keyrings
-   >$ sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
-   >$ sudo chmod a+r /etc/apt/keyrings/docker.asc
-   >
-   ># Add the repository to Apt sources:
-   >$ echo \
-   >    "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian \
-   >    $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
-   >    sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-   >$ sudo apt-get update
-   >> Hit:1 http://security.debian.org/debian-security bookworm-security InRelease
-   >> Hit:2 http://deb.debian.org/debian bookworm InRelease       
-   >> Hit:3 http://deb.debian.org/debian bookworm-updates InRelease
-   >> Get:4 https://download.docker.com/linux/debian bookworm InRelease [43.3 kB]
-   >> Get:5 https://download.docker.com/linux/debian bookworm/stable amd64 Packages [19.7 kB]
-   >> Fetched 63.0 kB in 1s (73.9 kB/s)
-   >> Reading package lists... Done
-   >```
+   ```
+   # Add Docker's official GPG key:
+   $ sudo apt-get update
+   $ sudo apt-get install ca-certificates curl
+   $ sudo install -m 0755 -d /etc/apt/keyrings
+   $ sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+   $ sudo chmod a+r /etc/apt/keyrings/docker.asc
+   
+   # Add the repository to Apt sources:
+   $ echo \
+       "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian \
+       $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+       sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+   $ sudo apt-get update
+   > ...
+   > Get:4 https://download.docker.com/linux/debian bookworm InRelease [43.3 kB]
+   > Get:5 https://download.docker.com/linux/debian bookworm/stable amd64 Packages [19.7 kB]
+   > ...
+   > Reading package lists... Done
+   ```
 
 2. Install the Docker packages:
 
-   >```
-   >$ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-   >> ...
-   >> Setting up docker-ce (5:26.0.0-1~debian.12~bookworm) ...
-   >> Created symlink /etc/systemd/system/multi-user.target.wants/docker.service → /lib/systemd/system/docker.service.
-   >> Created symlink /etc/systemd/system/sockets.target.wants/docker.socket → /lib/systemd/system/docker.socket.
-   >> Processing triggers for man-db (2.11.2-2) ...
-   >> Processing triggers for libc-bin (2.36-9+deb12u4) ...
-   >```
+   ```
+   $ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+   > ...
+   > Setting up docker-ce (5:26.0.0-1~debian.12~bookworm) ...
+   > Created symlink /etc/systemd/system/multi-user.target.wants/docker.service → /lib/systemd/system/docker.service.
+   > Created symlink /etc/systemd/system/sockets.target.wants/docker.socket → /lib/systemd/system/docker.socket.
+   > Processing triggers for man-db (2.11.2-2) ...
+   > Processing triggers for libc-bin (2.36-9+deb12u4) ...
+   ```
 
 3. Add the `admin` user to the `docker` group:
 
-   >```
-   >$ sudo usermod -a -G docker admin
-   >$ su - $USER
-   >$ groups
-   >> admin adm cdrom floppy sudo audio dip video plugdev users netdev docker
-   >```
+   ```
+   $ sudo usermod -a -G docker admin
+   $ su - $USER
+   $ groups
+   > admin adm cdrom floppy sudo audio dip video plugdev users netdev docker
+   ```
 
 4. Verify that the installation is successful by running the `hello-world` image:
 
-   >```
-   >$ docker run hello-world
-   >> Unable to find image 'hello-world:latest' locally
-   >> latest: Pulling from library/hello-world
-   >> c1ec31eb5944: Pull complete 
-   >> Digest: sha256:53641cd209a4fecfc68e21a99871ce8c6920b2e7502df0a20671c6fccc73a7c6
-   >> Status: Downloaded newer image for hello-world:latest
-   >>
-   >> Hello from Docker!
-   >> This message shows that your installation appears to be working correctly.
-   >>
-   >> To generate this message, Docker took the following steps:
-   >>  1. The Docker client contacted the Docker daemon.
-   >>  2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
-   >>     (amd64)
-   >>  3. The Docker daemon created a new container from that image which runs the
-   >>     executable that produces the output you are currently reading.
-   >>  4. The Docker daemon streamed that output to the Docker client, which sent it
-   >>     to your terminal.
-   >>
-   >> To try something more ambitious, you can run an Ubuntu container with:
-   >>  $ docker run -it ubuntu bash
-   >>
-   >> Share images, automate workflows, and more with a free Docker ID:
-   >>  https://hub.docker.com/
-   >>
-   >> For more examples and ideas, visit:
-   >>  https://docs.docker.com/get-started/
-   >```
+   ```
+   $ docker run hello-world
+   > Unable to find image 'hello-world:latest' locally
+   > latest: Pulling from library/hello-world
+   > c1ec31eb5944: Pull complete 
+   > Digest: sha256:53641cd209a4fecfc68e21a99871ce8c6920b2e7502df0a20671c6fccc73a7c6
+   > Status: Downloaded newer image for hello-world:latest
+   >
+   > Hello from Docker!
+   > This message shows that your installation appears to be working correctly.
+   >
+   > To generate this message, Docker took the following steps:
+   >  1. The Docker client contacted the Docker daemon.
+   >  2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+   >     (amd64)
+   >  3. The Docker daemon created a new container from that image which runs the
+   >     executable that produces the output you are currently reading.
+   >  4. The Docker daemon streamed that output to the Docker client, which sent it
+   >     to your terminal.
+   >
+   > To try something more ambitious, you can run an Ubuntu container with:
+   >  $ docker run -it ubuntu bash
+   >
+   > Share images, automate workflows, and more with a free Docker ID:
+   >  https://hub.docker.com/
+   >
+   > For more examples and ideas, visit:
+   >  https://docs.docker.com/get-started/
+   ```
 
 # Disable update (optional)
 
@@ -130,22 +128,22 @@ Now we can install Docker and Docker Compose by following the next steps:
 
 To avoid this behavior, you can use the following command to disable the Docker upgrade and freeze the current version:
 
->```
->$ sudo apt-mark hold docker-ce docker-ce-cli
->> docker-ce set on hold.
->> docker-ce-cli set on hold.
->```
+```
+$ sudo apt-mark hold docker-ce docker-ce-cli
+> docker-ce set on hold.
+> docker-ce-cli set on hold.
+```
 
 When you want to update Docker, you can temporarily unlock the update, and then re-enter the lock:
 
->```
->$ sudo apt-mark unhold docker-ce docker-ce-cli
->> Canceled hold on docker-ce.
->> Canceled hold on docker-ce-cli.
->$ sudo apt update
->$ sudo apt full-upgrade
->$ sudo apt-mark hold docker-ce docker-ce-cli
->```
+```
+$ sudo apt-mark unhold docker-ce docker-ce-cli
+> Canceled hold on docker-ce.
+> Canceled hold on docker-ce-cli.
+$ sudo apt update
+$ sudo apt full-upgrade
+$ sudo apt-mark hold docker-ce docker-ce-cli
+```
 
 # Extras
 
