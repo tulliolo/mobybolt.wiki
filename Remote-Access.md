@@ -21,6 +21,7 @@ Your MobyBolt PC is starting and gets a new address from your home network. Give
   > PING mobybolt.local (192.168.122.58) 56(84) bytes of data.
   > 64 bytes from 192.168.122.58 (192.168.122.58): icmp_seq=1 ttl=64 time=88.1 ms
   > 64 bytes from 192.168.122.58 (192.168.122.58): icmp_seq=2 ttl=64 time=61.5 ms
+  > ...
   ```
 
 - If the ping command fails or does not return anything, you need to manually look for your IP. This is a common challenge: just follow the method suggested [here](https://github.com/tulliolo/mobybolt/wiki/operating-system#install-avahi).
