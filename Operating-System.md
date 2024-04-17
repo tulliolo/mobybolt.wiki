@@ -104,8 +104,8 @@ When the Debian menu appears, choose **`Graphical install`** and proceed with th
    3. write `temp` in the `Username for your account` field and hit `enter/continue`
    4. write twice a _simple_ temp password it in the proper fields and hit `enter/continue`
 
-   💡 You can safely choose a simple password for the **root** user, since we will disable root login in the following steps<br/>
-   💡 You can safely choose a simple password for the **temp** user, since this user will be replaced by the **admin** user (you can't use the username "admin" during installation)
+   ℹ️ You can safely choose a simple password for the **root** user, since we will disable root login in the following steps<br/>
+   ℹ️ You can safely choose a simple password for the **temp** user, since this user will be replaced by the **admin** user (you can't use the username "admin" during installation)
 
 7. In **`Partition disks`**:
    1. pick `Guided - use entire disk` and hit `enter/continue`
@@ -120,7 +120,9 @@ When the Debian menu appears, choose **`Graphical install`** and proceed with th
       6. in `Partition settings` pick `Mount point` and hit `enter/continue`
       7. in `Mount point for this partition` pick `Enter manually` and hit `enter/continue`
       8. in `Mount point for this partition` write `/var/lib/docker` and hit `enter/continue`
-      9. in `Partition settings` pick `Done setting up the partition` and hit `enter/continue`   
+      9. in `Partition settings` pick `Done setting up the partition` and hit `enter/continue`
+   5. in the overview window pick `Finish partitioning and write changes to disk` and hit `enter/continue`
+   6. in `Write the changes to disks?` pick `Yes` and hit `enter/continue` 
 
 ## Backup
 
