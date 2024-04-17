@@ -1,6 +1,6 @@
 You can take advantage of this guide in the following situations:
 
-- you have already installed MobyBolt on a single disk and want to migrate to the configuration with separate storage for Docker data;
+- you have already installed MobyBolt on a single disk and want to migrate to the configuration with a separate storage for Docker data;
 - you want to replace the disk for Docker data that is already on your system.
 
 
