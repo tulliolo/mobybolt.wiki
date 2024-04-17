@@ -77,8 +77,7 @@ Let's install Debian.
 
 Plug the **pen drive** in the target MobyBolt Host, together with a **keyboard**, a **monitor**, a **mouse (optional)** and a **ethernet wire**.
 
-⚠️ A wired connection is recommended, but if you prefer you can configure wifi during installation
-
+ℹ️  A wired connection is recommended, but if you prefer you can configure wifi during installation
 ℹ️ The use of the mouse is optional, you can also navigate between the installation settings using the `arrow` and `tab` keys.
 
 Below is the Debian installation procedure. At the bottom, you'll also find an animated gif that reports the entire process.
