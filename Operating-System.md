@@ -132,35 +132,7 @@ When the Debian menu appears, choose **`Graphical install`** and proceed with th
 10. In **`Software selection`** pick only `SSH server` and `standard system utilities, leave all the other options unchecked, and hit `enter/continue`
 11. In **`Finish the installation`** hit `enter/continue` to reboot and remove the pen drive
 
-## Backup
-
-**⚠️ Follow these instructions if you have the recommended setup with separate disks for the operating system and data, otherwise go to the [next section](#install-without-a-secondary-drive-for-data).**
-
-Plug the **pen drive** in the target MobyBolt Host, together with a **keyboard**, a **monitor** and a **ethernet wire**.
-
-⚠️ A wired connection is recommended, but if you prefer you can configure wifi during installation
-
-Turn on the PC and press the key quickly to **enter to BIOS setup** or directly to the **boot menu** to select the **pen drive as the 1st boot priority device** (normally, `F9`, `Esc`, `F12`, or `Supr` keys). Save and exit.
-
-When the Debian menu appears, choose **`Install`** and proceed with the following steps:
-1. In **`Select a language`**, pick **`English`**
-2. In **`Select your location`**, pick **`Other->Europe->Italy`**<br/>
-   ⚠️ In this example we assume the Italian location, but you should pick your own
-3. In **`Configure locales`**, pick **`United States`**
-4. In **`Configure the keyboard`**, pick **`Italian`**<br/>
-   ⚠️ In this example we assume the Italian keyboard, but you should pick your own
-5. In **`Configure the network`**, write **`mobybolt`** as the hostname and leave the domain name empty
-6. In **`Set up users and passwords`** write a simple root password and configure a username **`temp`** with a simple password<br/>
-   💡 You can safely choose a simple password for **root**, since we will disable root login in the following steps<br/>
-   💡 You can safely choose a simple password for **temp**, since this user will be replaced by the **admin** user (you can't use the username "admin" during installation)  
-7. In **`Partition disks`**, pick **`Guided - use entire disk`**, then select your main disk and choose **`All files in one partition`** as partitioning scheme; then hit **`Finish partitioning and write changes to disk`** and hit **`Yes`**
-8. In **`Configure the package manager`**, hit **`No->Italy->deb.debian.org`** and leave the proxy information blank<br/>
-   ⚠️ In this example we assume the Italian location, but you should pick your own
-9. In **`Configuring popularity context`**, hit **`No`**
-10. In **`Software selection`**, using the space bar deselect all desktop environments and select only the last two entries (**`SSH server`** and **`standard system utilities`**); then hit **`Continue`**
-11. In **`Finish the installation`**, hit **`Continue`** to perform a **reboot** and remove the pen drive
-
-![debian-install_animated](https://github.com/tulliolo/mobybolt/assets/23398432/f691d5f5-d3ae-4a74-9424-e45905bfd7b6)
+![debian-install_animated](https://github.com/tulliolo/mobybolt/assets/23398432/6e62c855-237a-46eb-8f9c-fc7191f41609)
 
 Once rebooted, log in as **root** and follow the next instructions.
 
