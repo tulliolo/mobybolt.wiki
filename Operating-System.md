@@ -75,6 +75,14 @@ Remove the pen drive.
 
 Let's install Debian.
 
+Plug the **pen drive** in the target MobyBolt Host, together with a **keyboard**, a **monitor**, a **mouse (optional)** and a **ethernet wire**.
+
+⚠️ A wired connection is recommended, but if you prefer you can configure wifi during installation
+
+ℹ️ The use of the mouse is optional, you can also navigate between the installation settings using the `arrow` and `tab` keys.
+
+Turn on the PC and press the key quickly to **enter to BIOS setup** or directly to the **boot menu** to select the **pen drive as the 1st boot priority device** (normally, `F9`, `Esc`, `F12`, or `Supr` keys). Save and exit.
+
 ## Backup
 
 **⚠️ Follow these instructions if you have the recommended setup with separate disks for the operating system and data, otherwise go to the [next section](#install-without-a-secondary-drive-for-data).**
