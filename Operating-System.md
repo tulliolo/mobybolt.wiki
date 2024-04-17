@@ -77,7 +77,7 @@ Let's install Debian.
 
 Plug the **pen drive** in the target MobyBolt Host, together with a **keyboard**, a **monitor**, a **mouse (optional)** and a **ethernet wire**.
 
-ℹ️  A wired connection is recommended, but if you prefer you can configure wifi during installation<br/>
+ℹ️  A wired connection is recommended, but if you prefer you can configure wifi during installation (the procedure is not reported)<br/>
 ℹ️ The use of the mouse is optional, you can also navigate between the installation settings using the `arrow` and `tab` keys.
 
 Below is the Debian installation procedure. At the bottom, you'll also find an animated gif that reports the entire process.
@@ -93,6 +93,11 @@ When the Debian menu appears, choose **`Graphical install`** and proceed with th
    1. pick `other` and hit `enter/continue`
    2. pick `Europe` and hit `enter/continue`
    3. pick `Italy` and hit `enter/continue`
+3. In `Configure locales` pick `United States` and hit `enter/continue`
+4. In `Configure the keyboard` pick `Italian` and hit `enter/continue`
+5. In `Configure the network`:
+   1. write `mobybolt` in the `Hostname` field and hit `enter/continue`
+   2. leave the `Domain name` field blank and hit `enter/continue`
 
 ## Backup
 
