@@ -4,7 +4,7 @@ It's finally time to install and configure [Docker](https://docs.docker.com/get-
 >- [Overview](#overview)
 >- [Install](#install)
 >- [Disable update (optional)](#disable-update-optional)
->- [Extras](#extras)
+>- [Install Portainer (optional)](#install-portainer-optional)
 
 # Overview
 
@@ -145,8 +145,6 @@ $ sudo apt full-upgrade
 $ sudo apt-mark hold docker-ce docker-ce-cli
 ```
 
-# Extras
+# Install Portainer (optional)
 
-❗ It is **highly recommended to [install a secondary disk](docker-data-in-a-secondary-disk)** (SSD, 2+ TB) in which to store all Docker data (images, containers, networks, volumes with all the related data - e.g. timechain, Fulcrum database, etc...). This configuration will allow the portability of all Docker services in the event of a migration to a new PC, or operating system / primary disk issues.
-
-ℹ️ In this guide, all operations will be performed from the command line. If you prefer to have a web/graphical tool to manage Docker and (especially) to easily monitor the status of containers, you can refer to the guide on [Portainer](portainer) in the Bonus section.
+In this guide, all operations will be performed from the command line. If you prefer to have a web/graphical tool to manage Docker and (especially) to easily monitor the status of the containers, you can refer to the bonus guide on [Portainer](portainer).
