@@ -30,7 +30,7 @@ You should get the following **recommended hardware**:
 You might also want to get this **optional hardware**:
 
 - **UPS** (uninterruptible power supply)
-- **Temporary mouse** (for the installation phase)
+- **Temporary mouse** USB/PS2 (for the installation phase)
 
 ❗ It is **highly recommended** to have the **secondary storage for data** ([Docker objects](docker#overview) such as images, containers, networks and volumes with all the related data - e.g. timechain, Fulcrum database, etc...). This configuration will simplify the portability of all Docker services in the event of a migration to a new PC, or operating system / primary disk issues.
 
