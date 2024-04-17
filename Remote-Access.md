@@ -50,15 +50,7 @@ $ ssh admin@mobybolt.local
 > Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
 > Warning: Permanently added 'mobybolt.local' (ED25519) to the list of known hosts.
 > admin@mobybolt.local's password: 
-> Linux mobybolt 6.1.0-18-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.76-1 (2024-02-01) x86_64
->
-> The programs included with the Debian GNU/Linux system are free software;
-> the exact distribution terms for each program are described in the
-> individual files in /usr/share/doc/*/copyright.
->
-> Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
-> permitted by applicable law.
-> Last login: Mon Apr  1 12:10:27 2024 from 192.168.122.1
+> ...
 ```
 
 Type **`yes`** when the security banner appears (only the first time) and then insert **`Password [ A ]`** when prompted. 
@@ -75,15 +67,7 @@ $ ssh admin@192.168.122.58
 > Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
 > Warning: Permanently added '192.168.122.58' (ED25519) to the list of known hosts.
 > admin@192.168.122.58's password: 
-> Linux mobybolt 6.1.0-18-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.76-1 (2024-02-01) x86_64
->
-> The programs included with the Debian GNU/Linux system are free software;
-> the exact distribution terms for each program are described in the
-> individual files in /usr/share/doc/*/copyright.
->
-> Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
-> permitted by applicable law.
-> Last login: Mon Apr  1 16:45:21 2024 from 192.168.122.1
+> ...
 ```
 
 ## Access with Secure Shell in Windows
