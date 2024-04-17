@@ -15,12 +15,12 @@ Your MobyBolt PC is starting and gets a new address from your home network. Give
 
 - Try to ping the MobyBolt PC using the hostname **`mobybolt.local`** you configured [above](https://github.com/tulliolo/mobybolt/wiki/operating-system#install-avahi). Press Ctrl-C to interrupt.
 
-  >```
-  >$ ping mobybolt.local
-  >> PING mobybolt.local (192.168.122.58) 56(84) bytes of data.
-  >> 64 bytes from 192.168.122.58 (192.168.122.58): icmp_seq=1 ttl=64 time=88.1 ms
-  >> 64 bytes from 192.168.122.58 (192.168.122.58): icmp_seq=2 ttl=64 time=61.5 ms
-  >```
+  ```
+  $ ping mobybolt.local
+  > PING mobybolt.local (192.168.122.58) 56(84) bytes of data.
+  > 64 bytes from 192.168.122.58 (192.168.122.58): icmp_seq=1 ttl=64 time=88.1 ms
+  > 64 bytes from 192.168.122.58 (192.168.122.58): icmp_seq=2 ttl=64 time=61.5 ms
+  ```
 
 - If the ping command fails or does not return anything, you need to manually look for your IP. This is a common challenge: just follow the method suggested [here](https://github.com/tulliolo/mobybolt/wiki/operating-system#install-avahi).
 
@@ -40,48 +40,48 @@ Now it's time to connect to the MobyBolt via Secure Shell (SSH) and get to work.
 
 Open a terminal and type:
 
->```
->$ ssh admin@mobybolt.local
->> The authenticity of host 'mobybolt.local (192.168.122.58)' can't be established.
->> ED25519 key fingerprint is SHA256:RbaJtfc7Xl0OM7VIDZj8WfvT8HhzRyRWK1pbs5BJp+M.
->> This key is not known by any other names.
->> Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
->> Warning: Permanently added 'mobybolt.local' (ED25519) to the list of known hosts.
->> admin@mobybolt.local's password: 
->> Linux mobybolt 6.1.0-18-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.76-1 (2024-02-01) x86_64
->>
->> The programs included with the Debian GNU/Linux system are free software;
->> the exact distribution terms for each program are described in the
->> individual files in /usr/share/doc/*/copyright.
->>
->> Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
->> permitted by applicable law.
->> Last login: Mon Apr  1 12:10:27 2024 from 192.168.122.1
->```
+```
+$ ssh admin@mobybolt.local
+> The authenticity of host 'mobybolt.local (192.168.122.58)' can't be established.
+> ED25519 key fingerprint is SHA256:RbaJtfc7Xl0OM7VIDZj8WfvT8HhzRyRWK1pbs5BJp+M.
+> This key is not known by any other names.
+> Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+> Warning: Permanently added 'mobybolt.local' (ED25519) to the list of known hosts.
+> admin@mobybolt.local's password: 
+> Linux mobybolt 6.1.0-18-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.76-1 (2024-02-01) x86_64
+>
+> The programs included with the Debian GNU/Linux system are free software;
+> the exact distribution terms for each program are described in the
+> individual files in /usr/share/doc/*/copyright.
+>
+> Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+> permitted by applicable law.
+> Last login: Mon Apr  1 12:10:27 2024 from 192.168.122.1
+```
 
 Type **`yes`** when the security banner appears (only the first time) and then insert **`Password [ A ]`** when prompted. 
 
->:bulb: if you have problems logging in, you can try using the IP address in the form `192.168.X.Y`, instead of `mobybolt.local`, for example:
+:bulb: if you have problems logging in, you can try using the IP address in the form `192.168.X.Y`, instead of `mobybolt.local`, for example:
+
+```
+$ ssh admin@192.168.122.58
+> The authenticity of host '192.168.122.58 (192.168.122.58)' can't be established.
+> ED25519 key fingerprint is SHA256:RbaJtfc7Xl0OM7VIDZj8WfvT8HhzRyRWK1pbs5BJp+M.
+> This host key is known by the following other names/addresses:
+>     ~/.ssh/known_hosts:8: mobybolt.local
+> Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+> Warning: Permanently added '192.168.122.58' (ED25519) to the list of known hosts.
+> admin@192.168.122.58's password: 
+> Linux mobybolt 6.1.0-18-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.76-1 (2024-02-01) x86_64
 >
->```
->$ ssh admin@192.168.122.58
->> The authenticity of host '192.168.122.58 (192.168.122.58)' can't be established.
->> ED25519 key fingerprint is SHA256:RbaJtfc7Xl0OM7VIDZj8WfvT8HhzRyRWK1pbs5BJp+M.
->> This host key is known by the following other names/addresses:
->>     ~/.ssh/known_hosts:8: mobybolt.local
->> Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
->> Warning: Permanently added '192.168.122.58' (ED25519) to the list of known hosts.
->> admin@192.168.122.58's password: 
->> Linux mobybolt 6.1.0-18-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.76-1 (2024-02-01) x86_64
->>
->> The programs included with the Debian GNU/Linux system are free software;
->> the exact distribution terms for each program are described in the
->> individual files in /usr/share/doc/*/copyright.
->>
->> Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
->> permitted by applicable law.
->> Last login: Mon Apr  1 16:45:21 2024 from 192.168.122.1
->```
+> The programs included with the Debian GNU/Linux system are free software;
+> the exact distribution terms for each program are described in the
+> individual files in /usr/share/doc/*/copyright.
+>
+> Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+> permitted by applicable law.
+> Last login: Mon Apr  1 16:45:21 2024 from 192.168.122.1
+```
 
 ## Access with Secure Shell in Windows
 
@@ -99,6 +99,6 @@ Press the button **`OPEN`**. When a `PuTTy security alert` banner appears, press
 
 You can exit your session at any time by:
 
->```
->$ exit
->```
+```
+$ exit
+```
