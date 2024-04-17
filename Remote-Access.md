@@ -17,6 +17,7 @@ Your MobyBolt PC is starting and gets a new address from your home network. Give
 
   ```
   $ ping mobybolt.local
+  
   > PING mobybolt.local (192.168.122.58) 56(84) bytes of data.
   > 64 bytes from 192.168.122.58 (192.168.122.58): icmp_seq=1 ttl=64 time=88.1 ms
   > 64 bytes from 192.168.122.58 (192.168.122.58): icmp_seq=2 ttl=64 time=61.5 ms
@@ -42,6 +43,7 @@ Open a terminal and type:
 
 ```
 $ ssh admin@mobybolt.local
+
 > The authenticity of host 'mobybolt.local (192.168.122.58)' can't be established.
 > ED25519 key fingerprint is SHA256:RbaJtfc7Xl0OM7VIDZj8WfvT8HhzRyRWK1pbs5BJp+M.
 > This key is not known by any other names.
@@ -65,6 +67,7 @@ Type **`yes`** when the security banner appears (only the first time) and then i
 
 ```
 $ ssh admin@192.168.122.58
+
 > The authenticity of host '192.168.122.58 (192.168.122.58)' can't be established.
 > ED25519 key fingerprint is SHA256:RbaJtfc7Xl0OM7VIDZj8WfvT8HhzRyRWK1pbs5BJp+M.
 > This host key is known by the following other names/addresses:
