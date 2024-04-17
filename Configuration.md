@@ -17,49 +17,54 @@ We will disable root access for security reasons.
 
 - Type the following command:
 
-  >```
-  >$ sudo sed -i 's/^#PermitRootLogin .*$/PermitRootLogin no/' /etc/ssh/sshd_config
-  >> [sudo] password for admin:
-  >```
+  ```
+  $ sudo sed -i 's/^#PermitRootLogin .*$/PermitRootLogin no/' /etc/ssh/sshd_config
+  
+  > [sudo] password for admin:
+  ```
 
 - Verify the configuration (the output should look like below):
 
-  >```
-  >$ cat /etc/ssh/sshd_config | grep PermitRootLogin
-  >> PermitRootLogin no
-  >> # the setting of "PermitRootLogin prohibit-password".
-  >```
+  ```
+  $ cat /etc/ssh/sshd_config | grep PermitRootLogin
+  
+  > PermitRootLogin no
+  > # the setting of "PermitRootLogin prohibit-password".
+  ```
 
 - Restart the sshd service
 
-  >```
-  >$ sudo systemctl restart sshd
-  >```
+  ```
+  $ sudo systemctl restart sshd
+  ```
 
 ## Disable root password
 
 - Type the following command:
 
-  >```
-  >$ sudo passwd -l root
-  >> passwd: password changed.
-  >```
+  ```
+  $ sudo passwd -l root
+
+  > passwd: password changed.
+  ```
 
 - Try to become root using the root password defined during [installation](operating-system#install-debian) (you shouldn't be able to do this):
   
-  >```
-  >$ su -
-  >> Password: 
-  >> su: Authentication failure
-  >```
+  ```
+  $ su -
+  
+  > Password: 
+  > su: Authentication failure
+  ```
 
-  >:bulb: From now on you will only have root access using **`sudo`** and **`Password [ A ]`**:
-  >
-  >```
-  >$ sudo su -
-  >> [sudo] password for admin:
-  >$ exit
-  >```
+  :bulb: From now on you will only have root access using **`sudo`** and **`Password [ A ]`**:
+  
+  ```
+  $ sudo su -
+  
+  > [sudo] password for admin:
+  $ exit
+  ```
 
 # Login with SSH keys (optional)
 
@@ -69,9 +74,9 @@ You can start to access MobyBolt without a password by following the [SSH keys b
 
 It is important to keep the system up-to-date with security patches and application updates. The "Advanced Packaging Tool" (apt) makes this easy. To update the operating system and all installed software packages, run the following commands:
 
->```
->$ sudo apt update
->$ sudo apt full-upgrade
->```
+```
+$ sudo apt update
+$ sudo apt full-upgrade
+```
 
->:bulb: Do this regularly every few months to get security-related updates.
+:bulb: Do this regularly every few months to get security-related updates.
