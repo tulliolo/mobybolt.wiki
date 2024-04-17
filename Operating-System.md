@@ -108,9 +108,9 @@ When the Debian menu appears, choose **`Graphical install`** and proceed with th
    💡 You can safely choose a simple password for the **temp** user, since this user will be replaced by the **admin** user (you can't use the username "admin" during installation)
 
 7. In **`Partition disks`** pick **`Guided - use entire disk`** and hit `enter/continue`
-   2. In **`Select disk to partition`** pick the smallest disk and hit `enter/continue`
-   3. In **`Partitioning scheme`** pick **`All files in one partition (recommended for new users)`** and hit `enter/continue`
-   4. In the **overwiew window**, ⚠️ **only if you have a secondary storage for data** ⚠️, pick the largest disk and hit `enter/continue`
+   1. In **`Select disk to partition`** pick the smallest disk and hit `enter/continue`
+   2. In **`Partitioning scheme`** pick **`All files in one partition (recommended for new users)`** and hit `enter/continue`
+   3. In the **overwiew window**, ⚠️ **only if you have a secondary storage for data** ⚠️, pick the largest disk and hit `enter/continue`
       1. In **`Create new empty partition table for this device?`** pick **`Yes`** and hit `enter/continue`
       2. In the **overview window** pick the **`FREE SPACE`** related to the secondary drive and hit `enter/continue`
       3. In **`How to use this free space`** pick **`Create a new partition`** and hit `enter/continue`
