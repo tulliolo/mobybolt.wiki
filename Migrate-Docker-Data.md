@@ -19,7 +19,7 @@ Run the following command (with **example** output):
 
 Here we will see if the new disk has been detected by the system and what unit name has been assigned to it. Normally `sda` is the name assigned for the primary disk, `sdb` for the secondary disk, and so on, but your case could be different, pay attention to the `SIZE` and `MODEL` columns to identify each one, e.g: `1.9T`, `SPCC Solid State Disk`.
 
-for each disk present, also pay attention to the `MOUNT POINT` column (any partitions of the disk you are looking for will not have any `MOUNT POINT` associated with them)
+For each disk present, also pay attention to the `MOUNT POINT` column (any partitions of the disk you are looking for will not have any `MOUNT POINT` associated with them)
 
 # Check drive performance
 
