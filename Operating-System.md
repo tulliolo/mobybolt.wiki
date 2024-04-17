@@ -75,7 +75,7 @@ Remove the pen drive.
 
 Let's install Debian.
 
-## Install with a secondary drive for data
+## Backup
 
 **⚠️ Follow these instructions if you have the recommended setup with separate disks for the operating system and data, otherwise go to the [next section](#install-without-a-secondary-drive-for-data).**
 
@@ -106,10 +106,6 @@ When the Debian menu appears, choose **`Install`** and proceed with the followin
 ![debian-install_animated](https://github.com/tulliolo/mobybolt/assets/23398432/f691d5f5-d3ae-4a74-9424-e45905bfd7b6)
 
 Once rebooted, log in as **root** and follow the next instructions.
-
-## Install without a secondary drive for data
-
-**⚠️ Follow these instructions if you have a single disk for OS and data, otherwise go to the [previous section](#install-with-a-secondary-drive-for-data).**
 
 # Install Avahi
 
