@@ -27,7 +27,7 @@ $ ls | grep debian
 > debian-12.5.0-amd64-netinst.iso
 ```
 
-:warning: This is the latest version at the time of writing, in general the output will be like this: `debian-12.X.Y-amd64-netinst.iso`
+⚠️ This is the latest version at the time of writing, in general the output will be like this: `debian-12.X.Y-amd64-netinst.iso`
  
 Identify the USB flash drive by running the `sudo fdisk -l` command before and after inserting it (the output will be in the form **`/dev/sdX`**, where X may vary):
 
@@ -75,12 +75,12 @@ Remove the pen drive.
 
 Let's install Debian. Following is the installation procedure. At the bottom, you'll also find an animated gif that reports the entire process.
 
-Plug the **pen drive** in the target MobyBolt Host, together with a **keyboard**, a **monitor**, a **mouse (optional)** and a **ethernet wire**.
-
 ℹ️  A wired connection is recommended, but if you prefer you can configure wifi during installation<br/>
 ℹ️ The use of the mouse is optional, you can also navigate between the installation settings using the `arrow` and `tab` keys.
 
 ⚠️ The following steps refer to an installation with Italian timezone and keyboard. You will need to **adapt the steps according to your location**.
+
+Plug the **pen drive** in the target MobyBolt Host, together with a **keyboard**, a **monitor**, a **mouse (optional)** and a **ethernet wire**.
 
 Turn on the PC and press the key quickly to **enter to BIOS setup** or directly to the **boot menu** to select the **pen drive as the 1st boot priority device** (normally, `F9`, `Esc`, `F12`, or `Supr` keys). Save and exit.
 
