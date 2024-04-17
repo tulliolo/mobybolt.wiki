@@ -99,13 +99,20 @@ When the Debian menu appears, choose **`Graphical install`** and proceed with th
    1. write `mobybolt` in the `Hostname` field and hit `enter/continue`
    2. leave the `Domain name` field blank and hit `enter/continue`
 6. In **`Set up users and passwords`**:
-   1. write a _simple_ root password it in the proper fields and hit `enter/continue`
+   1. write twice a _simple_ root password it in the proper fields and hit `enter/continue`
    2. leave the `Full name for the new user` field blank and hit `enter/continue`
    3. write `temp` in the `Username for your account` field and hit `enter/continue`
-   4. write a _simple_ temp password it in the proper fields and hit `enter/continue`
+   4. write twice a _simple_ temp password it in the proper fields and hit `enter/continue`
 
    💡 You can safely choose a simple password for the **root** user, since we will disable root login in the following steps<br/>
    💡 You can safely choose a simple password for the **temp** user, since this user will be replaced by the **admin** user (you can't use the username "admin" during installation)
+
+7. In **`Partition disks`**:
+   1. pick `Guided - use entire disk` and hit `enter/continue`
+   2. in **`Select disk to partition`** pick the smallest disk and hit `enter/return`
+   3. in **`Partitioning scheme`** pick `All files in one partition (recommended for new users)` and hit `enter/continue`
+   4. in the overwiew window, ⚠️ only if you have a secondary storage for data ⚠️:
+      1.  highlight the largest disk
 
 ## Backup
 
