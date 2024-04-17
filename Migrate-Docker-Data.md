@@ -3,14 +3,7 @@ You can take advantage of this guide in the following situations:
 - you have already installed MobyBolt on a single disk and want to migrate to the configuration with a separate storage for Docker data;
 - you want to replace the disk for Docker data that is already on your system.
 
-
-***
-
-If you want to use a different disk to store Docker data (with blockchain and other databases) independently of the disk of the system, you can follow these instructions.
-
-:warning: This configuration is optional, but **highly recommended**: in this way, in case of migration to another PC, it will be enough to reinstall the operating system and Docker, reconnect the secondary disk, and all Docker applications will restart in the same state as before.
-
-# Identify the secondary disk
+# Identify the new disk
 
 Run the following command (with **example** output):
 
@@ -24,7 +17,9 @@ Run the following command (with **example** output):
 >> sdb                                                            1.9T       SPCC Solid State Disk
 >```
 
-Here we will see if the new disk has been detected by the system and what unit name has been assigned to it. Normally `sda` is the name assigned for the primary disk and `sdb` for the secondary disk, but your case could be different, pay attention to the `SIZE` and `MODEL` columns to identify each one, e.g: `1.9T`, `SPCC Solid State Disk`.
+Here we will see if the new disk has been detected by the system and what unit name has been assigned to it. Normally `sda` is the name assigned for the primary disk, `sdb` for the secondary disk, and so on, but your case could be different, pay attention to the `SIZE` and `MODEL` columns to identify each one, e.g: `1.9T`, `SPCC Solid State Disk`.
+
+for each disk present, also pay attention to the `MOUNT POINT` column (any partitions of the disk you are looking for will not have any `MOUNT POINT` associated with them)
 
 # Check drive performance
 
