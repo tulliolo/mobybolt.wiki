@@ -77,7 +77,7 @@ Let's install Debian.
 
 Plug the **pen drive** in the target MobyBolt Host, together with a **keyboard**, a **monitor**, a **mouse (optional)** and a **ethernet wire**.
 
-ℹ️  A wired connection is recommended, but if you prefer you can configure wifi during installation (the procedure is not reported)<br/>
+ℹ️  A wired connection is recommended, but if you prefer you can configure wifi during installation<br/>
 ℹ️ The use of the mouse is optional, you can also navigate between the installation settings using the `arrow` and `tab` keys.
 
 Below is the Debian installation procedure. At the bottom, you'll also find an animated gif that reports the entire process.
@@ -88,16 +88,23 @@ Turn on the PC and press the key quickly to **enter to BIOS setup** or directly 
 
 When the Debian menu appears, choose **`Graphical install`** and proceed with the following steps:
 
-1. In `Select a language` pick `English` and hit `enter/continue`
-2. In `Select your location`:
+1. In **`Select a language`** pick `English` and hit `enter/continue`
+2. In **`Select your location`**:
    1. pick `other` and hit `enter/continue`
    2. pick `Europe` and hit `enter/continue`
    3. pick `Italy` and hit `enter/continue`
-3. In `Configure locales` pick `United States` and hit `enter/continue`
-4. In `Configure the keyboard` pick `Italian` and hit `enter/continue`
-5. In `Configure the network`:
+3. In **`Configure locales`** pick `United States` and hit `enter/continue`
+4. In **`Configure the keyboard`** pick `Italian` and hit `enter/continue`
+5. In **`Configure the network`**:
    1. write `mobybolt` in the `Hostname` field and hit `enter/continue`
    2. leave the `Domain name` field blank and hit `enter/continue`
+6. In **`Set up users and passwords`**:
+   1. write a __simple__ root password it in the proper fields and hit `enter/continue`
+   2. leave the `Full name for the new user` field blank and hit `enter/continue`
+   3. write `temp` in the `Username for your account` field and hit `enter/continue`
+   4. write a __simple__ temp password it in the proper fields and hit `enter/continue`
+   💡 You can safely choose a simple password for the **root** user, since we will disable root login in the following steps<br/>
+   💡 You can safely choose a simple password for the **temp** user, since this user will be replaced by the **admin** user (you can't use the username "admin" during installation)
 
 ## Backup
 
