@@ -107,18 +107,20 @@ When the Debian menu appears, choose **`Graphical install`** and proceed with th
    💡 You can safely choose a simple password for the **root** user, since we will disable root login in the following steps<br/>
    💡 You can safely choose a simple password for the **temp** user, since this user will be replaced by the **admin** user (you can't use the username "admin" during installation)
 
-7. In **`Partition disks`** pick **`Guided - use entire disk`** and hit `enter/continue`
-   1. In **`Select disk to partition`** pick the smallest disk and hit `enter/continue`
-   2. In **`Partitioning scheme`** pick **`All files in one partition (recommended for new users)`** and hit `enter/continue`
-   3. In the **overwiew window**, ⚠️ **only if you have a secondary storage for data** ⚠️, pick the largest disk and hit `enter/continue`
-      1. In **`Create new empty partition table for this device?`** pick **`Yes`** and hit `enter/continue`
-      2. In the **overview window** pick the **`FREE SPACE`** related to the secondary drive and hit `enter/continue`
-      3. In **`How to use this free space`** pick **`Create a new partition`** and hit `enter/continue`
-      4. In **`New partition size`** write **`max`** and hit `enter/continue`
-      5. In **`Partition settings`** pick **`Mount point`** and hit `enter/continue`
-      6. In **`Mount point for this partition`** pick **`Enter manually`** and hit `enter/continue`
-      7. In **`Mount point for this partition`** write **`/var/lib/docker`** and hit `enter/continue`
-      8. In **`Partition settings`** pick **`Done setting up the partition`** and hit `enter/continue`   
+7. In **`Partition disks`**:
+   1. pick `Guided - use entire disk` and hit `enter/continue`
+   2. in `Select disk to partition` pick the smallest disk and hit `enter/continue`
+   3. in `Partitioning scheme` pick `All files in one partition (recommended for new users)` and hit `enter/continue`
+   4. in the overwiew window, ⚠️ **only if you have a secondary storage for data** ⚠️: 
+      1. pick the largest disk and hit `enter/continue`
+      2. in `Create new empty partition table for this device?` pick `Yes` and hit `enter/continue`
+      3. in the overview window pick the `FREE SPACE` related to the secondary drive and hit `enter/continue`
+      4. in `How to use this free space` pick `Create a new partition` and hit `enter/continue`
+      5. in `New partition size` write `max` and hit `enter/continue`
+      6. in `Partition settings` pick `Mount point` and hit `enter/continue`
+      7. in `Mount point for this partition` pick `Enter manually` and hit `enter/continue`
+      8. in `Mount point for this partition` write `/var/lib/docker` and hit `enter/continue`
+      9. in `Partition settings` pick `Done setting up the partition` and hit `enter/continue`   
 
 ## Backup
 
