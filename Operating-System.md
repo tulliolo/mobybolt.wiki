@@ -111,14 +111,14 @@ When the Debian menu appears, choose **`Graphical install`** and proceed with th
    2. In **`Select disk to partition`** pick the smallest disk and hit `enter/continue`
    3. In **`Partitioning scheme`** pick **`All files in one partition (recommended for new users)`** and hit `enter/continue`
    4. In the **overwiew window**, ⚠️ **only if you have a secondary storage for data** ⚠️, pick the largest disk and hit `enter/continue`
-      2. In **`Create new empty partition table for this device?`** pick **`Yes`** and hit `enter/continue`
-      3. In the **overview window** pick the **`FREE SPACE`** related to the secondary drive and hit `enter/continue`
-      4. In **`How to use this free space`** pick **`Create a new partition`** and hit `enter/continue`
-      5. In **`New partition size`** write **`max`** and hit `enter/continue`
-      6. In **`Partition settings`** pick **`Mount point`** and hit `enter/continue`
-      7. In **`Mount point for this partition`** pick **`Enter manually`** and hit `enter/continue`
-      8. In **`Mount point for this partition`** write **`/var/lib/docker`** and hit `enter/continue`
-      9. In **`Partition settings`** pick **`Done setting up the partition`** and hit `enter/continue`   
+      1. In **`Create new empty partition table for this device?`** pick **`Yes`** and hit `enter/continue`
+      2. In the **overview window** pick the **`FREE SPACE`** related to the secondary drive and hit `enter/continue`
+      3. In **`How to use this free space`** pick **`Create a new partition`** and hit `enter/continue`
+      4. In **`New partition size`** write **`max`** and hit `enter/continue`
+      5. In **`Partition settings`** pick **`Mount point`** and hit `enter/continue`
+      6. In **`Mount point for this partition`** pick **`Enter manually`** and hit `enter/continue`
+      7. In **`Mount point for this partition`** write **`/var/lib/docker`** and hit `enter/continue`
+      8. In **`Partition settings`** pick **`Done setting up the partition`** and hit `enter/continue`   
 
 ## Backup
 
