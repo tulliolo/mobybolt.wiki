@@ -81,11 +81,19 @@ Plug the **pen drive** in the target MobyBolt Host, together with a **keyboard**
 
 ℹ️ The use of the mouse is optional, you can also navigate between the installation settings using the `arrow` and `tab` keys.
 
-Turn on the PC and press the key quickly to **enter to BIOS setup** or directly to the **boot menu** to select the **pen drive as the 1st boot priority device** (normally, `F9`, `Esc`, `F12`, or `Supr` keys). Save and exit.
-
 Below is the Debian installation procedure. At the bottom, you'll also find an animated gif that reports the entire process.
 
-⚠️ The following steps refer to an installation with Italian timezone and keyboard. You will need to adapt the steps according to your location.
+:warning: The following steps refer to an installation with Italian timezone and keyboard. You will need to **adapt the steps according to your location**.
+
+Turn on the PC and press the key quickly to **enter to BIOS setup** or directly to the **boot menu** to select the **pen drive as the 1st boot priority device** (normally, `F9`, `Esc`, `F12`, or `Supr` keys). Save and exit.
+
+When the Debian menu appears, choose **`Graphical install`** and proceed with the following steps:
+
+1. In `Select a language` pick `English` and hit `enter/continue`
+2. In `Select your location`:
+   1. pick `other` and hit `enter/continue`
+   2. pick `Europe` and hit `enter/continue`
+   3. pick `Italy` and hit `enter/continue`
 
 ## Backup
 
