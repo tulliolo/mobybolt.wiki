@@ -122,7 +122,15 @@ When the Debian menu appears, choose **`Graphical install`** and proceed with th
       8. in `Mount point for this partition` write `/var/lib/docker` and hit `enter/continue`
       9. in `Partition settings` pick `Done setting up the partition` and hit `enter/continue`
    5. in the overview window pick `Finish partitioning and write changes to disk` and hit `enter/continue`
-   6. in `Write the changes to disks?` pick `Yes` and hit `enter/continue` 
+   6. in `Write the changes to disks?` pick `Yes` and hit `enter/continue`
+8. In **`Configure the package manager`**:
+   1. in `Scan extra installation media` pick `No` and hit `enter/continue`
+   2. in `Debian archive mirror country` pick `Italy` and hit `enter/continue`
+   3. in `Debian archive mirror` pick `deb.debian.org` and hit `enter/continue`
+   4. leave the `HTTP proxy information` field blank and hit `enter/continue`
+9. In **`Configure the popularity-context`** pick `No` and hit `enter/continue`
+10. In **`Software selection`** pick only `SSH server` and `standard system utilities, leave all the other options unchecked, and hit `enter/continue`
+11. In **`Finish the installation`** hit `enter/continue` to reboot and remove the pen drive
 
 ## Backup
 
