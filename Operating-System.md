@@ -96,13 +96,13 @@ When the Debian menu appears, choose **`Graphical install`** and proceed with th
 3. In **`Configure locales`** pick `United States` and hit `enter/continue`
 4. In **`Configure the keyboard`** pick `Italian` and hit `enter/continue`
 5. In **`Configure the network`**:
-   1. write `mobybolt` in the `Hostname` field and hit `enter/continue`
+   1. in `Hostname` write `mobybolt` and hit `enter/continue`
    2. leave the `Domain name` field blank and hit `enter/continue`
 6. In **`Set up users and passwords`**:
-   1. write twice a _simple_ root password it in the proper fields and hit `enter/continue`
+   1. write twice a _simple root password_ it in the proper fields and hit `enter/continue`
    2. leave the `Full name for the new user` field blank and hit `enter/continue`
-   3. write `temp` in the `Username for your account` field and hit `enter/continue`
-   4. write twice a _simple_ temp password it in the proper fields and hit `enter/continue`
+   3. in `Username for your account` write `temp` and hit `enter/continue`
+   4. write twice a _simple temp password_ it in the proper fields and hit `enter/continue`
 
    ℹ️ You can safely choose a simple password for the **root** user, since we will disable root login in the following steps<br/>
    ℹ️ You can safely choose a simple password for the **temp** user, since this user will be replaced by the **admin** user (you can't use the username "admin" during installation)
