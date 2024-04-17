@@ -1,8 +1,13 @@
 One of the best options to secure the sensitive SSH login is to disable passwords altogether and require an SSH key certificate. Only someone with physical possession of the private certificate key can log in.
 
+>## Table of contents
+>- [Generate SSH Keys on Windows](#generate-ssh-keys-on-windows)
+>- [Generate SSH Keys on MacOS or Linux](#generate-ssh-keys-on-macos-or-linux)
+>- [Disable password login](#disable-password-login)
+
 # Generate SSH Keys on Windows
 
-Follow this guide [Configure “No Password SSH Keys Authentication” with PuTTY on Linux Servers](https://www.tecmint.com/ssh-passwordless-login-with-putty/)
+Follow this guide [Configure "No Password SSH Keys Authentication with PuTTY" on Linux Servers](https://www.tecmint.com/ssh-passwordless-login-with-putty/)
 
 You have now generated three new files. Keep them safe!
 
