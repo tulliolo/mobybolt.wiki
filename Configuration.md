@@ -18,7 +18,7 @@ We will disable root access for security reasons.
 - Type the following command:
 
   ```
-  $ sudo sed -i 's/^#PermitRootLogin .*$/PermitRootLogin no/' /etc/ssh/sshd_config  
+  $ sudo sed -i 's/^#PermitRootLogin .*$/PermitRootLogin no/' /etc/ssh/sshd_config
   > [sudo] password for admin:
   ```
 
@@ -26,7 +26,6 @@ We will disable root access for security reasons.
 
   ```
   $ cat /etc/ssh/sshd_config | grep PermitRootLogin
-
   > PermitRootLogin no
   > # the setting of "PermitRootLogin prohibit-password".
   ```
@@ -43,7 +42,6 @@ We will disable root access for security reasons.
 
   ```
   $ sudo passwd -l root
-
   > passwd: password changed.
   ```
 
@@ -51,7 +49,6 @@ We will disable root access for security reasons.
   
   ```
   $ su -
-  
   > Password: 
   > su: Authentication failure
   ```
@@ -60,7 +57,6 @@ We will disable root access for security reasons.
   
   ```
   $ sudo su -
-  
   > [sudo] password for admin:
   $ exit
   ```
