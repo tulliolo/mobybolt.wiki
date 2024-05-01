@@ -86,20 +86,6 @@ The output will look similar to the following as an example (take note of the `F
 > ...
 ```
 
-# Set the new mount point
-
-Edit the `fstab` file and add the following line at the end, replacing `<YOUR_UUID>` with your own `UUID`:
-
-```
-$ sudo nano /etc/fstab
-```
-
-```
-UUID=<yourUUID> /var/lib/docker ext4 defaults,noatime 0 2
-```
-
-**:warning: If you are replacing the disk, remove the line for the old disk in fstab (the one containing the `/var/lib/docker` mount point)** 
-
 # Migrate Docker data
 
 If you have Docker data to migrate, you can follow the next steps:
@@ -115,3 +101,17 @@ If you have Docker data to migrate, you can follow the next steps:
    ```
    $ sudo systemctl stop docker docker.socket
    ```
+
+# Set the new mount point
+
+Edit the `fstab` file and add the following line at the end, replacing `<YOUR_UUID>` with your own `UUID`:
+
+```
+$ sudo nano /etc/fstab
+```
+
+```
+UUID=<yourUUID> /var/lib/docker ext4 defaults,noatime 0 2
+```
+
+**:warning: If you are replacing the disk, remove the line for the old disk in fstab (the one containing the `/var/lib/docker` mount point)** 
