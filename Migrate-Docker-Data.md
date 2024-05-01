@@ -86,6 +86,18 @@ The output will look similar to the following as an example (take note of the `F
 >> ...
 >```
 
+# Set the new mount point
+
+Edit the `fstab` file and add the following line at the end, replacing `<YOUR_UUID>` with your own `UUID`:
+
+>```
+>$ sudo nano /etc/fstab
+>```
+
+>```
+>UUID=<yourUUID> /data ext4 defaults,noatime 0 2
+>```
+
 # Migrate Docker data
 
 If you have Docker data to migrate, you can follow the next steps:
