@@ -77,3 +77,10 @@ Finally, format the new partition to `Ext4` and obtain the `UUID`:
 **:warning: Remember to replace `sdb1` with your partition, created during the previous step.**
 
 The output will look similar to the following as an example:
+
+>```
+>>mke2fs 1.47.0 (5-Feb-2023)
+>>Discarding device blocks: done                            
+>>Creating filesystem with 503315968 4k blocks and 125829120 inodes
+>>Filesystem UUID: 774987cd-7827-47b2-813e-6fdb2692a182
+>```
