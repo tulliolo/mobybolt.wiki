@@ -243,4 +243,4 @@ $ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
 > OK
 ```
 
-:bulb: If the output is different to OK, check the error reported... Maybe some wrong indentation in the Yaml files?
+:bulb: If the output is not `OK`, check the error reported... Maybe some wrong indentation in the yaml files?
