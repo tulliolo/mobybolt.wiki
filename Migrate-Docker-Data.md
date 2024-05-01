@@ -89,3 +89,9 @@ The output will look similar to the following as an example (take note of the `F
 # Migrate Docker data
 
 If you have Docker data to migrate, you can follow the next steps:
+
+1. Shutdown docker:
+    
+   >```
+   >$ sudo systemctl stop docker docker.socket
+   >```
