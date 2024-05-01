@@ -233,3 +233,14 @@ include:
 ```
 
 **:warning: Be very careful to respect the indentation. Yaml is very sensitive to this!**
+
+## Test the configuration
+
+Run the following command and check the output:
+
+```
+$ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
+> OK
+```
+
+:bulb: If the output is different to OK, check the error reported... Maybe some wrong indentation in the Yaml files?
