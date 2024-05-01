@@ -180,3 +180,37 @@ server {
 }
 
 ```
+
+## Prepare the Docker Compose file
+
+Create the Docker Compose file and populate it with the following content:
+
+```
+$ nano nginx/docker-compose.yml
+```
+
+```MiniYaml
+services:
+  nginx:
+    build:
+      context: .
+      args:
+        NGINX_VERSION: ${NGINX_VERSION}
+        NGINX_GID: ${NGINX_GID}
+        NGINX_UID: ${NGINX_UID}
+    container_name: ${COMPOSE_PROJECT_NAME}_nginx
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fk https://localhost || exit 1"]
+      interval: 1m
+      timeout: 10s
+      retries: 3
+    image: ${COMPOSE_PROJECT_NAME}/nginx:${NGINX_VERSION}
+    ports:
+    restart: unless-stopped
+    volumes:
+      - ./config/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./config/sites-enabled/:/etc/nginx/sites-enabled/:ro
+      - ./config/streams-enabled/:/etc/nginx/streams-enabled/:ro
+
+```
+
