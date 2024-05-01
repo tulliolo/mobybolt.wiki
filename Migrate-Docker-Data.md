@@ -25,11 +25,13 @@ For each disk present, also pay attention to the `MOUNT POINT` column (any parti
 
 A performant SATA/USB3 unit storage is essential for your node.
 
-Let's check if your drive works well as-is:
+Install `hdparm`:
 
 >```
 >$ sudo apt install -y hdparm
 >```
+
+Let's check if your drive works well as-is:
 
 >```
 >$ sudo hdparm -t --direct /dev/sdb
@@ -64,7 +66,7 @@ You will be in the fdisk prompt, where you'll need to follow the next steps:
 
 ℹ️ This will create a new partition called probably `sdb1`.
 
-AGGIUNGERE IMMAGINI
+![fdisk](https://github.com/tulliolo/mobybolt/assets/23398432/c96b04cc-f4ba-43d7-b064-376412d517bc)
 
 Finally, format the new partition to `Ext4` and obtain the `UUID`:
 
