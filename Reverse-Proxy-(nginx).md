@@ -113,3 +113,43 @@ Create some directories:
 $ mkdir -p nginx/config/sites-enabled 
 $ mkdir -p nginx/config/streams-enabled
 ```
+
+Create the `nginx.conf` file and populate it with the following content:
+
+```
+$ nano nginx/config/nginx.conf
+```
+
+```Nginx
+worker_processes  auto;
+error_log  /var/log/nginx/error.log notice;
+pid        /run/nginx/nginx.pid;
+worker_rlimit_nofile  1536;
+
+events {
+  worker_connections  768;
+}
+
+http {
+  ssl_certificate /etc/nginx/ssl/nginx-selfsigned.crt;
+  ssl_certificate_key /etc/nginx/ssl/nginx-selfsigned.key;
+  ssl_session_cache shared:HTTP-TLS:1m;
+  ssl_session_timeout 4h;
+  ssl_protocols TLSv1.2 TLSv1.3;
+  ssl_prefer_server_ciphers on;
+  include /etc/nginx/sites-enabled/*.conf;
+}
+
+stream {
+  ssl_certificate /etc/nginx/ssl/nginx-selfsigned.crt;
+  ssl_certificate_key /etc/nginx/ssl/nginx-selfsigned.key;
+  ssl_session_cache shared:STREAM-TLS:1m;
+  ssl_session_timeout 4h;
+  ssl_protocols TLSv1.2 TLSv1.3;
+  ssl_prefer_server_ciphers on;
+  include /etc/nginx/streams-enabled/*.conf;
+}
+
+```
+
+Create a test site
