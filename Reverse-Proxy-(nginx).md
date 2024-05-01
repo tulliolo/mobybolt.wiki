@@ -28,8 +28,9 @@ NGINX_GID=101
 NGINX_UID=101
 ```
 
-:bulb: We'll install the `mainline` (stable) version, using the official nginx docker image.<br/>
-:bulb: We'll also define an nginx user (`uid/gid 101`) to run the container.
+:bulb: In this file:
+1. we define the `NGINX_VERSION` as `mainline` (stable)
+2. we define the `uid` (user id) and `gid` (group id) of the nginx user
 
 ## Prepare the Dockerfile
 
