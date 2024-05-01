@@ -103,4 +103,4 @@ USER nginx
 2. we extend the official nginx image:
    1. installing curl (for healthcheck purposes);
    2. importing the SSL certificate;
-   3. configuring the nginx user and the directories to which it will have access.
+   3. configuring the nginx user and the directories to which he will have access.
