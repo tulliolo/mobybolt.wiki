@@ -77,5 +77,10 @@ Follow the next instructions to create a project network with the following valu
 
    ```
    $ docker network ls
-   > ...
+   > $ docker network ls
+   >> NETWORK ID     NAME               DRIVER    SCOPE
+   >> 97d9bc0a5729   bridge             bridge    local
+   >> d065b4101d11   host               host      local
+   >> e9404d7e7b7b   mobybolt_default   bridge    local
+   >> ff3563f2a97e   none               null      local
    ```
