@@ -157,3 +157,26 @@ Create a test site to check the container health:
 ```
 $ nano nginx/config/sites-enabled/test-site.conf
 ```
+
+```
+server {
+  listen 80;
+  location / {
+    root   /usr/share/nginx/html;
+    index  index.html index.htm;
+  }
+  error_page   500 502 503 504  /50x.html;
+  location = /50x.html {
+      root   /usr/share/nginx/html;
+  }
+}
+
+server {
+  listen 443 ssl;
+  error_page 497 =301 https://$host:$server_port$request_uri;
+  location / {
+    proxy_pass http://127.0.0.1:80;
+  }
+}
+
+```
