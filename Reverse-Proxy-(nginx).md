@@ -214,3 +214,8 @@ services:
 
 ```
 
+:bulb: In this file:
+1. we `build` the Dockerfile and create an image named `mobybolt/nginx:mainline`;
+2. we define a `healthcheck` that will query the test site every minute; 
+3. we define the `restart` policy of the container in case of failures;
+4. we provide the container with the previously defined configurations (Bind Volume) 
