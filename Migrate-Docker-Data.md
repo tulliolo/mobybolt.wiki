@@ -102,6 +102,18 @@ If you have Docker data to migrate, you can follow the next steps:
    $ sudo systemctl stop docker docker.socket
    ```
 
+3. Install rsync:
+
+   ```
+   $ sudo apt install -y rsync
+   ```
+
+4. Copy Docker data:
+
+   ```
+   $ sudo rsync -av /var/lib/docker /mnt/temp
+   ```
+
 # Set the new mount point
 
 Edit the `fstab` file and add the following line at the end, replacing `<YOUR_UUID>` with your own `UUID`:
