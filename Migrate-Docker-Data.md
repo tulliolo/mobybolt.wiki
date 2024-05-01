@@ -85,3 +85,7 @@ The output will look similar to the following as an example (take note of the `F
 >> Filesystem UUID: 774987cd-7827-47b2-813e-6fdb2692a182
 >> ...
 >```
+
+# Migrate Docker data
+
+If you have Docker data to migrate, you can follow the next steps:
