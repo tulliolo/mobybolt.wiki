@@ -104,7 +104,13 @@ UUID=<yourUUID> /var/lib/docker ext4 defaults,noatime 0 2
 
 If you have Docker data to migrate, you can follow the next steps:
 
-1. Shutdown docker:
+1. Temporary mount the new partition:
+   
+   ```
+   $ sudo mount -p /dev/sdb1 /mnt/temp
+   ```
+
+2. Shutdown docker:
     
    ```
    $ sudo systemctl stop docker docker.socket
