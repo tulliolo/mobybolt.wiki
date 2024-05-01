@@ -111,8 +111,10 @@ If you have Docker data to migrate, you can follow the next steps:
 4. Copy Docker data:
 
    ```
-   $ sudo rsync -av /var/lib/docker /mnt/temp
+   $ sudo rsync -av /var/lib/docker/ /mnt/temp/
    ```
+
+   :warning: If you have a lot of data to transfer (e.g. blockchain) this can take a long time.
 
 # Set the new mount point
 
