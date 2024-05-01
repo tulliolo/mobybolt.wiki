@@ -4,7 +4,7 @@ We use Ngnix to encrypt the communication with SSL/TLS (Transport Layer Security
 
 :information_source: Even if some services, such as Fulcrum, natively support encrypted communication, for simplicity and architectural cleanliness, we will still use nginx as a single point of access to all services.
 
-# Install nginx
+# Prepare nginx
 
 Log in to your node as admin user via Secure Shell (SSH), access the project's home and create the nginx directory:
 
@@ -218,4 +218,19 @@ services:
 1. we `build` the Dockerfile and create an image named `mobybolt/nginx:mainline`;
 2. we define a `healthcheck` that will query the test site every minute; 
 3. we define the `restart` policy of the container in case of failures;
-4. we provide the container with the previously defined configurations (Bind Volume) 
+4. we provide the container with the previously defined configurations (Bind Volume)
+
+## Link the Docker Compose File
+
+Edit the main Docker Compose file and add the following content in the `include` section:
+
+```
+$ nano docker-compose.yml
+```
+
+```MiniYaml
+include:
+  - nginx/docker-compose.yml
+```
+
+**:warning: Be very careful to respect the indentation. Yaml is very sensitive to this!**
