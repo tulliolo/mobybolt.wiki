@@ -7,15 +7,15 @@ You can take advantage of this guide in the following situations:
 
 Run the following command (with **example** output):
 
->```
->$ lsblk -o NAME,MOUNTPOINT,UUID,FSTYPE,SIZE,LABEL,MODEL
->> NAME   MOUNTPOINT UUID                                 FSTYPE  SIZE LABEL MODEL
->> sda                                                             20G       CYX-SSD-S1000
->> ├─sda1 /boot/efi  ED3D-37B3                            vfat    512M       
->> ├─sda2 /          b6649e30-d00b-4fd8-8ce0-b85be4c3075b ext4   18.5G       
->> └─sda3 [SWAP]     b39d91f1-065d-41fd-be35-cbd96ac1ff3a swap    976M       
->> sdb                                                            1.9T       SPCC Solid State Disk
->```
+```
+$ lsblk -o NAME,MOUNTPOINT,UUID,FSTYPE,SIZE,LABEL,MODEL
+> NAME   MOUNTPOINT UUID                                 FSTYPE  SIZE LABEL MODEL
+> sda                                                             20G       CYX-SSD-S1000
+> ├─sda1 /boot/efi  ED3D-37B3                            vfat    512M       
+> ├─sda2 /          b6649e30-d00b-4fd8-8ce0-b85be4c3075b ext4   18.5G       
+> └─sda3 [SWAP]     b39d91f1-065d-41fd-be35-cbd96ac1ff3a swap    976M       
+> sdb                                                            1.9T       SPCC Solid State Disk
+```
 
 Here we will see if the new disk has been detected by the system and what unit name has been assigned to it. Normally `sda` is the name assigned for the primary disk, `sdb` for the secondary disk, and so on, but your case could be different, pay attention to the `SIZE` and `MODEL` columns to identify each one, e.g: `1.9T`, `SPCC Solid State Disk`.
 
@@ -27,16 +27,16 @@ A performant SATA/USB3 unit storage is essential for your node.
 
 Install `hdparm`:
 
->```
->$ sudo apt install -y hdparm
->```
+```
+$ sudo apt install -y hdparm
+```
 
 Let's check if your drive works well as-is:
 
->```
->$ sudo hdparm -t --direct /dev/sdb
->> Timing O_DIRECT disk reads: 932 MB in  3.00 seconds = 310.23 MB/sec
->```
+```
+$ sudo hdparm -t --direct /dev/sdb
+> Timing O_DIRECT disk reads: 932 MB in  3.00 seconds = 310.23 MB/sec
+```
 
 **:warning: Remember to replace `sdb` with your device, detected during the previous step.**
 
@@ -48,9 +48,9 @@ Let's check if your drive works well as-is:
 
 Type this command to use the `fdisk` utility and manage the secondary disk:
 
->```
->$ sudo fdisk /dev/sdb
->```
+```
+$ sudo fdisk /dev/sdb
+```
 
 **:warning: Remember to replace `sdb` with your device, detected during the previous step.**
 
@@ -70,33 +70,35 @@ You will be in the fdisk prompt, where you'll need to follow the next steps:
 
 Finally, format the new partition to `Ext4` and obtain the `UUID`:
 
->```
->$ sudo mkfs.ext4 /dev/sdb1
->```
+```
+$ sudo mkfs.ext4 /dev/sdb1
+```
 
 **:warning: Remember to replace `sdb1` with your partition, created during the previous step.**
 
 The output will look similar to the following as an example (take note of the `Filesystem UUID`):
 
->```
->> mke2fs 1.47.0 (5-Feb-2023)
->> Discarding device blocks: done                            
->> Creating filesystem with 503315968 4k blocks and 125829120 inodes
->> Filesystem UUID: 774987cd-7827-47b2-813e-6fdb2692a182
->> ...
->```
+```
+> mke2fs 1.47.0 (5-Feb-2023)
+> Discarding device blocks: done                            
+> Creating filesystem with 503315968 4k blocks and 125829120 inodes
+> Filesystem UUID: 774987cd-7827-47b2-813e-6fdb2692a182
+> ...
+```
 
 # Set the new mount point
 
 Edit the `fstab` file and add the following line at the end, replacing `<YOUR_UUID>` with your own `UUID`:
 
->```
->$ sudo nano /etc/fstab
->```
+```
+$ sudo nano /etc/fstab
+```
 
->```
->UUID=<yourUUID> /data ext4 defaults,noatime 0 2
->```
+```
+UUID=<yourUUID> /var/lib/docker ext4 defaults,noatime 0 2
+```
+
+**:warning: If you are replacing the disk, remove the line for the old disk in fstab (the one containing the `/var/lib/docker` mount point)** 
 
 # Migrate Docker data
 
@@ -104,6 +106,6 @@ If you have Docker data to migrate, you can follow the next steps:
 
 1. Shutdown docker:
     
-   >```
-   >$ sudo systemctl stop docker docker.socket
-   >```
+   ```
+   $ sudo systemctl stop docker docker.socket
+   ```
