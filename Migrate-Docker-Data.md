@@ -1,7 +1,9 @@
 You can take advantage of this guide in the following situations:
 
-- you have already installed MobyBolt on a single disk and want to migrate to the configuration with a separate storage for Docker data;
-- you want to replace the disk for Docker data that is already on your system.
+1. you have already installed MobyBolt on a single disk and want to migrate to the configuration with a separate storage for Docker data;
+2. you want to replace the disk for Docker data that is already on your system.
+
+:bulb: If you are in case 2 and want to replace an internal drive, you can temporarily connect the new drive via USB3, complete the steps in this guide, and then replace the disk in the internal slot. 
 
 # Identify the new disk
 
