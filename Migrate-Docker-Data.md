@@ -107,7 +107,7 @@ If you have Docker data to migrate, you can follow the next steps:
 1. Temporary mount the new partition:
    
    ```
-   $ sudo mount -p /dev/sdb1 /mnt/temp
+   $ sudo mount -m /dev/sdb1 /mnt/temp
    ```
 
 2. Shutdown docker:
