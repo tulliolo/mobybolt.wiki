@@ -104,3 +104,12 @@ USER nginx
    1. installing curl (for healthcheck purposes);
    2. importing the SSL certificate;
    3. configuring the nginx user and the directories to which he will have access.
+
+## Configure nginx
+
+Create some directories:
+
+```
+$ mkdir -p nginx/conf/sites-enabled 
+$ mkdir -p nginx/conf/streams-enabled
+```
