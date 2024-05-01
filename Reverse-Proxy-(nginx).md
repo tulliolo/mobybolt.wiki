@@ -158,7 +158,7 @@ Create a test site to check the container health:
 $ nano nginx/config/sites-enabled/test-site.conf
 ```
 
-```
+```Nginx
 server {
   listen 80;
   location / {
