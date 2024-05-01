@@ -6,19 +6,31 @@ We use Ngnix to encrypt the communication with SSL/TLS (Transport Layer Security
 
 # Install nginx
 
-Log in to your node as admin user via Secure Shell (SSH).
-
-Access the project's home directory:
+Log in to your node as admin user via Secure Shell (SSH), access the project's home and create the nginx directory:
 
 ```
 $ cd apps/mobybolt
-```
-
-Create the nginx directory:
-
-```
 $ mkdir nginx
 ```
+
+## Prepare the environment
+
+Edit the `.env` file and appent the following content to the end:
+
+```
+$ nano .env
+```
+
+```dotenv
+# nginx
+NGINX_VERSION=mainline
+NGINX_GID=101
+NGINX_UID=101
+```
+
+:bulb: We'll install the `mainline` (stable) version, using the official nginx docker image. We'll also define an nginx user (`uid/gid 101`) to run the container.
+
+## Prepare the Dockerfile
 
 Create the `Dockerfile` and populate it with the following content:
 
