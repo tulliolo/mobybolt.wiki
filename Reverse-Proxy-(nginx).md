@@ -33,7 +33,7 @@ NGINX_UID=101
 
 ## Prepare the Dockerfile
 
-Create the `Dockerfile` and populate it with the following content:
+Create the [Dockerfile](https://docs.docker.com/reference/dockerfile/) and populate it with the following content:
 
 ```
 $ nano nginx/Dockerfile
