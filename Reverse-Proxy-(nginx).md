@@ -8,8 +8,12 @@ Log in to your node as admin user via Secure Shell (SSH).
 
 Access the project's home directory:
 
-
-Create the base directory structure and access it:
-
-$ mkdir -m 700 -p apps/mobybolt
+```
 $ cd apps/mobybolt
+```
+
+Create the nginx directory:
+
+```
+$ mkdir nginx
+```
