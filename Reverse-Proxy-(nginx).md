@@ -96,3 +96,10 @@ RUN set -eux && \
 # switch user
 USER nginx
 ```
+
+>:bulb: In this file:
+> 1. we define a support image (`certimage`) to generate a self-signed SSL certificate;
+> 2. we extend the official nginx image:
+>    1. installing curl (for healthcheck purposes);
+>    2. importing the SSL certificate;
+>    3. configuring the nginx user and the directories to which it will have access.
