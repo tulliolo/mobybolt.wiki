@@ -10,7 +10,7 @@
       1. [Project Setup](project-setup)
       2. [Network Setup](network-setup)
    2. ### Basic services
-      1. [Reverse Proxy (nginx)](reverse-proxy-nginx)
+      1. [Reverse Proxy (nginx)](reverse-proxy-(nginx))
    3. ### Bitcoin
    4. ### Lightning
 3. ## Bonus Guides
