@@ -128,4 +128,10 @@ $ sudo nano /etc/fstab
 UUID=<yourUUID> /var/lib/docker ext4 defaults,noatime 0 2
 ```
 
-**:warning: If you are replacing the disk, remove the line for the old disk in fstab (the one containing the `/var/lib/docker` mount point)** 
+**:warning: If you are replacing the disk, remove the line for the old disk in fstab (the one containing the `/var/lib/docker` mount point)**
+
+Reboot:
+
+```
+$ sudo reboot
+``` 
