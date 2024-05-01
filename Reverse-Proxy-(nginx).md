@@ -205,7 +205,6 @@ services:
       timeout: 10s
       retries: 3
     image: ${COMPOSE_PROJECT_NAME}/nginx:${NGINX_VERSION}
-    ports:
     restart: unless-stopped
     volumes:
       - ./config/nginx.conf:/etc/nginx/nginx.conf:ro
