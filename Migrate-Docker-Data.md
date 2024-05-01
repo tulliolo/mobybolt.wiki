@@ -34,11 +34,11 @@ $ sudo apt install -y hdparm
 Let's check if your drive works well as-is:
 
 ```
-$ sudo hdparm -t --direct /dev/sdb
+$ sudo hdparm -t --direct /dev/<YOUR_DEVICE>
 > Timing O_DIRECT disk reads: 932 MB in  3.00 seconds = 310.23 MB/sec
 ```
 
-**:warning: Remember to replace `sdb` with your device, detected during the previous step.**
+**:warning: Remember to replace `<YOUR_DEVICE>` with your device, detected during the previous step.**
 
 ℹ️ If the measured speed is more than 150MB/sec, you're good.
 
@@ -49,10 +49,10 @@ $ sudo hdparm -t --direct /dev/sdb
 Type this command to use the `fdisk` utility and manage the secondary disk:
 
 ```
-$ sudo fdisk /dev/sdb
+$ sudo fdisk /dev/<YOUR_DEVICE>
 ```
 
-**:warning: Remember to replace `sdb` with your device, detected during the previous step.**
+**:warning: Remember to replace `<YOUR_DEVICE>` with your device, detected during the previous step.**
 
 You will be in the fdisk prompt, where you'll need to follow the next steps:
 
@@ -71,10 +71,10 @@ You will be in the fdisk prompt, where you'll need to follow the next steps:
 Finally, format the new partition to `Ext4` and obtain the `UUID`:
 
 ```
-$ sudo mkfs.ext4 /dev/sdb1
+$ sudo mkfs.ext4 /dev/<YOUR_PARTITION>
 ```
 
-**:warning: Remember to replace `sdb1` with your partition, created during the previous step.**
+**:warning: Remember to replace `<YOUR_PARTITION>` with your partition, created during the previous step.**
 
 The output will look similar to the following as an example (take note of the `Filesystem UUID`):
 
@@ -93,8 +93,10 @@ If you have Docker data to migrate, you can follow the next steps:
 1. Temporary mount the new partition:
    
    ```
-   $ sudo mount -m /dev/sdb1 /mnt/temp
+   $ sudo mount -m /dev/<YOUR_PARTITION> /mnt/temp
    ```
+
+   **:warning: Remember to replace `<YOUR_PARTITION>` with your partition, created during the previous step.**
 
 2. Shutdown docker:
     
