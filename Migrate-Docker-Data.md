@@ -28,6 +28,10 @@ A performant SATA/USB3 unit storage is essential for your node.
 Let's check if your drive works well as-is:
 
 >```
+>$ sudo apt install -y hdparm
+>```
+
+>```
 >$ sudo hdparm -t --direct /dev/sdb
 >> Timing O_DIRECT disk reads: 932 MB in  3.00 seconds = 310.23 MB/sec
 >```
