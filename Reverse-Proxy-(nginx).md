@@ -110,6 +110,6 @@ USER nginx
 Create some directories:
 
 ```
-$ mkdir -p nginx/conf/sites-enabled 
-$ mkdir -p nginx/conf/streams-enabled
+$ mkdir -p nginx/config/sites-enabled 
+$ mkdir -p nginx/config/streams-enabled
 ```
