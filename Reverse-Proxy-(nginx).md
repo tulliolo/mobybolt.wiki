@@ -4,8 +4,9 @@ We use Ngnix to encrypt the communication with SSL/TLS (Transport Layer Security
 
 :information_source: Even if some services, such as Fulcrum, natively support encrypted communication, for simplicity and architectural cleanliness, we will still use nginx as a single point of access to all services.
 
-Log in to your node as admin user via Secure Shell (SSH).
+# Install nginx
 
+Log in to your node as admin user via Secure Shell (SSH).
 Access the project's home directory:
 
 ```
