@@ -244,3 +244,18 @@ $ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
 ```
 
 :bulb: If the output is not `OK`, check the error reported... Maybe some wrong indentation in the yaml files?
+
+# Build nginx image
+
+Let's build the nginx image by typing:
+
+```
+$ docker compose build nginx
+```
+
+Check for a new image called `mobybolt/nginx:mainline`:
+
+```
+$ docker images | grep nginx
+> ...
+```
