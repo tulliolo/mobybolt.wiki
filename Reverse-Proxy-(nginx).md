@@ -259,5 +259,5 @@ Check for a new image called `mobybolt/nginx:mainline`:
 
 ```
 $ docker images | grep nginx
-> ...
+> # mobybolt/nginx   mainline   64ea9ecb52dd   37 seconds ago   188MB
 ```
