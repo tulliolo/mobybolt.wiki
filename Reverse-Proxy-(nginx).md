@@ -297,6 +297,13 @@ $ docker ps | grep nginx
 
 :bulb: If the container is in **`(health: starting)`** state, wait a few minutes and repeat the above command until the state changes to **`(healthy)`**. If this does not happen, the run has failed.
 
+:information_source: If not already present, docker will also create the mobybolt network. You can check for it with the command:
+
+```
+$ docker network ls | grep mobybolt
+> b73804f9dc97   mobybolt_default   bridge    local
+```
+
 # Upgrade nginx
 
 To update nginx, you can simply redo the steps described in:
@@ -328,7 +335,7 @@ $ docker buildx prune
 
 # Uninstall nginx
 
-:warning: Without nginx, you will no longer be able to reach the installed services (e.g. Fulcrum) via SSL in the local network. The services will only be accessible via hidden services under tor.
+:warning: Without nginx, you will no longer be able to reach the installed services (e.g. Fulcrum) via SSL in the local network. The apps will only be accessible via hidden services under tor.
 
 To remove nginx you can follow these steps:
 
