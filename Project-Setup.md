@@ -1,11 +1,11 @@
 We create the base directory structure and files.
 
 >## Table of contents
->- [Preparations](#preparations)
+>- [Create the directories](#create-the-directories)
 >- [Create the env file](#create-the-env-file)
 >- [Create the docker compose file](#create-the-docker-compose-file)
 
-# Preparations
+# Create the directories
 
 Log in to your node as `admin` user via Secure Shell (SSH).
 
