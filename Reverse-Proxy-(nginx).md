@@ -269,6 +269,6 @@ Run the following command and check the output:
 ```
 $ docker compose up -d nginx
 > [+] Running 2/2
-> ✔ Network mobybolt_default  Created                                                                                                                                                                                              0.1s 
+> ✔ Network mobybolt_default  Created 
 > ✔ Container mobybolt_nginx  Started
 ```
