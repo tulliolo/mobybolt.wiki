@@ -306,7 +306,7 @@ $ docker network ls | grep mobybolt
 
 # Upgrade nginx
 
-To update nginx, you can simply redo the steps described in:
+To upgrade nginx, you can simply redo the steps described in:
 
 1. [Build nginx image](#build-nginx-image)
 2. [Run nginx container](#run-nginx-container)
