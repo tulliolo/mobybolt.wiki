@@ -272,3 +272,16 @@ $ docker compose up -d nginx
 > ✔ Network mobybolt_default  Created 
 > ✔ Container mobybolt_nginx  Started
 ```
+
+Check the container logs:
+
+```
+$ docker logs mobybolt_nginx
+> ...
+> 2024/05/07 11:50:50 [notice] 1#1: nginx/1.25.5
+> 2024/05/07 11:50:50 [notice] 1#1: built by gcc 12.2.0 (Debian 12.2.0-14) 
+> 2024/05/07 11:50:50 [notice] 1#1: OS: Linux 6.1.0-20-amd64
+> 2024/05/07 11:50:50 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+> 2024/05/07 11:50:50 [notice] 1#1: start worker processes
+> ...
+```
