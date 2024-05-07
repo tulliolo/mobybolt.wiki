@@ -299,4 +299,4 @@ $ docker ps | grep nginx
 
 # Upgrade nginx
 
-You can update the nginx image by redoing the steps described in [Build nginx image](build-nginx-image).
+You can update the nginx image by redoing the steps described in [Build nginx image](#build-nginx-image).
