@@ -4,12 +4,17 @@ We use Ngnix to encrypt the communication with SSL/TLS (Transport Layer Security
 
 :information_source: Even if some services, such as Fulcrum, natively support encrypted communication, for simplicity and architectural cleanliness, we will still use nginx as a single point of access to all services.
 
-# Prepare nginx
-
-Log in to your node as `admin` user via Secure Shell (SSH), access the project's home and create the nginx directory:
+To follow this section, log in to your node as `admin` user via Secure Shell (SSH), access the project's home:
 
 ```
 $ cd apps/mobybolt
+```
+
+# Prepare nginx
+
+Create the nginx directory:
+
+```
 $ mkdir nginx
 ```
 
