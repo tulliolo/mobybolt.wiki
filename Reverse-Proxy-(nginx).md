@@ -299,4 +299,16 @@ $ docker ps | grep nginx
 
 # Upgrade nginx
 
-You can update the nginx image by redoing the steps described in [Build nginx image](#build-nginx-image). If a new version has been released, docker will recompile the image.
+To update nginx, you can simply redo the steps described in:
+
+1. [Build nginx image](build-nginx-image)
+2. [Run nginx container](run-nginx-container)
+
+If a new version of nginx has been released, docker will rebuild the image and hot-swap the old container with the updated one.
+
+
+
+```
+$ docker images | grep nginx
+> bec6cf2a7403   mobybolt/nginx:mainline   "/docker-entrypoint.…"   5 minutes ago   Up 5 minutes (healthy)   80/tcp    mobybolt_nginx
+```
