@@ -15,19 +15,29 @@ Create the base directory structure and access it:
 
 Create the base env file and populate it as follows:
 
-   ```
-   $ nano .env
-   ```
+```
+$ nano .env
+```
 
-   ```dotenv
-   # base env
-   COMPOSE_PROJECT_NAME=mobybolt
+```dotenv
+# base env
+COMPOSE_PROJECT_NAME=mobybolt
 
-   # networking
-   NETWORK_SUBNET=172.16.21.0/24
-   NETWORK_GATEWAY=172.16.21.1
-   NETWORK_IPRANGE=172.16.21.128/25
-   ```
+# networking
+NETWORK_SUBNET=172.16.21.0/24
+NETWORK_GATEWAY=172.16.21.1
+NETWORK_IPRANGE=172.16.21.128/25
+```
+
+ℹ️ Docker relies on networks for internal container communication. Containers that reside on the same network will be able to reach each other using either the internal IP address or the name of the service. Containers that need external visibility (from the host) will need to publish a port via the `docker-compose.yml` file (Docker will automatically handle NAT, firewall, and port forwarding).
+
+Follow the next instructions to create a project network with the following values:
+
+**Name** | **Subnet<br/>(NETWORK_SUBNET)** | **Gateway<br/>(NETWORK_GATEWAY)** | **Dynamic Range<br/>(NETWORK_IPRANGE)** | **Static Range** |
+:---:|:---:|:---:|:---:|:---:
+**mobybolt_default** | 172.16.21.0-255 | 172.16.21.1 | 172.16.21.128-254 | 172.16.21.2-127 |
+
+💡 Each container will automatically receive an address from the configured **dynamic DHCP address range** (172.16.21.128-254). In addition, we keep a **static address range** (172.16.21.2-127). Static addressing (generally not necessary, since services can be invoked by name) will be used exclusively for the bitcoin service itself and for the containers that the bitcoin service needs to reach (tor, i2p). In fact, if you wanted to implement the (optional) configuration in Bitcoin Core to reject non-private networks, name resolution would be disabled and you could only reach other containers via the IP address (which will therefore have to be static).
 
 4. Create the base [docker compose file](https://docs.docker.com/compose/compose-file/compose-file-v3/):
 
