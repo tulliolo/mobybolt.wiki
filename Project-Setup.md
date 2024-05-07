@@ -37,6 +37,8 @@ Create the base [docker compose file](https://docs.docker.com/compose/compose-fi
 $ nano docker-compose.yml
 ```
 
+**⚠️ Be sure to follow the exact indentation below... YAML is very sensitive to this!** 
+
 ```MiniYaml
 include:
 
@@ -49,8 +51,6 @@ networks:
           gateway: ${NETWORK_GATEWAY}
           ip_range: ${NETWORK_IPRANGE}
 ```
-
-**⚠️ Be sure to follow the exact indentation above... YAML is very sensitive to this!** 
 
 :bulb: The `docker compose` command will automatically load all the environment variables contained in the `.env` file.
 
