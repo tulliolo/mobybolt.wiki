@@ -263,3 +263,12 @@ $ docker images | grep nginx
 ```
 
 # Run nginx container
+
+Run the following command and check the output:
+
+```
+$ docker compose up -d nginx
+> [+] Running 2/2
+> ✔ Network mobybolt_default  Created                                                                                                                                                                                              0.1s 
+> ✔ Container mobybolt_nginx  Started
+```
