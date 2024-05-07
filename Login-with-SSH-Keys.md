@@ -83,4 +83,4 @@ After specifying your private key file in the PuTTY configuration, you’re all 
 
 You can no longer log in with a password. User `admin` is the only user that has the necessary SSH keys, no other user can log in remotely.
 
-❗ Backup your SSH keys! You will need to attach a screen and keyboard to your MobyBolt PC if you lose them.
+**❗ Backup your SSH keys! You will need to attach a screen and keyboard to your MobyBolt PC if you lose them.**
