@@ -232,7 +232,6 @@ The file should look like this:
 ```MiniYaml
 include:
   - nginx/docker-compose.yml
-...
 ```
 
 **:warning: Be very careful to respect the indentation. Yaml is very sensitive to this! :warning:**
