@@ -18,6 +18,11 @@ Let's start creating the base directory structure and files:
    ```dotenv
    # base env
    COMPOSE_PROJECT_NAME=mobybolt
+
+   # networking
+   NETWORK_SUBNET=172.16.21.0/24
+   NETWORK_GATEWAY=172.16.21.1
+   NETWORK_IPRANGE=172.16.21.128/25
    ```
 
 4. Create the base [docker compose file](https://docs.docker.com/compose/compose-file/compose-file-v3/):
