@@ -6,12 +6,12 @@ We use Ngnix to encrypt the communication with SSL/TLS (Transport Layer Security
 
 >## Table of contents
 >- [Prepare nginx](#prepare-nginx)
->  * [Prepare the environment](#prepare-the-environment)
->  * [Prepare the Dockerfile](#prepare-the-dockerfile)
->  * [Configure nginx](#configure-nginx)
->  * [Prepare the Docker Compose file](#prepare-the-docker-compose-file)
->  * [Link the Docker Compose File](#link-the-docker-compose-file)
->  * [Test the configuration](#test-the-configuration)
+>   * [Prepare the environment](#prepare-the-environment)
+>   * [Prepare the Dockerfile](#prepare-the-dockerfile)
+>   * [Configure nginx](#configure-nginx)
+>   * [Prepare the Docker Compose file](#prepare-the-docker-compose-file)
+>   * [Link the Docker Compose File](#link-the-docker-compose-file)
+>   * [Test the configuration](#test-the-configuration)
 >- [Build nginx image](#build-nginx-image)
 >- [Run nginx container](#run-nginx-container)
 >- [Upgrade nginx](#upgrade-nginx)
