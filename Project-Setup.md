@@ -37,7 +37,7 @@ Create the base [docker compose file](https://docs.docker.com/compose/compose-fi
 $ nano docker-compose.yml
 ```
 
-**⚠️ Be sure to follow the exact indentation below... YAML is very sensitive to this!** 
+**⚠️ Be sure to follow the exact indentation below... YAML is very sensitive to this! :warning:** 
 
 ```MiniYaml
 include:
