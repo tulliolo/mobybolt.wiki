@@ -301,8 +301,8 @@ $ docker ps | grep nginx
 
 To update nginx, you can simply redo the steps described in:
 
-1. [Build nginx image](build-nginx-image)
-2. [Run nginx container](run-nginx-container)
+1. [Build nginx image](#build-nginx-image)
+2. [Run nginx container](#run-nginx-container)
 
 If a new version of nginx has been released, docker will rebuild the image and hot-swap the old container with the updated one.
 
