@@ -6,7 +6,7 @@ We use Ngnix to encrypt the communication with SSL/TLS (Transport Layer Security
 
 # Prepare nginx
 
-Log in to your node as admin user via Secure Shell (SSH), access the project's home and create the nginx directory:
+Log in to your node as `admin` user via Secure Shell (SSH), access the project's home and create the nginx directory:
 
 ```
 $ cd apps/mobybolt
