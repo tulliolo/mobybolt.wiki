@@ -50,6 +50,8 @@ networks:
           ip_range: ${NETWORK_IPRANGE}
 ```
 
+**⚠️ Be sure to follow the exact indentation above... YAML is very sensitive to this!** 
+
 :bulb: The `docker compose` command will automatically load all the environment variables contained in the `.env` file.
 
 :bulb: The `docker compose` command will operate on the `docker-compose.yml` file located in the same directory where it is run. The `include` directive in the file `docker-compose.yml` will allow us to include the [YAML](https://yaml.org/) files of the Docker services that we will deploy later.
