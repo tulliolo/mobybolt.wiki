@@ -294,3 +294,5 @@ $ docker ps | grep nginx
 ```
 
 :warning: The output of the previous command must be **`(healthy)`**, or **`(health: starting)`**. Any other status is incorrect.
+
+:bulb: If the container is in **`(health: starting)`** state, wait a few minutes and repeat the above command until the state changes to **`(healthy)`**. If this does not happen, the run has failed.
