@@ -357,7 +357,7 @@ To remove nginx you can follow these steps:
 
 3. Edit the main docker file in `apps/mobybolt` and remove (or comment) the `- nginx/docker-compose.yml` line under the `include` section.
 
-4. Remove nginx directory:
+4. Remove the nginx directory:
 
    ```
    $ rm -rf nginx
