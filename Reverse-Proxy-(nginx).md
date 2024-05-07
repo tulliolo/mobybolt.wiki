@@ -285,3 +285,10 @@ $ docker logs mobybolt_nginx
 > 2024/05/07 11:50:50 [notice] 1#1: start worker processes
 > ...
 ```
+
+Check the container status:
+
+```
+$ docker ps | grep nginx
+> bec6cf2a7403   mobybolt/nginx:mainline   "/docker-entrypoint.…"   5 minutes ago   Up 5 minutes (healthy)   80/tcp    mobybolt_nginx
+```
