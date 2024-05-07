@@ -306,9 +306,22 @@ To update nginx, you can simply redo the steps described in:
 
 If a new version of nginx has been released, docker will rebuild the image and hot-swap the old container with the updated one.
 
-
+Later, you can delete the old image and clean the build cache with the following commands (type `y` when prompted):
 
 ```
-$ docker images | grep nginx
-> bec6cf2a7403   mobybolt/nginx:mainline   "/docker-entrypoint.…"   5 minutes ago   Up 5 minutes (healthy)   80/tcp    mobybolt_nginx
+$ docker image prune
+> WARNING! This will remove all dangling images.
+> Are you sure you want to continue? [y/N] y
+> Deleted Images:
+> deleted: sha256:2aafbb312ce58b974c131de147bb9d22cf7e200b825496b25fad2413685e808c
+```
+
+```
+$ docker buildx prune
+> WARNING! This will remove all dangling build cache. Are you sure you want to continue? [y/N] y
+> ID                                              RECLAIMABLE     SIZE            LAST ACCESSED
+> fjap6n77y7o38fzxb0p76xtz3                       true            15.4kB          7 hours ago
+> sg8tzhtf1m1vhufjzvetukgmy*                      true    1.212kB         13 minutes ago
+> ...
+> Total:  5.862MB
 ```
