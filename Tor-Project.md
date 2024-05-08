@@ -11,3 +11,28 @@ $ cd apps/mobybolt
 ```
 
 # Prepare
+
+Create the tor directory:
+
+```
+$ mkdir tor
+```
+
+## Prepare the environment
+
+Edit the `.env` file and appent the following content to the end:
+
+```
+$ nano .env
+```
+
+```dotenv
+# tor
+TOR_VERSION=0.4.8.11
+TOR_GID=102
+TOR_UID=102
+```
+
+:bulb: In this file:
+1. we define the `TOR_VERSION` (check the latest version available at ...)
+2. we define the `uid` (user id) and `gid` (group id) of the tor user
