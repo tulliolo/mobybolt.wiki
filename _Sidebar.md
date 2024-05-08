@@ -10,7 +10,7 @@
       1. [Project Setup](project-setup)
    2. ### Basic services
       1. [Reverse Proxy (nginx)](reverse-proxy-(nginx))
-      2. [Tor](tor)
+      2. [Tor Project](tor-project)
    3. ### Bitcoin
    4. ### Lightning
 3. ## Bonus Guides
