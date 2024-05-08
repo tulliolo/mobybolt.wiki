@@ -11,19 +11,19 @@ $ cd apps/mobybolt
 ```
 
 >## Table of contents
->- [Prepare nginx](#prepare-nginx)
+>- [Prepare](#prepare)
 >   * [Prepare the environment](#prepare-the-environment)
 >   * [Prepare the Dockerfile](#prepare-the-dockerfile)
 >   * [Configure nginx](#configure-nginx)
 >   * [Prepare the Docker Compose file](#prepare-the-docker-compose-file)
 >   * [Link the Docker Compose File](#link-the-docker-compose-file)
 >   * [Test the configuration](#test-the-configuration)
->- [Build nginx image](#build-nginx-image)
->- [Run nginx container](#run-nginx-container)
->- [Upgrade nginx](#upgrade-nginx)
->- [Uninstall nginx](#uninstall-nginx)
+>- [Build](#build)
+>- [Run](#run)
+>- [Upgrade](#upgrade)
+>- [Uninstall](#uninstall)
 
-# Prepare nginx
+# Prepare
 
 Create the nginx directory:
 
@@ -265,7 +265,7 @@ $ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
 
 :bulb: If the output is not `OK`, check the error reported... Maybe some wrong indentation in the yaml files?
 
-# Build nginx image
+# Build
 
 Let's build the nginx image by typing:
 
@@ -280,7 +280,7 @@ $ docker images | grep nginx
 > mobybolt/nginx   mainline   64ea9ecb52dd   37 seconds ago   188MB
 ```
 
-# Run nginx container
+# Run
 
 Run the following command and check the output:
 
@@ -322,7 +322,7 @@ $ docker network ls | grep mobybolt
 > b73804f9dc97   mobybolt_default   bridge    local
 ```
 
-# Upgrade nginx
+# Upgrade
 
 To upgrade nginx, you can simply redo the steps described in:
 
@@ -351,7 +351,7 @@ $ docker buildx prune
 > Total:  5.862MB
 ```
 
-# Uninstall nginx
+# Uninstall
 
 :warning: Without nginx, you will no longer be able to reach the installed services (e.g. Fulcrum) via SSL in the local network. The apps will only be accessible via hidden services under tor.
 
