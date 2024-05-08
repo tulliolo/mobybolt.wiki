@@ -4,8 +4,10 @@ It is called "Tor" for "The Onion Router": information is routed through many ho
 
 The tor network also hosts hidden services, which can be reached via an "onion" address.
 
-**❗ To follow this section, log in to your node as admin user via Secure Shell (SSH) and access the project's home:**
+**❗ To follow this section, log in to your node as `admin` user via Secure Shell (SSH) and access the project's home:**
 
 ```
 $ cd apps/mobybolt
 ```
+
+# Prepare
