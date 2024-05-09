@@ -16,7 +16,7 @@ $ cd apps/mobybolt
 >   * [Prepare the Dockerfile](#prepare-the-dockerfile)
 >   * [Create the entrypoint](#create-the-entrypoint)
 >   * [Configure Tor](#configure-tor)
->      + [Configure SSH remote access through Tor (optional)](#configure-ssh-remote-access-through-tor--optional-)
+>      + [Configure SSH remote access through Tor (optional)](#configure-ssh-remote-access-through-tor-optional)
 >   * [Prepare the Docker Compose file](#prepare-the-docker-compose-file)
 >   * [Link the Docker Compose File](#link-the-docker-compose-file)
 >   * [Test the Docker Compose File](#test-the-docker-compose-file)
