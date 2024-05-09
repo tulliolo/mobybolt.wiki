@@ -380,4 +380,3 @@ To remove nginx you can follow these steps:
    ```
    $ rm -rf nginx
    ```
-
