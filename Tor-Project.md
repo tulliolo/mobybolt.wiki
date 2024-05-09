@@ -29,13 +29,16 @@ $ nano .env
 ```dotenv
 # tor
 TOR_VERSION=0.4.8.11
+TOR_ADDRESS=172.16.21.2
 TOR_GID=102
 TOR_UID=102
+
 ```
 
 :bulb: In this file:
-1. we define the `TOR_VERSION` (check the latest available version [here](https://www.torproject.org/download/tor/))
-2. we define the `uid` (user id) and `gid` (group id) of the tor user
+1. we define the `TOR_VERSION` (check the latest available version [here](https://www.torproject.org/download/tor/));
+2. we define a static address for the container;
+3. we define the `uid` (user id) and `gid` (group id) of the tor user.
 
 ## Prepare the Dockerfile
 
