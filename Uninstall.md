@@ -26,7 +26,17 @@ You can follow the next steps to uninstall the whole suite:
    > ...
    ```
 
-4. Remove all the volumes (optional):
+4. Clear the build cache:
+   ```
+   $ docker buildx prune
+   > WARNING! This will remove all dangling build cache. Are you sure you want to continue? [y/N] y
+   > ID                                              RECLAIMABLE     SIZE            LAST ACCESSED
+   > r4y2gpo6s0x0kjysuktg38z8y                       true            398B            6 hours ago
+   > in97ma2g57e956xc84k8mu0hv                       true            15.38kB         44 hours ago
+   > ...
+   ``` 
+
+5. Remove all the volumes (optional):
 
    **:warning: This will remove all the persistent data (e.g. the blockchain). Don't do this if you plan to reinstall. :warning:**
    ```
