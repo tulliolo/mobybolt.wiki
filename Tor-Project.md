@@ -225,3 +225,81 @@ PidFile /run/tor/tor.pid
 
 If you want to log into your MobyBolt with SSH when you're away, you can easily do so by following this [bonus guide](configure-ssh-remote-access-through-tor).
 
+## Prepare the Docker Compose file
+
+Create the Docker Compose file and populate it with the following content:
+
+```
+$ nano tor/docker-compose.yml
+```
+
+```MiniYaml
+services:
+  tor:
+    build:
+      context: .
+      args:
+        TOR_VERSION: ${TOR_VERSION}
+        TOR_GID: ${TOR_GID}
+        TOR_UID: ${TOR_UID}
+    container_name: ${COMPOSE_PROJECT_NAME}_tor
+    expose:
+      - "9050"
+      - "9051"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f -x socks5h://localhost:9050 -s https://check.torproject.org/api/ip || exit 1"]
+      interval: 180s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    image: ${COMPOSE_PROJECT_NAME}/tor:${TOR_VERSION}
+    networks:
+      default:
+        ipv4_address: ${TOR_ADDRESS}
+    restart: unless-stopped
+    stop_grace_period: 60s
+    volumes:
+      - ./torrc:/etc/tor/torrc:ro
+      - tor-data:/var/lib/tor/
+  
+volumes:
+  tor-data:
+
+```
+
+:bulb: In this file:
+1. we `build` the Dockerfile and create an image named `tor/nginx:${TOR_VERSION}`;
+2. we define a `healthcheck` that will check every 3 minutes that the exit IP address is a tor address;
+3. we define a static ip address for the tor container; 
+4. we define the `restart` policy of the container in case of failures;
+5. we provide the container with the previously defined configuration ([bind mount](https://docs.docker.com/storage/bind-mounts/)) and with a [volume](https://docs.docker.com/storage/volumes/) named `mobybolt_tor-data` to store persistent data.
+
+## Link the Docker Compose File
+
+Edit the main Docker Compose file and link the nginx docker compose file in the `include` section:
+
+```
+$ nano docker-compose.yml
+```
+
+The file should look like this:
+
+```MiniYaml
+include:
+  - nginx/docker-compose.yml
+```
+
+**:warning: Be very careful to respect the indentation. Yaml is very sensitive to this! :warning:**
+
+## Test the Docker Compose File
+
+Run the following command and check the output:
+
+```
+$ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
+> OK
+```
+
+:bulb: If the output is not `OK`, check the error reported... Maybe some wrong indentation in the yaml files?
