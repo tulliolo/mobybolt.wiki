@@ -350,33 +350,3 @@ $ docker buildx prune
 > ...
 > Total:  5.862MB
 ```
-
-# Uninstall
-
-:warning: Without nginx, you will no longer be able to reach the installed services (e.g. Fulcrum) via SSL in the local network. The apps will only be accessible via hidden services under tor.
-
-To remove nginx you can follow these steps:
-
-1. Remove the container:
-
-   ```
-   $ docker compose down nginx
-   > [+] Running 2/2
-   > ✔ Container mobybolt_nginx  Removed
-   ```
-
-2. Remove the image:
-
-   ```
-   $ docker image rm mobybolt/nginx:mainline
-   > Untagged: mobybolt/nginx:mainline
-   > Deleted: sha256:2c250073ded2286f819a9c025bfe9d87250d1f7a37ab236a7b61aec31e4c63d8
-   ```
-
-3. Edit the main docker file in `apps/mobybolt` and remove (or comment) the `- nginx/docker-compose.yml` line under the `include` section.
-
-4. Remove the nginx directory:
-
-   ```
-   $ rm -rf nginx
-   ```
