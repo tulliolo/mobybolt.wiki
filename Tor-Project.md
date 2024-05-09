@@ -350,7 +350,7 @@ Check the container status:
 
 ```
 $ docker ps | grep tor
-> 4edf4d4ff42f   mobybolt/tor:0.4.8.10     "docker-entrypoint.sh"   About a minute ago   Up About a minute (health: starting)   9050-9051/tcp   mobybolt_tor
+> 4edf4d4ff42f   mobybolt/tor:0.4.8.11     "docker-entrypoint.sh"   About a minute ago   Up About a minute (health: starting)   9050-9051/tcp   mobybolt_tor
 ```
 
 :warning: The output of the previous command must be **`(healthy)`**, or **`(health: starting)`**. Any other status is incorrect.
@@ -371,3 +371,27 @@ Then, redo the steps described in:
 
 1. [Build](#build)
 2. [Run](#run)
+
+If everything is ok, you can clear the old image and build cache, like in the following example:
+
+```
+$ docker images | grep tor
+> mobybolt/tor     0.4.8.11   ee5c4a10bdd0   3 minutes ago    128MB
+> mobybolt/tor     0.4.8.10   3613ae3d3613   14 minutes ago   122MB
+```
+
+```
+$ docker image rm mobybolt/tor:0.4.8.10
+Untagged: mobybolt/tor:0.4.8.10
+Deleted: sha256:3613ae3d36137e9e4dd38e93d40edd21b8e4aa17df5527e934aed2013087537a
+```
+
+```
+$ docker buildx prune
+> WARNING! This will remove all dangling build cache. Are you sure you want to continue? [y/N] y
+> ID                                              RECLAIMABLE     SIZE            LAST ACCESSED
+> pbzeixdrvu87hv3rajkrfprr8                       true            398B            24 minutes ago
+> xdufppotcvx2kegu5gc3zscg6*                      true    621.8MB         17 minutes ago
+> ...
+> Total:  1.853GB
+```
