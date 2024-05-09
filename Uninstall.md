@@ -1,6 +1,6 @@
 You can follow the next steps to uninstall the whole suite:
 
-1. Log in to your node as `admin` user via Secure Shell (SSH) and access the project's home:**
+1. Log in to your node as `admin` user via Secure Shell (SSH) and access the project's home:
    ```
    $ cd apps/mobybolt
    ```
@@ -46,3 +46,8 @@ You can follow the next steps to uninstall the whole suite:
    > ...
    ```
 
+6. Remove files and directories (optional):
+   ```
+   $ cd
+   $ rm -rf apps/mobybolt
+   ```
