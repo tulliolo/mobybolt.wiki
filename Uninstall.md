@@ -1,11 +1,11 @@
 You can follow the next steps to uninstall the whole suite:
 
-1. Log in to your node as `admin` user via Secure Shell (SSH) and access the project's home:
+1. **Log in to your node as `admin` user via Secure Shell (SSH) and access the project's home:**
    ```
    $ cd apps/mobybolt
    ```
 
-2. Remove all the running services:
+2. **Remove all the running services:**
    ```
    $ docker compose down
    > [+] Running n/m
@@ -15,7 +15,7 @@ You can follow the next steps to uninstall the whole suite:
    > ✔ Network mobybolt_default  Removed 
    ```
 
-3. Remove all the images:
+3. **Remove all the images:**
    ```
    $ docker image rm $(docker images | grep mobybolt | awk '{print $3}')
    > ...
@@ -26,7 +26,7 @@ You can follow the next steps to uninstall the whole suite:
    > ...
    ```
 
-4. Clear the build cache:
+4. **Clear the build cache:**
    ```
    $ docker buildx prune
    > WARNING! This will remove all dangling build cache. Are you sure you want to continue? [y/N] y
@@ -36,7 +36,7 @@ You can follow the next steps to uninstall the whole suite:
    > ...
    ``` 
 
-5. Remove all the volumes (optional):
+5. **Remove all the volumes (optional):**
 
    **:warning: This will remove all the persistent data (e.g. the blockchain). Don't do this if you plan to reinstall. :warning:**
    ```
@@ -46,7 +46,7 @@ You can follow the next steps to uninstall the whole suite:
    > ...
    ```
 
-6. Remove files and directories (optional):
+6. **Remove files and directories (optional):**
    ```
    $ cd
    $ rm -rf apps/mobybolt
