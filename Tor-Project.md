@@ -409,3 +409,37 @@ $ docker buildx prune
 > ...
 > Total:  1.853GB
 ```
+
+# Uninstall
+
+Follow the next steps to uninstall tor:
+
+1. Remove the container:
+   ```
+   $ docker compose down tor
+   > [+] Running 2/1
+   > ✔ Container mobybolt_tor  Removed
+   > ...
+   ```
+
+2. Remove the image:
+   ```
+   $ docker image rm $(docker images | grep tor | awk '{print $3}')
+   > Untagged: mobybolt/tor:0.4.8.11
+   > Deleted: sha256:411a5102d61a972fcf049c85dfbe387fe15560640b0fe7da9ada1562085afdc8
+   ```
+
+3. Clean the build cache:
+   ```
+   $ docker buildx prune
+   > WARNING! This will remove all dangling build cache. Are you sure you want to continue? [y/N] y
+   > ID                                              RECLAIMABLE     SIZE            LAST ACCESSED
+   > 7r8ccrpq0g0e03deu2dh53ob6*                      true            9.69MB          19 minutes ago
+   > ndrhcdo756vejnx17qm775t08*                      true            1.212kB         24 minutes ago
+   > ...
+   ```
+
+4. Remove files and directories (optional):
+   ```
+   $ rm -rf tor
+   ```
