@@ -8,7 +8,8 @@
 2. ## MobyBolt
    1. ### Setup
       1. [Project Setup](project-setup)
-      2. [Uninstall](uninstall)
+      2. [Project Backup](project-backup)
+      3. [Uninstall](uninstall)
    2. ### Basic services
       1. [Reverse Proxy (nginx)](reverse-proxy-(nginx))
       2. [Tor Project](tor-project)
