@@ -20,4 +20,4 @@
       3. [Migrate Docker Data](migrate-docker-data)
    2. ### Mobybolt
       1. #### Basic services
-         1. SSH remote access through Tor
+         1. [SSH remote access through Tor](ssh-remote-access-through-tor)
