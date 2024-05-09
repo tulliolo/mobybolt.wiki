@@ -10,4 +10,4 @@ $ cd apps/mobybolt
 
 Follow this section to uninstall a single MobyBolt service (like Tor, Fulcrum, BTC RPC Explorer ecc...).
 
-**:warning:**
+**:warning: Many of the services in this guide are interconnected. Before you uninstall an app, make sure it's not in the dependencies of other apps that are still active (you'll find the list of dependencies, if any, in each app's page).**
