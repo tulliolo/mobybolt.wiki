@@ -307,3 +307,20 @@ $ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
 ```
 
 :bulb: If the output is not `OK`, check the error reported... Maybe some wrong indentation in the yaml files?
+
+# Build
+
+Let's build the tor image by typing:
+
+```
+$ docker compose build tor
+```
+
+:warning: This may take a long time.
+
+Check for a new image called `mobybolt/tor:<version>`:
+
+```
+$ docker images | grep tor
+> mobybolt/tor   0.4.8.11   64ea9ecb52dd   37 seconds ago   188MB
+```
