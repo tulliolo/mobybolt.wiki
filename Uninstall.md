@@ -27,6 +27,7 @@ You can follow the next steps to uninstall the whole suite:
    ```
 
 4. Remove all the volumes (optional):
+   **:warning: This will remove all the persistent data (e.g. the blockchain). Don't do this if you plan to reinstall. :warning:
    ```
    $ docker volume rm $(docker volume ls | grep mobybolt | awk '{print $2}')
    > ...
