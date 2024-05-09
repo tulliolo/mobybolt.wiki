@@ -17,7 +17,7 @@ $ cd apps/mobybolt
 >   * [Configure nginx](#configure-nginx)
 >   * [Prepare the Docker Compose file](#prepare-the-docker-compose-file)
 >   * [Link the Docker Compose File](#link-the-docker-compose-file)
->   * [Test the configuration](#test-the-configuration)
+>   * [Test the Docker Compose File](#test-the-docker-compose-file)
 >- [Build](#build)
 >- [Run](#run)
 >- [Upgrade](#upgrade)
@@ -254,7 +254,7 @@ include:
 
 **:warning: Be very careful to respect the indentation. Yaml is very sensitive to this! :warning:**
 
-## Test the configuration
+## Test the Docker Compose File
 
 Run the following command and check the output:
 
