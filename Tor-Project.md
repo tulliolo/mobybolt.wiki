@@ -324,3 +324,39 @@ Check for a new image called `mobybolt/tor:<version>`:
 $ docker images | grep tor
 > mobybolt/tor     0.4.8.11   dc4f7683b05f   About a minute ago   128MB
 ```
+
+# Run
+
+Run the following command and check the output:
+
+```
+$ docker compose up -d tor
+> ...
+```
+
+Check the container logs:
+
+```
+$ docker logs mobybolt_tor
+> ...
+>
+> ...
+```
+
+Check the container status:
+
+```
+$ docker ps | grep tor
+> 
+```
+
+:warning: The output of the previous command must be **`(healthy)`**, or **`(health: starting)`**. Any other status is incorrect.
+
+:bulb: If the container is in **`(health: starting)`** state, wait a few minutes and repeat the above command until the state changes to **`(healthy)`** (this should happen within 10 minutes). If this does not happen, the run has failed.
+
+:information_source: If not already present, docker will also create the `mobybolt_tor-data` volume. You can check for it with the command:
+
+```
+$ docker volume ls | grep tor
+> 
+```
