@@ -221,6 +221,7 @@ PidFile /run/tor/tor.pid
 ## address y:z.
 
 ```
+### Configure SSH remote access through Tor (optional)
 
-If you want to log into your MobyBolt with SSH when you're away, you can easily do so by following this bonus guide.
+If you want to log into your MobyBolt with SSH when you're away, you can easily do so by following this [bonus guide](configure-ssh-remote-access-through-tor).
 
