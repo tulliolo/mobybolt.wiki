@@ -190,7 +190,7 @@ exec $CMD
 2. we define the default files and directories;
 3. we run tor.
 
-## Configure tor
+## Configure Tor
 
 Create the tor configuration file and populate it with the following content:
 
@@ -221,3 +221,6 @@ PidFile /run/tor/tor.pid
 ## address y:z.
 
 ```
+
+If you want to log into your MobyBolt with SSH when you're away, you can easily do so by following this bonus guide.
+
