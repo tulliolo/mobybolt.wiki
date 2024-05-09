@@ -440,7 +440,13 @@ Follow the next steps to uninstall tor:
    > ...
    ```
 
-4. Remove files and directories (optional):
+4. Remove the volume (optional):
+   ```
+   $ docker volume rm mobybolt_tor-data
+   > mobybolt_tor-data
+   ```
+
+5. Remove files and directories (optional):
    ```
    $ rm -rf tor
    ```
