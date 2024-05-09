@@ -363,3 +363,11 @@ $ docker ps | grep tor
 $ docker volume ls | grep tor
 > local     mobybolt_tor-data
 ```
+
+# Upgrade
+
+Check the [Tor Project](https://www.torproject.org/download/tor/) for a new version and change the `TOR_VERSION` value in the `.env` file.
+Then, redo the steps described in:
+
+1. [Build](#build)
+2. [Run](#run)
