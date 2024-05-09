@@ -1,13 +1,28 @@
-You can follow this guide to uninstall some services of the MobyBolt suite, or the whole suite.
+You can follow the next steps to uninstall the whole suite:
 
-**❗ To follow this section, log in to your node as `admin` user via Secure Shell (SSH) and access the project's home:**
+1. Log in to your node as `admin` user via Secure Shell (SSH) and access the project's home:**
+   ```
+   $ cd apps/mobybolt
+   ```
 
-```
-$ cd apps/mobybolt
-```
+2. Remove all the running services:
+   ```
+   $ docker compose down
+   > [+] Running n/m
+   > ✔ Container mobybolt_nginx  Removed 
+   > ✔ Container mobybolt_tor    Removed
+   > ...
+   > ✔ Network mobybolt_default  Removed 
+   ```
 
-# Uninstall a service
+3. Remove all the images:
+   ```
+   $ docker image rm $(docker images | grep mobybolt | awk '{print $3}')
+   > ...
+   > Untagged: mobybolt/tor:0.4.8.11
+   > Deleted: sha256:ee5c4a10bdd0653c0482192a97d5e16c570c7389f323f3008b9c76cab7a8eaf9
+   > Untagged: mobybolt/nginx:mainline
+   > Deleted: sha256:2c250073ded2286f819a9c025bfe9d87250d1f7a37ab236a7b61aec31e4c63d8
+   > ...
+   ```
 
-Follow this section to uninstall a single MobyBolt service (like Tor, Fulcrum, BTC RPC Explorer ecc...).
-
-**:warning: Many of the services in this guide are interconnected. Before you uninstall an app, make sure it's not in the dependencies of other apps that are still active (you'll find the list of dependencies, if any, in each app's page) :warning:**
