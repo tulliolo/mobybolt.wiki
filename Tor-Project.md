@@ -391,7 +391,7 @@ $ docker buildx prune
 > WARNING! This will remove all dangling build cache. Are you sure you want to continue? [y/N] y
 > ID                                              RECLAIMABLE     SIZE            LAST ACCESSED
 > pbzeixdrvu87hv3rajkrfprr8                       true            398B            24 minutes ago
-> xdufppotcvx2kegu5gc3zscg6*                      true    621.8MB         17 minutes ago
+> xdufppotcvx2kegu5gc3zscg6*                      true            621.8MB         17 minutes ago
 > ...
 > Total:  1.853GB
 ```
