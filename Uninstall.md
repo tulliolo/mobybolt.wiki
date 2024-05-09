@@ -1,0 +1,1 @@
+You can follow this guide to uninstall some services of the MobyBolt suite, or the whole suite.
