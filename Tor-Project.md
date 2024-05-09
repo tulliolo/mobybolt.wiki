@@ -34,7 +34,7 @@ TOR_UID=102
 ```
 
 :bulb: In this file:
-1. we define the `TOR_VERSION` (check the latest version available at ...)
+1. we define the `TOR_VERSION` (check the latest available version [here](https://www.torproject.org/download/tor/))
 2. we define the `uid` (user id) and `gid` (group id) of the tor user
 
 ## Prepare the Dockerfile
