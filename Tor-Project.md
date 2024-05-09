@@ -134,6 +134,7 @@ COPY --chmod=0755 docker-entrypoint.sh /usr/local/bin/
 # set user and entrypoint
 USER tor
 ENTRYPOINT ["docker-entrypoint.sh"]
+
 ```
 
 :bulb: In this file:
@@ -181,9 +182,42 @@ if [[ $# -eq 0 ]]; then
 fi
 
 exec $CMD
+
 ```
 
 :bulb: In this file:
 1. we create a default configuration for tor;
 2. we define the default files and directories;
 3. we run tor.
+
+## Configure tor
+
+Create the tor configuration file and populate it with the following content:
+
+```
+$ nano tor/torrc
+```
+
+```INI
+SocksPort 0.0.0.0:9050
+
+DataDirectory /var/lib/tor/
+DataDirectoryGroupReadable 1
+
+ControlPort 0.0.0.0:9051
+CookieAuthentication 1
+CookieAuthFile /var/lib/tor/control_auth_cookie
+CookieAuthFileGroupReadable 1
+
+PidFile /run/tor/tor.pid
+
+############### This section is just for location-hidden services ###
+
+## Once you have configured a hidden service, you can look at the
+## contents of the file ".../hidden_service/hostname" for the address
+## to tell people.
+##
+## HiddenServicePort x y:z says to redirect requests on port x to the
+## address y:z.
+
+```
