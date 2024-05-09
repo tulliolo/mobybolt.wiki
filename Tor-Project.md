@@ -182,3 +182,8 @@ fi
 
 exec $CMD
 ```
+
+:bulb: In this file:
+1. we create a default configuration for tor;
+2. we define the default files and directories;
+3. we run tor.
