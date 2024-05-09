@@ -10,6 +10,20 @@ The tor network also hosts hidden services, which can be reached via an "onion" 
 $ cd apps/mobybolt
 ```
 
+>## Table of contents
+>- [Prepare](#prepare)
+>  * [Prepare the environment](#prepare-the-environment)
+>  * [Prepare the Dockerfile](#prepare-the-dockerfile)
+>  * [Create the entrypoint](#create-the-entrypoint)
+>  * [Configure Tor](#configure-tor)
+>    + [Configure SSH remote access through Tor (optional)](#configure-ssh-remote-access-through-tor--optional-)
+>  * [Prepare the Docker Compose file](#prepare-the-docker-compose-file)
+>  * [Link the Docker Compose File](#link-the-docker-compose-file)
+>  * [Test the Docker Compose File](#test-the-docker-compose-file)
+>- [Build](#build)
+>- [Run](#run)
+>- [Upgrade](#upgrade)
+
 # Prepare
 
 Create the tor directory:
