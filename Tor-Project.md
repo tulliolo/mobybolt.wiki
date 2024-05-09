@@ -331,7 +331,9 @@ Run the following command and check the output:
 
 ```
 $ docker compose up -d tor
-> ...
+> [+] Running 2/2
+> ✔ Volume "mobybolt_tor-data"  Created
+> ✔ Container mobybolt_tor      Started
 ```
 
 Check the container logs:
@@ -339,7 +341,8 @@ Check the container logs:
 ```
 $ docker logs mobybolt_tor
 > ...
->
+> May 09 10:14:13.000 [notice] Bootstrapped 95% (circuit_create): Establishing a Tor circuit
+> May 09 10:14:14.000 [notice] Bootstrapped 100% (done): Done
 > ...
 ```
 
@@ -347,7 +350,7 @@ Check the container status:
 
 ```
 $ docker ps | grep tor
-> 
+> 4edf4d4ff42f   mobybolt/tor:0.4.8.10     "docker-entrypoint.sh"   About a minute ago   Up About a minute (health: starting)   9050-9051/tcp   mobybolt_tor
 ```
 
 :warning: The output of the previous command must be **`(healthy)`**, or **`(health: starting)`**. Any other status is incorrect.
@@ -358,5 +361,5 @@ $ docker ps | grep tor
 
 ```
 $ docker volume ls | grep tor
-> 
+> local     mobybolt_tor-data
 ```
