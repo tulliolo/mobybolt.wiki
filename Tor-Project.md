@@ -322,5 +322,5 @@ Check for a new image called `mobybolt/tor:<version>`:
 
 ```
 $ docker images | grep tor
-> mobybolt/tor   0.4.8.11   64ea9ecb52dd   37 seconds ago   188MB
+> mobybolt/tor     0.4.8.11   dc4f7683b05f   About a minute ago   128MB
 ```
