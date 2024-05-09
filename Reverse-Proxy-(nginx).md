@@ -21,7 +21,6 @@ $ cd apps/mobybolt
 >- [Build](#build)
 >- [Run](#run)
 >- [Upgrade](#upgrade)
->- [Uninstall](#uninstall)
 
 # Prepare
 
