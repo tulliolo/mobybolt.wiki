@@ -281,7 +281,7 @@ volumes:
 
 ## Link the Docker Compose File
 
-Edit the main Docker Compose file and link the nginx docker compose file in the `include` section:
+Edit the main Docker Compose file and link the tor docker compose file in the `include` section:
 
 ```
 $ nano docker-compose.yml
@@ -291,7 +291,8 @@ The file should look like this:
 
 ```MiniYaml
 include:
-  - nginx/docker-compose.yml
+  - ...
+  - tor/docker-compose.yml
 ```
 
 **:warning: Be very careful to respect the indentation. Yaml is very sensitive to this! :warning:**
