@@ -143,3 +143,42 @@ ENTRYPOINT ["docker-entrypoint.sh"]
    2. copying binaries from builder image;
    3. configuring the `nginx` user and the directories to which he will have access;
    4. setting the `entrypoint` (the script to run when the container starts).
+
+## Create the entrypoint
+
+Create the [entrypoint](https://docs.docker.com/reference/dockerfile/#entrypoint) file and populate it with the following content:
+
+```
+$ nano tor/docker-entrypoint.sh
+```
+
+```Shell
+#!/bin/bash
+set -eu
+
+CONF_FILE=/etc/tor/torrc
+DATA_DIR=/var/lib/tor/
+PID_FILE=/run/tor/tor.pid
+
+init_config () { 
+  cat > $CONF_FILE <<EOF
+SocksPort 0.0.0.0:9050
+DataDirectory $DATA_DIR
+PidFile $PID_FILE
+EOF
+}
+
+if ! [[ -f $CONF_FILE ]]; then
+  init_config
+fi
+
+CMD=$@
+if [[ $# -eq 0 ]]; then
+  # missing parameters, run tor
+  CMD=tor
+  CMD="$CMD -f $CONF_FILE"
+  $CMD --verify-config
+fi
+
+exec $CMD
+```
