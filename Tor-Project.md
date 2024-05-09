@@ -273,10 +273,10 @@ volumes:
 ```
 
 :bulb: In this file:
-1. we `build` the Dockerfile and create an image named `tor/nginx:${TOR_VERSION}`;
-2. we define a `healthcheck` that will check every 3 minutes that the exit IP address is a tor address;
-3. we define a static ip address for the tor container; 
-4. we define the `restart` policy of the container in case of failures;
+1. we `build` the Dockerfile and create an image named `tor/nginx:<version>`;
+2. we define a `healthcheck` that will check every 3 minutes that the exit IP address is a tor address; 
+3. we define the `restart` policy of the container in case of failures;
+4. we provide the container with the `TOR_ADDRESS` static address;
 5. we provide the container with the previously defined configuration ([bind mount](https://docs.docker.com/storage/bind-mounts/)) and with a [volume](https://docs.docker.com/storage/volumes/) named `mobybolt_tor-data` to store persistent data.
 
 ## Link the Docker Compose File
