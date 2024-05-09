@@ -20,7 +20,7 @@ $ mkdir tor
 
 ## Prepare the environment
 
-Edit the `.env` file and appent the following content to the end:
+Edit the `.env` file and append the following content to the end:
 
 ```
 $ nano .env
