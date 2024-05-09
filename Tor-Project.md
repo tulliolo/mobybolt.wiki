@@ -141,5 +141,5 @@ ENTRYPOINT ["docker-entrypoint.sh"]
 2. we define a result image:
    1. installing curl (for healthcheck purposes) and other needed dependencies;
    2. copying binaries from builder image;
-   3. configuring the nginx user and the directories to which he will have access;
-   4. 
+   3. configuring the `nginx` user and the directories to which he will have access;
+   4. setting the `entrypoint` (the script to run when the container starts).
