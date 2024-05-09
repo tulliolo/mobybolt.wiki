@@ -23,6 +23,7 @@ $ cd apps/mobybolt
 >- [Build](#build)
 >- [Run](#run)
 >- [Upgrade](#upgrade)
+>- [Uninstall](#uninstall)
 
 # Prepare
 
@@ -426,7 +427,7 @@ Follow the next steps to uninstall tor:
    ```
    $ docker image rm $(docker images | grep tor | awk '{print $3}')
    > Untagged: mobybolt/tor:0.4.8.11
-   > Deleted: sha256:411a5102d61a972fcf049c85dfbe387fe15560640b0fe7da9ada1562085afdc8
+   > Deleted: sha256:13afebf08e29c6b9a526a6e54ab1f93e745b25080add4e37af8f08bdf6cfbcc6
    ```
 
 3. Clean the build cache:
