@@ -369,3 +369,8 @@ $ nano bitcoin/docker-compose.yml
 
 ```MiniYaml
 ```
+
+------------------------
+docker image ls | grep bitcoin
+mobybolt/bitcoin                    26.1.knots20240513   30adc7959c8e   46 minutes ago   795MB
+mobybolt/bitcoin                    26.1.knots20240325   56f39c90e8ac   4 weeks ago      795MB
