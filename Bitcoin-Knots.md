@@ -627,8 +627,8 @@ Follow the next steps to uninstall bitcoin:
    > ...
    ```
 
-4. Remove the volume (optional):
-   **:warning: you will lose all the synchronized blocks data** 
+4. Remove the volume (optional):<br/>
+   **:warning: you will lose all the synchronized blocks data :warning:** 
    ```
    $ docker volume rm mobybolt_bitcoin-data
    > mobybolt_bitcoin-data
