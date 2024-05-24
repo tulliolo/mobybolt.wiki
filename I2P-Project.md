@@ -10,6 +10,16 @@ We are to use [i2pd](https://i2pd.readthedocs.io/en/latest/) (I2P Daemon), a ful
 $ cd apps/mobybolt
 ```
 
+>## Table of contents:
+>- [Prepare](#prepare)
+>   * [Prepare the environment](#prepare-the-environment)
+>   * [Prepare the Docker Compose file](#prepare-the-docker-compose-file)
+>   * [Link the Docker Compose File](#link-the-docker-compose-file)
+>   * [Test the Docker Compose File](#test-the-docker-compose-file)
+>- [Run](#run)
+>- [Upgrade](#upgrade)
+>- [Uninstall](#uninstall)
+
 # Prepare
 
 Create the tor directory:
