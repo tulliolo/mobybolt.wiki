@@ -10,7 +10,7 @@ We are to use [i2pd](https://i2pd.readthedocs.io/en/latest/) (I2P Daemon), a ful
 $ cd apps/mobybolt
 ```
 
->## Table of contents:
+>## Table of contents
 >- [Prepare](#prepare)
 >   * [Prepare the environment](#prepare-the-environment)
 >   * [Prepare the Docker Compose file](#prepare-the-docker-compose-file)
