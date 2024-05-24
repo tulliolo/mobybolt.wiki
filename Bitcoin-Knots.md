@@ -368,7 +368,47 @@ $ nano bitcoin/docker-compose.yml
 ```
 
 ```MiniYaml
+services:
+  bitcoin:
+    build:
+      context: .
+      args:
+        BITCOIN_VERSION: ${BITCOIN_VERSION}
+        BITCOIN_GID: ${BITCOIN_GID}
+        BITCOIN_UID: ${BITCOIN_UID}
+        TOR_GID: ${TOR_GID}
+    container_name: ${COMPOSE_PROJECT_NAME}_bitcoin
+    expose:
+      - "8332"
+      - "8334"
+    healthcheck:
+      test: ["CMD-SHELL", "bitcoin-cli getconnectioncount | sed 's/^[1-9][0-9]*$/OK/' | grep OK || exit 1"]
+      interval: 1m
+      timeout: 10s
+      retries: 3
+      start_period: 5m
+    image: ${COMPOSE_PROJECT_NAME}/bitcoin:${BITCOIN_VERSION}
+    networks:
+      default:
+        ipv4_address: ${BITCOIN_ADDRESS}
+    restart: unless-stopped
+    stop_grace_period: 5m
+    volumes:
+      - bitcoin-data:/home/bitcoin/.bitcoin
+      - ./bitcoin.conf:/home/bitcoin/.bitcoin/bitcoin.conf:ro
+      - tor-data:/var/lib/tor:ro
+
+volumes:
+  bitcoin-data:
+
 ```
+
+:bulb: In this file:
+1. we `build` the Dockerfile and create an image named `mobybolt/bitcoin:<version>`;
+2. we define a `healthcheck` that will check every minute that the bitcoin client is connected to at least one peer; 
+3. we define the `restart` policy of the container in case of failures;
+4. we provide the container with the `BITCOIN_ADDRESS` static address;
+5. we provide the container with the previously defined configuration ([bind mount](https://docs.docker.com/storage/bind-mounts/)) and with a [volume](https://docs.docker.com/storage/volumes/) named `mobybolt_bitcoin-data` to store persistent data.
 
 ------------------------
 docker image ls | grep bitcoin
