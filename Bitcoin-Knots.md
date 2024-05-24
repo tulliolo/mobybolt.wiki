@@ -496,6 +496,55 @@ $ docker volume ls | grep bitcoin
 > local     mobybolt_bitcoin-data
 ```
 
+### Check bitcoin syncronization status
+
+Run the following command:
+
+```
+$ docker exec mobybolt_bitcoin bitcoin-cli -getinfo
+> Chain: main
+> Blocks: 844910
+> Headers: 844910
+> Verification progress: 100.0000%
+> ...
+```
+
+Bitcoin Knots will be fully syncronized when the verification progress reaches 100% (or 99.xxx%).
+
+### Check bitcoin networking status
+
+Run the following command:
+
+```
+$ docker exec mobybolt_bitcoin bitcoin-cli -netinfo
+> ...
+>         onion     i2p   total   block
+> in          0       2       2
+> out         2       8      10       2
+> total       2      10      12
+> 
+> Local addresses
+> abcdef.onion     port   8333    score      4
+> abcdef.b32.i2p   port      0    score      4
+```
+
+You should see some out connections and your onion/i2p local addresses.
+
+## Bitcoin Knots is syncing
+
+This can take between one day and a week, depending mostly on your PC and network performance. It's best to wait until the synchronization is complete before going ahead.
+
+### Explore bitcoin-cli
+
+If everything is running smoothly, this is the perfect time to familiarize yourself with Bitcoin, the technical aspects of Bitcoin Core, and play around with bitcoin-cli until the blockchain is up-to-date.
+
+- [The Little Bitcoin Book](https://littlebitcoinbook.com/) is a fantastic introduction to Bitcoin, focusing on the "why" and less on the "how"
+- [Mastering Bitcoin](https://bitcoinbook.info/) by Andreas Antonopoulos is a great point to start, especially chapter 3:
+   * You definitely need to have a [real copy](https://bitcoinbook.info/) of this book!
+   * Read it online on [GitHub](https://github.com/bitcoinbook/bitcoinbook)
+- [Learning Bitcoin from the Command Line](https://github.com/ChristopherA/Learning-Bitcoin-from-the-Command-Line/blob/master/README.md) by Christopher Allen gives a thorough deep dive into understanding the technical aspects of Bitcoin
+- Also, check out the [bitcoin-cli reference](https://en.bitcoin.it/wiki/Original_Bitcoin_client/API_calls_list)
+
 ------------------------
 docker image ls | grep bitcoin
 mobybolt/bitcoin                    26.1.knots20240513   30adc7959c8e   46 minutes ago   795MB
