@@ -1,3 +1,6 @@
+<p align="center">
+  <img alt="Tor Logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Tor-logo-2011-flat.svg/330px-Tor-logo-2011-flat.svg.png" />
+</p>
 We use Tor, a free software built by the [Tor Project](https://www.torproject.org/). It allows you to anonymize internet traffic by routing it through a network of nodes, hiding your location and usage profile.
 
 It is called "Tor" for "The Onion Router": information is routed through many hops and encrypted multiple times. Each node decrypts only the layer of information addressed to it, learning only the previous and the next hop of the whole route. The data package is peeled like an onion until it reaches the final destination.
