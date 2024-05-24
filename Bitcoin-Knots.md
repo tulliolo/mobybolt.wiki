@@ -543,7 +543,7 @@ If everything is running smoothly, this is the perfect time to familiarize yours
 - [Learning Bitcoin from the Command Line](https://github.com/ChristopherA/Learning-Bitcoin-from-the-Command-Line/blob/master/README.md) by Christopher Allen gives a thorough deep dive into understanding the technical aspects of Bitcoin
 - Also, check out the [bitcoin-cli reference](https://en.bitcoin.it/wiki/Original_Bitcoin_client/API_calls_list)
 
-### Activate mempool & reduce 'dbcache' after a full sync
+### Activate mempool & reduce dbcache after a full sync
 
 Once Bitcoin Core is **fully synched**, we can reduce the size of the database cache. A bigger cache speeds up the initial block download, now we want to reduce memory consumption to allow the Lightning client and Electrum server to run in parallel. We also now want to enable the node to listen to and relay transactions.
 
@@ -557,6 +557,14 @@ $ nano bitcoin/bitcoin.conf
 #dbcache=2048
 #blocksonly=1
 #assumevalid=0
+```
+
+Restart Bitcoin Knots:
+
+```
+$ docker compose restart bitcoin
+> [+] Restarting 1/1
+>  ✔ Container mobybolt_bitcoin  Started
 ```
 
 ------------------------
