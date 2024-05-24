@@ -190,3 +190,53 @@ USER bitcoin
    2. copying libraries and binaries from the builder image;
    3. configuring the `bitcoin` user and the directories to which he will have access;
    4. setting the `entrypoint` (the script to run when the container starts).
+
+## Create the entrypoint
+
+Create the [entrypoint](https://docs.docker.com/reference/dockerfile/#entrypoint) file and populate it with the following content:
+
+```
+$ nano bitcoin/docker-entrypoint.sh
+```
+
+```Shell
+#!/bin/bash
+set -eo pipefail
+
+function die_func() {
+  echo "INFO: got SIGTERM... exiting"
+  exit 1
+}
+trap die_func TERM
+
+function wait_for_config () {
+  echo "WARNING: missing configuration file"
+  while ! [[ -f $CONF_FILE ]]; do
+    echo "--> waiting for $CONF_FILE"
+    sleep 30
+  done
+  echo "INFO: found configuration file!"
+}
+
+CMD=$@
+
+DATA_DIR=/home/bitcoin/.bitcoin
+CONF_FILE="$DATA_DIR/bitcoin.conf"
+PID_FILE=/run/bitcoind/bitcoind.pid
+
+if [[ $# -eq 0 ]]; then
+  # missing parameters, run bitcoind
+  CMD="bitcoind -conf=$CONF_FILE -datadir=$DATA_DIR -pid=$PID_FILE"
+  if ! [[ -f $CONF_FILE ]]; then
+    wait_for_config
+  fi
+fi
+
+exec $CMD
+
+```
+
+:bulb: In this file:
+1. we define the default files and directories;
+2. we wait for a configuration file;
+3. we run bitcoin.
