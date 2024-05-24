@@ -31,7 +31,7 @@ $ cd apps/mobybolt
 >   * [Check bitcoin networking status](#check-bitcoin-networking-status)
 >   * [Bitcoin Knots is syncing](#bitcoin-knots-is-syncing)
 >     + [Explore bitcoin-cli](#explore-bitcoin-cli)
->     + [Activate mempool & reduce dbcache after a full sync](#activate-mempool-&-reduce-dbcache-after-a-full-sync)
+>     + [Activate mempool & reduce dbcache after a full sync](#activate-mempool--reduce-dbcache-after-a-full-sync)
 >- [Upgrade](#upgrade)
 >- [Uninstall](#uninstall)
 
