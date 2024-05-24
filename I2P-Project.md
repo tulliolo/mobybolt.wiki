@@ -34,5 +34,39 @@ I2P_ADDRESS=172.16.21.3
 ```
 
 :bulb: In this file:
-1. we define the `I2P_VERSION` as the latest available;
-2. we define a static address for the container;
+1. we define the `I2P_VERSION` as the latest (stable) available;
+2. we define a static address for the container.
+
+## Prepare the Docker Compose file
+
+Create the Docker Compose file and populate it with the following content:
+
+```
+$ nano tor/docker-compose.yml
+```
+
+```MiniYaml
+services:
+  i2p:
+    container_name: ${COMPOSE_PROJECT_NAME}_i2p
+    expose:
+      - "2827" 
+      - "4444"
+      - "4447"
+      - "7070"
+      - "7650"
+      - "7654"
+      - "7656"
+    image: purplei2p/i2pd:${I2P_VERSION}
+    networks:
+      default:
+        ipv4_address: ${I2P_ADDRESS}
+    restart: unless-stopped
+    stop_grace_period: 30s
+    volumes:
+      - i2p-data:/home/i2pd/data/
+  
+volumes:
+  i2p-data:
+
+```
