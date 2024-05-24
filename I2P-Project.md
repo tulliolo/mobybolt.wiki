@@ -9,3 +9,30 @@ We are to use [i2pd](https://i2pd.readthedocs.io/en/latest/) (I2P Daemon), a ful
 ```
 $ cd apps/mobybolt
 ```
+
+# Prepare
+
+Create the tor directory:
+
+```
+$ mkdir i2p
+```
+
+## Prepare the environment
+
+Edit the `.env` file and append the following content to the end:
+
+```
+$ nano .env
+```
+
+```dotenv
+# i2p
+I2P_VERSION=latest-release
+I2P_ADDRESS=172.16.21.3
+
+```
+
+:bulb: In this file:
+1. we define the `I2P_VERSION` as the latest available;
+2. we define a static address for the container;
