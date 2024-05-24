@@ -125,4 +125,9 @@ $ docker ps | grep i2p
 > a4a08ef0cc73   purplei2p/i2pd:latest-release   "/entrypoint.sh"         55 seconds ago   Up 54 seconds            2827/tcp, 4444/tcp, 4447/tcp, 7070/tcp, 7650/tcp, 7654/tcp, 7656/tcp   mobybolt_i2p
 ```
 
-:warning: The output of the previous command must be **`(healthy)`**, or **`(health: starting)`**. Any other status is incorrect.
+:information_source: If not already present, docker will also create the `mobybolt_i2p-data` volume. You can check for it with the command:
+
+```
+$ docker volume ls | grep i2p
+> local     mobybolt_i2p-data
+```
