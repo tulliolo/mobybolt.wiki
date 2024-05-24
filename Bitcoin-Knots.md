@@ -439,6 +439,63 @@ $ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
 
 :bulb: If the output is not `OK`, check the error reported... Maybe some wrong indentation in the yaml files?
 
+# Build
+
+# Build
+
+Let's build the bitcoin image by typing:
+
+```
+$ docker compose build bitcoin
+```
+
+:warning: This may take a long time.
+
+Check for a new image called `mobybolt/bitcoin:<version>`:
+
+```
+$ docker images | grep bitcoin
+> mobybolt/bitcoin                    26.1.knots20240513   30adc7959c8e   About a minute ago   795MB
+```
+
+# Run
+
+Run the following command and check the output:
+
+```
+$ docker compose up -d bitcoin
+> [+] Running 2/2
+> ✔ Volume "mobybolt_bitcoin-data"  Created
+> ✔ Container mobybolt_bitcoin      Started
+```
+
+Check the container logs:
+
+```
+$ docker logs mobybolt_bitcoin
+> ...
+> ...
+> ...
+```
+
+Check the container status:
+
+```
+$ docker ps | grep bitcoin
+> 5bd04a4dbc34   mobybolt/bitcoin:26.1.knots20240513        "docker-entrypoint.sh"   About a minute ago   Up About a minute (health: starting)   8332/tcp, 8334/tcp                                                                                 mobybolt_bitcoin
+```
+
+:warning: The output of the previous command must be **`(healthy)`**, or **`(health: starting)`**. Any other status is incorrect.
+
+:bulb: If the container is in **`(health: starting)`** state, wait a few minutes and repeat the above command until the state changes to **`(healthy)`**. If this does not happen, the run has failed.
+
+:information_source: If not already present, docker will also create the `mobybolt_tor-data` volume. You can check for it with the command:
+
+```
+$ docker volume ls | grep bitcoin
+> local     mobybolt_bitcoin-data
+```
+
 ------------------------
 docker image ls | grep bitcoin
 mobybolt/bitcoin                    26.1.knots20240513   30adc7959c8e   46 minutes ago   795MB
