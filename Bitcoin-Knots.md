@@ -241,7 +241,7 @@ exec $CMD
 2. we wait for a configuration file;
 3. we run bitcoin.
 
-## Configure Bitcoin
+## Configure
 
 Create the bitcoin configuration file and populate it with the following content:
 
@@ -441,8 +441,6 @@ $ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
 
 # Build
 
-# Build
-
 Let's build the bitcoin image by typing:
 
 ```
@@ -496,7 +494,7 @@ $ docker volume ls | grep bitcoin
 > local     mobybolt_bitcoin-data
 ```
 
-### Check bitcoin syncronization status
+## Check bitcoin syncronization status
 
 Run the following command:
 
@@ -511,7 +509,7 @@ $ docker exec mobybolt_bitcoin bitcoin-cli -getinfo
 
 Bitcoin Knots will be fully syncronized when the verification progress reaches 100% (or 99.xxx%).
 
-### Check bitcoin networking status
+## Check bitcoin networking status
 
 Run the following command:
 
@@ -544,6 +542,22 @@ If everything is running smoothly, this is the perfect time to familiarize yours
    * Read it online on [GitHub](https://github.com/bitcoinbook/bitcoinbook)
 - [Learning Bitcoin from the Command Line](https://github.com/ChristopherA/Learning-Bitcoin-from-the-Command-Line/blob/master/README.md) by Christopher Allen gives a thorough deep dive into understanding the technical aspects of Bitcoin
 - Also, check out the [bitcoin-cli reference](https://en.bitcoin.it/wiki/Original_Bitcoin_client/API_calls_list)
+
+### Activate mempool & reduce 'dbcache' after a full sync
+
+Once Bitcoin Core is **fully synched**, we can reduce the size of the database cache. A bigger cache speeds up the initial block download, now we want to reduce memory consumption to allow the Lightning client and Electrum server to run in parallel. We also now want to enable the node to listen to and relay transactions.
+
+Edit the bitcoin configuration file and comment (prepending a `#`) the following lines:
+
+```
+$ nano bitcoin/bitcoin.conf
+```
+
+```INI
+#dbcache=2048
+#blocksonly=1
+#assumevalid=0
+```
 
 ------------------------
 docker image ls | grep bitcoin
