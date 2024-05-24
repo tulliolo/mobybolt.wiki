@@ -182,3 +182,11 @@ ENTRYPOINT ["docker-entrypoint.sh"]
 USER bitcoin
 
 ```
+
+:bulb: In this file:
+1. we define a builder image (`builder`) to buid tor from github sources, verifying version tag signatures;
+2. we define a result image:
+   1. installing the needed dependencies;
+   2. copying libraries and binaries from the builder image;
+   3. configuring the `bitcoin` user and the directories to which he will have access;
+   4. setting the `entrypoint` (the script to run when the container starts).
