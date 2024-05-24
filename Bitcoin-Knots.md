@@ -567,7 +567,33 @@ $ docker compose restart bitcoin
 >  ✔ Container mobybolt_bitcoin  Started
 ```
 
-------------------------
-docker image ls | grep bitcoin
-mobybolt/bitcoin                    26.1.knots20240513   30adc7959c8e   46 minutes ago   795MB
-mobybolt/bitcoin                    26.1.knots20240325   56f39c90e8ac   4 weeks ago      795MB
+# Upgrade
+
+Check the [Bitcoin Knots release page](https://github.com/bitcoinknots/bitcoin/releases) for a new version and change the `BITCOIN_VERSION` value in the `.env` file.
+Then, redo the steps described in:
+
+1. [Build](#build)
+2. [Run](#run)
+
+If everything is ok, you can clear the old image and build cache, like in the following example:
+
+```
+$ docker image ls | grep bitcoin
+> mobybolt/bitcoin                    26.1.knots20240513   30adc7959c8e   46 minutes ago   795MB
+> mobybolt/bitcoin                    26.1.knots20240325   56f39c90e8ac   4 weeks ago      795MB
+```
+
+```
+$ docker image rm mobybolt/bitcoin:26.1.knots20240325
+> Untagged: mobybolt/bitcoin:26.1.knots20240325
+> Deleted: sha256:56f39c90e8accbfae77a3c8ed9e6e5794d67c62d1944c2c0ce4c7bc3dd233f07
+```
+
+```
+$ docker buildx prune
+> WARNING! This will remove all dangling build cache. Are you sure you want to continue? [y/N] y
+> ID                                              RECLAIMABLE     SIZE            LAST ACCESSED
+> nd48am5z5nzmiiule5r8b1t8q*                      true            0B              About an hour ago
+> ...
+> Total:  5.711GB
+```
