@@ -311,3 +311,5 @@ dbcache=4096
 blocksonly=1
 
 ```
+
+**:warning: `dbcache=...` need to be adjusted to your hardware capacity**
