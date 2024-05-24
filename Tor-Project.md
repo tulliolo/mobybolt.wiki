@@ -288,7 +288,7 @@ volumes:
 ```
 
 :bulb: In this file:
-1. we `build` the Dockerfile and create an image named `tor/nginx:<version>`;
+1. we `build` the Dockerfile and create an image named `mobybolt/tor:<version>`;
 2. we define a `healthcheck` that will check every 3 minutes that the exit IP address is a tor address; 
 3. we define the `restart` policy of the container in case of failures;
 4. we provide the container with the `TOR_ADDRESS` static address;
