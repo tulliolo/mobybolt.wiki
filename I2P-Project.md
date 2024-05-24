@@ -153,40 +153,30 @@ $ docker image prune
 
 # Uninstall
 
-Follow the next steps to uninstall tor:
+Follow the next steps to uninstall i2p:
 
 1. Remove the container:
    ```
-   $ docker compose down tor
+   $ docker compose down i2p
    > [+] Running 2/1
-   > ✔ Container mobybolt_tor  Removed
+   > ✔ Container mobybolt_i2p  Removed
    > ...
    ```
 
 2. Remove the image:
    ```
-   $ docker image rm $(docker images | grep tor | awk '{print $3}')
+   $ docker image rm $(docker images | grep i2p | awk '{print $3}')
    > Untagged: mobybolt/tor:0.4.8.11
    > Deleted: sha256:13afebf08e29c6b9a526a6e54ab1f93e745b25080add4e37af8f08bdf6cfbcc6
    ```
 
-3. Clean the build cache:
+3. Remove the volume (optional):
    ```
-   $ docker buildx prune
-   > WARNING! This will remove all dangling build cache. Are you sure you want to continue? [y/N] y
-   > ID                                              RECLAIMABLE     SIZE            LAST ACCESSED
-   > 7r8ccrpq0g0e03deu2dh53ob6*                      true            9.69MB          19 minutes ago
-   > ndrhcdo756vejnx17qm775t08*                      true            1.212kB         24 minutes ago
-   > ...
+   $ docker volume rm mobybolt_i2p-data
+   > mobybolt_i2p-data
    ```
 
-4. Remove the volume (optional):
+4. Remove files and directories (optional):
    ```
-   $ docker volume rm mobybolt_tor-data
-   > mobybolt_tor-data
-   ```
-
-5. Remove files and directories (optional):
-   ```
-   $ rm -rf tor
+   $ rm -rf i2p
    ```
