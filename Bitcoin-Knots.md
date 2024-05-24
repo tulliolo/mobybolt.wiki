@@ -358,3 +358,14 @@ seednode=e55k6wu46rzp4pg5pk5npgbr3zz45bc3ihtzu2xcye5vwnzdy7pq.b32.i2p:0
 seednode=eciohu5nq7vsvwjjc52epskuk75d24iccgzmhbzrwonw6lx4gdva.b32.i2p:0
 
 ```
+
+## Prepare the Docker Compose file
+
+Create the Docker Compose file and populate it with the following content:
+
+```
+$ nano bitcoin/docker-compose.yml
+```
+
+```MiniYaml
+```
