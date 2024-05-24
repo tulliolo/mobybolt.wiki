@@ -184,7 +184,7 @@ USER bitcoin
 ```
 
 :bulb: In this file:
-1. we define a builder image (`builder`) to buid tor from github sources, verifying version tag signatures;
+1. we define a builder image (`builder`) to buid bitcoin from github sources, verifying version tag signatures;
 2. we define a result image:
    1. installing the needed dependencies;
    2. copying libraries and binaries from the builder image;
