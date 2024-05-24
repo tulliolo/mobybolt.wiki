@@ -76,3 +76,32 @@ volumes:
 2. we define the `restart` policy of the container in case of failures;
 3. we provide the container with the `I2P_ADDRESS` static address;
 4. we provide the container with a [volume](https://docs.docker.com/storage/volumes/) named `mobybolt_i2p-data` to store persistent data.
+
+## Link the Docker Compose File
+
+Edit the main Docker Compose file and link the tor docker compose file in the `include` section:
+
+```
+$ nano docker-compose.yml
+```
+
+The file should look like this:
+
+```MiniYaml
+include:
+  - ...
+  - i2p/docker-compose.yml
+```
+
+**:warning: Be very careful to respect the indentation. Yaml is very sensitive to this! :warning:**
+
+## Test the Docker Compose File
+
+Run the following command and check the output:
+
+```
+$ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
+> OK
+```
+
+:bulb: If the output is not `OK`, check the error reported... Maybe some wrong indentation in the yaml files?
