@@ -105,3 +105,23 @@ $ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
 ```
 
 :bulb: If the output is not `OK`, check the error reported... Maybe some wrong indentation in the yaml files?
+
+# Run
+
+Run the following command and check the output:
+
+```
+$ docker compose up -d i2p
+> [+] Running 2/2
+> ✔ Volume "mobybolt_i2p-data"  Created
+> ✔ Container mobybolt_i2p      Started
+```
+
+Check the container status:
+
+```
+$ docker ps | grep i2p
+> 4edf4d4ff42f   mobybolt/tor:0.4.8.11     "docker-entrypoint.sh"   About a minute ago   Up About a minute (health: starting)   9050-9051/tcp   mobybolt_tor
+```
+
+:warning: The output of the previous command must be **`(healthy)`**, or **`(health: starting)`**. Any other status is incorrect.
