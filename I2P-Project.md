@@ -2,7 +2,7 @@
 
 I2P client is software used for building and using anonymous I2P networks. Such networks are commonly used for anonymous peer-to-peer applications (filesharing, cryptocurrencies) and anonymous client-server applications (websites, instant messengers, chat-servers).
 
-We are to use [i2pd](https://i2pd.readthedocs.io/en/latest/) (I2P Daemon), a full-featured C++ implementation of the I2P client, as a Tor network complement.
+We are to use [i2pd](https://i2pd.readthedocs.io/en/latest/) (I2P Daemon), a full-featured C++ implementation of the I2P client, as a Tor network complement. We'll use the [official docker image](https://hub.docker.com/r/purplei2p/i2pd) for the installation.
 
 **❗ To follow this section, log in to your node as `admin` user via Secure Shell (SSH) and access the project's home:**
 
