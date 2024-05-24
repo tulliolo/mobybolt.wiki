@@ -166,8 +166,8 @@ Follow the next steps to uninstall i2p:
 2. Remove the image:
    ```
    $ docker image rm $(docker images | grep i2p | awk '{print $3}')
-   > Untagged: mobybolt/tor:0.4.8.11
-   > Deleted: sha256:13afebf08e29c6b9a526a6e54ab1f93e745b25080add4e37af8f08bdf6cfbcc6
+   > Untagged: purplei2p/i2pd:latest-release
+   > ...
    ```
 
 3. Remove the volume (optional):
