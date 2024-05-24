@@ -42,7 +42,7 @@ I2P_ADDRESS=172.16.21.3
 Create the Docker Compose file and populate it with the following content:
 
 ```
-$ nano tor/docker-compose.yml
+$ nano i2p/docker-compose.yml
 ```
 
 ```MiniYaml
