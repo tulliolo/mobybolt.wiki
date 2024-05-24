@@ -397,8 +397,8 @@ $ docker images | grep tor
 
 ```
 $ docker image rm mobybolt/tor:0.4.8.10
-Untagged: mobybolt/tor:0.4.8.10
-Deleted: sha256:3613ae3d36137e9e4dd38e93d40edd21b8e4aa17df5527e934aed2013087537a
+> Untagged: mobybolt/tor:0.4.8.10
+> Deleted: sha256:3613ae3d36137e9e4dd38e93d40edd21b8e4aa17df5527e934aed2013087537a
 ```
 
 ```
