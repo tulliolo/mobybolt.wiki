@@ -13,3 +13,37 @@ We install [Bitcoin Knots](https://bitcoinknots.org/), an alternative client imp
 ```
 $ cd apps/mobybolt
 ```
+
+# This may take some time
+
+Bitcoin Core will download the full Bitcoin blockchain, and validate all transactions since 2009. We're talking more than 800000 blocks with a size of over 465 GB, so this is not an easy task.
+
+# Prepare
+
+Create the tor directory:
+
+```
+$ mkdir bitcoin
+```
+
+## Prepare the environment
+
+Edit the `.env` file and append the following content to the end:
+
+```
+$ nano .env
+```
+
+```dotenv
+# bitcoin
+BITCOIN_VERSION=26.1.knots20240325
+BITCOIN_ADDRESS=172.16.21.4
+BITCOIN_GID=1100
+BITCOIN_UID=1100
+
+```
+
+:bulb: In this file:
+1. we define the `BITCOIN_VERSION` (check the latest available version [here](https://github.com/bitcoinknots/bitcoin/releases));
+2. we define a static address for the container;
+3. we define the `uid` (user id) and `gid` (group id) of the bitcoin user.
