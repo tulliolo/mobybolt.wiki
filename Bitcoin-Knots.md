@@ -1,0 +1,1 @@
+<img align:"center" src="https://bitcoinknots.org/knots-long.png" />
