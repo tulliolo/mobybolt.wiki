@@ -70,3 +70,9 @@ volumes:
   i2p-data:
 
 ```
+
+:bulb: In this file:
+1. we pull the i2pd `image`;
+2. we define the `restart` policy of the container in case of failures;
+3. we provide the container with the `I2P_ADDRESS` static address;
+4. we provide the container with a [volume](https://docs.docker.com/storage/volumes/) named `mobybolt_i2p-data` to store persistent data.
