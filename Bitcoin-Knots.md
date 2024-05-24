@@ -240,3 +240,74 @@ exec $CMD
 1. we define the default files and directories;
 2. we wait for a configuration file;
 3. we run bitcoin.
+
+## Configure Bitcoin
+
+Create the bitcoin configuration file and populate it with the following content:
+
+```
+$ nano bitcoin/bitcoin.conf
+```
+
+```INI
+# MobyBolt: bitcoind configuration
+# /home/bitcoin/.bitcoin/bitcoin.conf
+
+## Bitcoin daemon
+server=1
+txindex=1
+
+# Additional logs
+debug=tor
+debug=i2p
+
+# Assign read permission to the Bitcoin group users
+startupnotify=chmod g+r /home/bitcoin/.bitcoin/.cookie
+
+# Disable debug.log
+nodebuglogfile=1
+
+# Avoid assuming that a block and its ancestors are valid,
+# and potentially skipping their script verification.
+# We will set it to 0, to verify all.
+assumevalid=0
+
+# Enable all compact filters
+blockfilterindex=1
+# Support filtering of blocks and transactions with bloom filters
+peerbloomfilters=1
+# Serve compact block filters to peers per BIP 157
+peerblockfilters=1
+# Maintain coinstats index used by the gettxoutsetinfo RPC
+coinstatsindex=1
+
+# Network
+bind=172.16.21.4:8333
+bind=172.16.21.4:8334=onion
+listen=1
+
+# Connect to clearnet using Tor SOCKS5 proxy
+proxy=172.16.21.2:9050
+onion=172.16.21.2:9050
+
+# Tor control <ip:port> to use if onion listening enabled.
+torcontrol=172.16.21.2:9051
+
+# I2P SAM proxy to reach I2P peers and accept I2P connections
+i2psam=172.16.21.3:7656
+
+# RPC
+rpcbind=0.0.0.0
+rpcallowip=172.16.21.0/24
+
+# ZMQ
+zmqpubhashblock=tcp://0.0.0.0:8433
+
+# Initial block download optimizations (set dbcache size in megabytes 
+# (4 to 16384, default: 300) according to the available RAM of your device,
+# recommended: dbcache=1/2 x RAM available e.g: 4GB RAM -> dbcache=2048)
+# Remember to comment after IBD!
+dbcache=4096
+blocksonly=1
+
+```
