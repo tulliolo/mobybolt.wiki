@@ -13,6 +13,7 @@
    2. ### Basic services
       1. [Reverse Proxy (nginx)](reverse-proxy-(nginx))
       2. [Tor Project](tor-project)
+      3. [I2P Project](i2p-project)
    3. ### Bitcoin
    4. ### Lightning
 3. ## Bonus Guides
