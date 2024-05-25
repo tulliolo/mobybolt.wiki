@@ -404,9 +404,9 @@ services:
     restart: unless-stopped
     stop_grace_period: 5m
     volumes:
-      - bitcoin-data:/home/bitcoin/.bitcoin
+      - bitcoin-data:/home/bitcoin/.bitcoin/
       - ./bitcoin.conf:/home/bitcoin/.bitcoin/bitcoin.conf:ro
-      - tor-data:/var/lib/tor:ro
+      - tor-data:/var/lib/tor/:ro
 
 volumes:
   bitcoin-data:
