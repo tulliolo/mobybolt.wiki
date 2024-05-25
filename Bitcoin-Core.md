@@ -273,6 +273,34 @@ In order to apply the spam filter, simply download the Ordisrespector patch and 
 $ wget -P bitcoin-core/patches/ https://raw.githubusercontent.com/minibolt-guide/minibolt/main/resources/ordisrespector.patch
 ```
 
+Carefully check the downloaded patch:
+```
+$ cat bitcoin-core/patches/ordisrespector.patch
+```
+
+```SHELL
+diff --git a/src/script/interpreter.cpp b/src/script/interpreter.cpp
+index 03b157a84..e7d9e96d0 100644
+--- a/src/script/interpreter.cpp
++++ b/src/script/interpreter.cpp
+@@ -479,6 +479,14 @@ bool EvalScript(std::vector<std::vector<unsigned char> >& stack, const CScript&
+                     return set_error(serror, SCRIPT_ERR_MINIMALDATA);
+                 }
+                 stack.push_back(vchPushValue);
++                if ((flags & SCRIPT_VERIFY_DISCOURAGE_UPGRADABLE_NOPS) && opcode == OP_FALSE) {
++                    auto pc_tmp = pc;
++                    opcodetype next_opcode;
++                    valtype dummy_data;
++                    if (script.GetOp(pc_tmp, next_opcode, dummy_data) && next_opcode == OP_IF) {
++                        return set_error(serror, SCRIPT_ERR_DISCOURAGE_UPGRADABLE_NOPS);
++                    }
++                }
+             } else if (fExec || (OP_IF <= opcode && opcode <= OP_ENDIF))
+             switch (opcode)
+             {
+
+```
+
 ## Configure
 
 Create the bitcoin configuration file and populate it with the following content:
