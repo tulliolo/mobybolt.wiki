@@ -41,10 +41,10 @@ Bitcoin Core will download the full Bitcoin blockchain, and validate all transac
 
 # Prepare
 
-Create the tor directory:
+Create the directories:
 
 ```
-$ mkdir bitcoin
+$ mkdir -p bitcoin-knots/patches
 ```
 
 ## Prepare the environment
