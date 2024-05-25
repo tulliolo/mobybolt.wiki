@@ -20,7 +20,7 @@ $ cd apps/mobybolt
 >   * [Create the entrypoint](#create-the-entrypoint)
 >   * [Prepare the spam filter (optional)](#prepare-the-spam-filter-optional)
 >   * [Configure](#configure)
->     + [Reject non-private networks (optional)](#reject-non-private-networks--optional-)
+>     + [Reject non-private networks (optional)](#reject-non-private-networks-optional)
 >   * [Prepare the Docker Compose file](#prepare-the-docker-compose-file)
 >   * [Link the Docker Compose File](#link-the-docker-compose-file)
 >   * [Test the Docker Compose File](#test-the-docker-compose-file)
