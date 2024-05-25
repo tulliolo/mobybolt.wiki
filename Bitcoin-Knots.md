@@ -433,7 +433,7 @@ volumes:
 
 ## Link the Docker Compose File
 
-Edit the main Docker Compose file and link the tor docker compose file in the `include` section:
+Edit the main Docker Compose file and link the bitcoin docker compose file in the `include` section:
 
 ```
 $ nano docker-compose.yml
