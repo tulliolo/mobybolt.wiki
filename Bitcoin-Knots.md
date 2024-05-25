@@ -492,7 +492,6 @@ Check the container logs:
 
 ```
 $ docker logs mobybolt_bitcoin
-> 2024-05-25T11:55:44Z Feeding 27069 bytes of environment data into RNG
 > 2024-05-25T11:55:44Z Bitcoin Knots version v26.1.knots20240513 (release build)
 > ...
 > 2024-05-25T11:55:44Z Default data directory /home/bitcoin/.bitcoin
