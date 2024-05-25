@@ -2,7 +2,7 @@
   <img src="https://bitcoinknots.org/knots-long.png" alt="Bitcoin Knots logo" />
 </p>
 
-We install [Bitcoin Knots](https://bitcoinknots.org/), an alternative client implementation of the Bitcoin network. If you prefer to use [Bitcoin Core](bitcoin-core), please refer to the bonus guide.
+We install [Bitcoin Knots](https://bitcoinknots.org/), an alternative client implementation of the Bitcoin network. If you prefer to use [Bitcoin Core](https://bitcoin.org/en/bitcoin-core/), please refer to the [bonus guide](bitcoin-core).
 
 **:information_source: In Bitcoin Knots >25.1 all spam filters are up to date**
 
@@ -37,7 +37,7 @@ $ cd apps/mobybolt
 
 # This may take some time
 
-Bitcoin Core will download the full Bitcoin blockchain, and validate all transactions since 2009. We're talking more than 800000 blocks with a size of over 465 GB, so this is not an easy task.
+Bitcoin Knots will download the full Bitcoin blockchain, and validate all transactions since 2009. We're talking more than 800000 blocks with a size of over 465 GB, so this is not an easy task.
 
 # Prepare
 
@@ -555,7 +555,7 @@ This can take between one day and a week, depending mostly on your PC and networ
 
 ### Explore bitcoin-cli
 
-If everything is running smoothly, this is the perfect time to familiarize yourself with Bitcoin, the technical aspects of Bitcoin Core, and play around with bitcoin-cli until the blockchain is up-to-date.
+If everything is running smoothly, this is the perfect time to familiarize yourself with Bitcoin, the technical aspects of Bitcoin Knots, and play around with bitcoin-cli until the blockchain is up-to-date.
 
 - [The Little Bitcoin Book](https://littlebitcoinbook.com/) is a fantastic introduction to Bitcoin, focusing on the "why" and less on the "how"
 - [Mastering Bitcoin](https://bitcoinbook.info/) by Andreas Antonopoulos is a great point to start, especially chapter 3:
@@ -566,7 +566,7 @@ If everything is running smoothly, this is the perfect time to familiarize yours
 
 ### Activate mempool & reduce dbcache after a full sync
 
-Once Bitcoin Core is **fully synched**, we can reduce the size of the database cache. A bigger cache speeds up the initial block download, now we want to reduce memory consumption to allow the Lightning client and Electrum server to run in parallel. We also now want to enable the node to listen to and relay transactions.
+Once Bitcoin Knots is **fully synched**, we can reduce the size of the database cache. A bigger cache speeds up the initial block download, now we want to reduce memory consumption to allow the Lightning client and Electrum server to run in parallel. We also now want to enable the node to listen to and relay transactions.
 
 Edit the bitcoin configuration file and comment (prepending a `#`) the following lines:
 
