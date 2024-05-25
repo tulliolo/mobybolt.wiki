@@ -2,7 +2,7 @@
   <img src="https://bitcoin.org/img/bitcoin-core/bitcoin-core.svg" alt="Bitcoin Core logo" />
 </p>
 
-We install [Bitcoin Core](https://bitcoin.org/en/bitcoin-core/), the reference client implementation of the Bitcoin network. If you prefer to use [Bitcoin Knots](bitcoin-knots), please refer to the bonus guide.
+We install [Bitcoin Core](https://bitcoin.org/en/bitcoin-core/), the reference client implementation of the Bitcoin network. If you prefer to use [Bitcoin Knots](https://bitcoinknots.org/), please refer to this [guide](bitcoin-knots).
 
 **❗ You can't install Bitcoin and Knots and Bitcoin Core together.** 
 
