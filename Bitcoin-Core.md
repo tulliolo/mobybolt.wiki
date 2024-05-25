@@ -12,6 +12,28 @@ We install [Bitcoin Core](https://bitcoin.org/en/bitcoin-core/), the reference c
 $ cd apps/mobybolt
 ```
 
+>## Table of contents
+>- [This may take some time](#this-may-take-some-time)
+>- [Prepare](#prepare)
+>   * [Prepare the environment](#prepare-the-environment)
+>   * [Prepare the Dockerfile](#prepare-the-dockerfile)
+>   * [Create the entrypoint](#create-the-entrypoint)
+>   * [Prepare the spam filter (optional)](#prepare-the-spam-filter-optional)
+>   * [Configure](#configure)
+>     + [Reject non-private networks (optional)](#reject-non-private-networks--optional-)
+>   * [Prepare the Docker Compose file](#prepare-the-docker-compose-file)
+>   * [Link the Docker Compose File](#link-the-docker-compose-file)
+>   * [Test the Docker Compose File](#test-the-docker-compose-file)
+>- [Build](#build)
+>- [Run](#run)
+>   * [Check bitcoin syncronization status](#check-bitcoin-syncronization-status)
+>   * [Check bitcoin networking status](#check-bitcoin-networking-status)
+>   * [Bitcoin Core is syncing](#bitcoin-core-is-syncing)
+>     + [Explore bitcoin-cli](#explore-bitcoin-cli)
+>     + [Activate mempool & reduce dbcache after a full sync](#activate-mempool--reduce-dbcache-after-a-full-sync)
+>- [Upgrade](#upgrade)
+>- [Uninstall](#uninstall)
+
 # This may take some time
 
 Bitcoin Core will download the full Bitcoin blockchain, and validate all transactions since 2009. We're talking more than 800000 blocks with a size of over 465 GB, so this is not an easy task.
