@@ -492,9 +492,20 @@ Check the container logs:
 
 ```
 $ docker logs mobybolt_bitcoin
+> 2024-05-25T11:55:44Z Feeding 27069 bytes of environment data into RNG
+> 2024-05-25T11:55:44Z Bitcoin Knots version v26.1.knots20240513 (release build)
 > ...
+> 2024-05-25T11:55:44Z Default data directory /home/bitcoin/.bitcoin
+> 2024-05-25T11:55:44Z Using data directory /home/bitcoin/.bitcoin
+> 2024-05-25T11:55:44Z Config file: /home/bitcoin/.bitcoin/bitcoin.conf
 > ...
+> 2024-05-25T11:55:44Z [tor] Successfully connected!
+> 2024-05-25T11:55:44Z [tor] Connected to Tor version 0.4.8.11
+> 2024-05-25T11:55:44Z [tor] Supported authentication method: COOKIE
+> 2024-05-25T11:55:44Z [tor] Supported authentication method: SAFECOOKIE
+> 2024-05-25T11:55:44Z [tor] Using SAFECOOKIE authentication, reading cookie authentication from /var/lib/tor/control_auth_cookie
 > ...
+> 2024-05-25T11:55:44Z [tor] Authentication successful
 ```
 
 Check the container status:
