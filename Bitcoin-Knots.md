@@ -74,7 +74,7 @@ BITCOIN_UID=1100
 Create the [Dockerfile](https://docs.docker.com/reference/dockerfile/) and populate it with the following content:
 
 ```
-$ nano bitcoin/Dockerfile
+$ nano bitcoin-knots/Dockerfile
 ```
 
 ```Dockerfile
@@ -217,7 +217,7 @@ USER bitcoin
 Create the [entrypoint](https://docs.docker.com/reference/dockerfile/#entrypoint) file and populate it with the following content:
 
 ```
-$ nano bitcoin/docker-entrypoint.sh
+$ nano bitcoin-knots/docker-entrypoint.sh
 ```
 
 ```Shell
@@ -267,7 +267,7 @@ exec $CMD
 Create the bitcoin configuration file and populate it with the following content:
 
 ```
-$ nano bitcoin/bitcoin.conf
+$ nano bitcoin-knots/bitcoin.conf
 ```
 
 ```INI
@@ -385,7 +385,7 @@ seednode=eciohu5nq7vsvwjjc52epskuk75d24iccgzmhbzrwonw6lx4gdva.b32.i2p:0
 Create the Docker Compose file and populate it with the following content:
 
 ```
-$ nano bitcoin/docker-compose.yml
+$ nano bitcoin-knots/docker-compose.yml
 ```
 
 ```MiniYaml
@@ -444,7 +444,7 @@ The file should look like this:
 ```MiniYaml
 include:
   - ...
-  - bitcoin/docker-compose.yml
+  - bitcoin-knots/docker-compose.yml
 ```
 
 **:warning: Be very careful to respect the indentation. Yaml is very sensitive to this! :warning:**
@@ -571,7 +571,7 @@ Once Bitcoin Core is **fully synched**, we can reduce the size of the database c
 Edit the bitcoin configuration file and comment (prepending a `#`) the following lines:
 
 ```
-$ nano bitcoin/bitcoin.conf
+$ nano bitcoin-knots/bitcoin.conf
 ```
 
 ```INI
@@ -657,5 +657,5 @@ Follow the next steps to uninstall bitcoin:
 
 5. Remove files and directories (optional):
    ```
-   $ rm -rf bitcoin
+   $ rm -rf bitcoin-knots
    ```
