@@ -9,4 +9,4 @@
 - [Bitcoin Knots](bitcoin-knots) or [Bitcoin Core](bitcoin-core)
 - ~ 130GB of free storage for the database
 
-Fulcrum is a replacement for [Electrs](electrs), these two services cannot be run at the same time (due to the same standard ports used). If you already have Electrs installed, please [uninstall](electrs#uninstall) it before proceeding.
+**:exclamation: Fulcrum is a replacement for [Electrs](electrs), these two services cannot be run at the same time (due to the same standard ports used). If you already have Electrs installed, please [uninstall](electrs#uninstall) it before proceeding.**
