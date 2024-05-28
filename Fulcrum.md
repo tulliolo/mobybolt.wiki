@@ -4,6 +4,12 @@
 
 [Fulcrum](https://github.com/cculianu/Fulcrum) is a fast & nimble SPV server for Bitcoin created by Calin Culianu. It can be used as an alternative to Electrs because of its performance, as we can see in Craig Raw's [comparison](https://www.sparrowwallet.com/docs/server-performance.html) of servers.
 
+**❗ To follow this section, log in to your node as `admin` user via Secure Shell (SSH) and access the project's home:**
+
+```
+$ cd apps/mobybolt
+```
+
 # Requirements
 
 - [Bitcoin Knots](bitcoin-knots) or [Bitcoin Core](bitcoin-core)
