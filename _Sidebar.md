@@ -16,6 +16,7 @@
       3. [I2P Project](i2p-project)
    3. ### Bitcoin
       1. [Bitcoin Client: Bitcoin Knots](bitcoin-knots)
+      2. [Electrum Server: Fulcrum](fulcrum)
    4. ### Lightning
 3. ## Bonus Guides
    1. ### System
