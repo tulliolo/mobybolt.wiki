@@ -150,3 +150,12 @@ USER fulcrum
 COPY ./fulcrum-banner.txt /home/fulcrum/.fulcrum/
 
 ```
+
+:bulb: In this file:
+1. we define a builder image (`builder`) to buid tor from github sources, verifying version tag signatures;
+2. we define a result image:
+   1. installing some needed dependencies;
+   2. copying binaries from builder image;
+   3. configuring the `fulcrum` user and the directories to which he will have access;
+   4. adding the `fulcrum` user to the `bitcoin` group for RPC cookie authentication;
+   5. setting the `entrypoint` (the script to run when the container starts).
