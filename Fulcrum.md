@@ -192,5 +192,39 @@ exec $CMD
 ```
 
 :bulb: In this file:
-1. we define the default files and directories;
+1. we define the configuration file;
 2. we run fulcrum.
+
+## Configure Fulcrum
+
+Create the tor configuration file and populate it with the following content:
+
+```
+$ nano fulcrum/fulcrum.conf
+```
+
+```INI
+# MobyBolt: fulcrum configuration
+# /home/fulcrum/.fulcrum/fulcrum.conf
+
+## Bitcoin Core settings
+bitcoind = bitcoin:8332
+rpccookie = /data/bitcoin/.cookie
+
+## Admin Script settings
+admin = 8000
+
+## Fulcrum server general settings
+datadir = /home/fulcrum/db
+pidfile = /run/fulcrum/fulcrum.pid
+tcp = 0.0.0.0:50001
+peering = false
+
+# Set fast-sync according to your device,
+# recommended: fast-sync=1/2 x RAM available e.g: 4GB RAM -> dbcache=2048
+fast-sync = 4096
+
+# Banner
+banner = /home/fulcrum/.fulcrum/fulcrum-banner.txt
+
+```
