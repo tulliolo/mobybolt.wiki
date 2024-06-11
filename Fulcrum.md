@@ -286,3 +286,12 @@ volumes:
   fulcrum-data:
 
 ```
+
+:bulb: In this file:
+1. we `build` the Dockerfile and create an image named `mobybolt/fulcrum:<version>`;
+2. we define the `restart` policy of the container in case of failures;
+3. we declare the bitcoin service as a dependency (Fulcrum will not run if bitcoin is not active);
+4. we provide the container:
+   1. with the previously defined configuration ([bind mount](https://docs.docker.com/storage/bind-mounts/));
+   2. with the bitcoin volume data, from which it will reach the RPC authentication cookie;
+   3. with a [volume](https://docs.docker.com/storage/volumes/) named `mobybolt_fulcrum-data` to store persistent data.
