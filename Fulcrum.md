@@ -56,7 +56,7 @@ FULCRUM_UID=1101
 
 ## Prepare the banner
 
-Create the following file that will be used as a banner when Fulcrum starts:
+Create the banner file with the following content (it will be shown when Fulcrum starts):
 
 ```
 $ nano fulcrum/fulcrum-banner.txt
