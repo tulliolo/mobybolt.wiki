@@ -54,6 +54,29 @@ FULCRUM_UID=1101
 1. we define the `FULCRUM_VERSION` (check the latest available version [here](https://github.com/cculianu/Fulcrum/releases));
 2. we define the `uid` (user id) and `gid` (group id) of the fulcrum user.
 
+## Prepare the banner
+
+Create the following file that will be used as a banner when Fulcrum starts:
+
+```
+$ nano fulcrum/fulcrum-banner.txt
+```
+
+```
+    ______      __                            
+   / ____/_  __/ /___________  ______ ___     
+  / /_  / / / / / ___/ ___/ / / / __ `__ \    
+ / __/ / /_/ / / /__/ /  / /_/ / / / / / /    
+/_/    \__,_/_/\___/_/   \__,_/_/ /_/ /_/     
+    __  ___      __          ____        ____ 
+   /  |/  /___  / /_  __  __/ __ )____  / / /_
+  / /|_/ / __ \/ __ \/ / / / __  / __ \/ / __/
+ / /  / / /_/ / /_/ / /_/ / /_/ / /_/ / / /_  
+/_/  /_/\____/_.___/\__, /_____/\____/_/\__/  
+                   /____/                     
+
+```
+
 ## Prepare the Dockerfile
 
 Create the [Dockerfile](https://docs.docker.com/reference/dockerfile/) and populate it with the following content:
