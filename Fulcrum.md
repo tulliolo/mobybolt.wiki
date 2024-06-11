@@ -159,3 +159,38 @@ COPY ./fulcrum-banner.txt /home/fulcrum/.fulcrum/
    3. configuring the `fulcrum` user and the directories to which he will have access;
    4. adding the `fulcrum` user to the `bitcoin` group for RPC cookie authentication;
    5. setting the `entrypoint` (the script to run when the container starts).
+
+## Create the entrypoint
+
+Create the [entrypoint](https://docs.docker.com/reference/dockerfile/#entrypoint) file and populate it with the following content:
+
+```
+$ nano fulcrum/docker-entrypoint.sh
+```
+
+```Shell
+#!/bin/bash
+set -eo pipefail
+
+function die_func() {
+  echo "INFO: got SIGTERM... exiting"
+  exit 1
+}
+trap die_func TERM
+
+CMD=$@
+
+CONF_FILE="/home/fulcrum/fulcrum.conf"
+
+if [[ $# -eq 0 ]]; then
+  # missing parameters, run fulcrum
+  CMD="/usr/local/bin/Fulcrum $CONF_FILE"
+fi
+
+exec $CMD
+
+```
+
+:bulb: In this file:
+1. we define the default files and directories;
+2. we run fulcrum.
