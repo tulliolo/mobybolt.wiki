@@ -251,3 +251,38 @@ fast-sync = 4096
 banner = /home/fulcrum/.fulcrum/fulcrum-banner.txt
 
 ```
+
+## Prepare the Docker Compose file
+
+Create the [Docker Compose file](https://qubitpi.github.io/docker-docs/compose/compose-yaml-file/) and populate it with the following content:
+
+```
+$ nano fulcrum/docker-compose.yml
+```
+
+```MiniYaml
+services:
+  fulcrum:
+    build:
+      context: .
+      args:
+        FULCRUM_VERSION: ${FULCRUM_VERSION}
+        FULCRUM_GID: ${FULCRUM_GID}
+        FULCRUM_UID: ${FULCRUM_UID}
+    container_name: ${COMPOSE_PROJECT_NAME}_fulcrum
+    depends_on:
+      - bitcoin
+    expose:
+      - "50001:50001"
+    image: ${COMPOSE_PROJECT_NAME}/fulcrum:${FULCRUM_VERSION}
+    restart: unless-stopped
+    stop_grace_period: 3m
+    volumes:
+      - fulcrum-data:/home/fulcrum/db/
+      - bitcoin-data:/data/bitcoin/:ro
+      - ./fulcrum.conf:/home/fulcrum/fulcrum.conf:ro
+
+volumes:
+  fulcrum-data:
+
+```
