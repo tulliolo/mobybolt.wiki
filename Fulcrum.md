@@ -243,9 +243,9 @@ pidfile = /run/fulcrum/fulcrum.pid
 tcp = 0.0.0.0:50001
 peering = false
 
-# Set fast-sync according to your device,
-# recommended: fast-sync=1/2 x RAM available e.g: 4GB RAM -> dbcache=2048
-fast-sync = 4096
+# Set utxo-cache according to your device,
+# recommended: utxo-cache=1/2 x RAM available e.g: 4GB RAM -> dbcache=2048
+utxo-cache = 4096
 
 # Banner
 banner = /home/fulcrum/.fulcrum/fulcrum-banner.txt
