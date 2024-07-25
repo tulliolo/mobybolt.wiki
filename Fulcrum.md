@@ -408,3 +408,5 @@ When you see logs like this SrvMgr: starting 3 services ..., which means that Fu
 [2024-06-09 10:28:56.707] Service started, listening for connections on 127.0.0.1:8000
 [2024-06-09 10:28:56.707] <Controller> Starting ZMQ Notifier (hashblock) ...
 ```
+
+# Remote HTTPS access
