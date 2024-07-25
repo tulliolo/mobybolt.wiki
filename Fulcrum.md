@@ -313,3 +313,30 @@ include:
 ```
 
 **:warning: Be very careful to respect the indentation. Yaml is very sensitive to this! :warning:**
+
+## Test the Docker Compose File
+
+Run the following command and check the output:
+
+```
+$ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
+> OK
+```
+
+:bulb: If the output is not `OK`, check the error reported... Maybe some wrong indentation in the yaml files?
+
+# Build
+
+Let's build the fulcrum image by typing:
+
+```
+$ docker compose build fulcrum
+```
+
+Check for a new image called `mobybolt/fulcrum:<version>`:
+
+```
+$ docker images | grep fulcrum
+> mobybolt/fulcrum                    1.11.0               03c38d632c76   About a minute ago   345MB
+```
+
