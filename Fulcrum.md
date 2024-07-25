@@ -33,10 +33,10 @@ $ cd apps/mobybolt
 >   * [Unlink tor](#unlink-tor)
 >   * [Remove the container](#remove-the-container)
 >   * [Unlink fulcrum](#unlink-fulcrum)
->   * [Remove the image:](#remove-the-image)
->   * [Clean the build cache:](#clean-the-build-cache)
->   * [Remove the volume (optional):](#remove-the-volume-(optional))
->   * [Remove files and directories (optional):](#remove-files-and-directories-(optional))
+>   * [Remove the image](#remove-the-image)
+>   * [Clean the build cache](#clean-the-build-cache)
+>   * [Remove the volume (optional)](#remove-the-volume-(optional))
+>   * [Remove files and directories (optional)](#remove-files-and-directories-(optional))
 
 # Requirements
 
@@ -661,7 +661,7 @@ $ docker compose down fulcrum
    > OK
    ```
 
-## Remove the image:
+## Remove the image
   
 ```
 $ docker image rm $(docker images | grep fulcrum | awk '{print $3}')
@@ -669,7 +669,7 @@ $ docker image rm $(docker images | grep fulcrum | awk '{print $3}')
 > Deleted: sha256:13afebf08e29c6b9a526a6e54ab1f93e745b25080add4e37af8f08bdf6cfbcc6
 ```
 
-## Clean the build cache:
+## Clean the build cache
   
 ```
 $ docker buildx prune
@@ -680,14 +680,14 @@ $ docker buildx prune
 > ...
 ```
 
-## Remove the volume (optional):
+## Remove the volume (optional)
    
 ```
 $ docker volume rm mobybolt_fulcrum-data
 > mobybolt_fulcrum-data
 ```
 
-## Remove files and directories (optional):
+## Remove files and directories (optional)
 
 ```
 $ rm -rf fulcrum
