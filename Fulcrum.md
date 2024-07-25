@@ -204,7 +204,7 @@ COPY ./fulcrum-banner.txt /home/fulcrum/.fulcrum/
 ```
 
 :bulb: In this file:
-1. we define a builder image (`builder`) to buid tor from github sources, verifying version tag signatures;
+1. we define a builder image (`builder`, based on the official [node](https://hub.docker.com/_/node/) image) to buid tor from github sources, verifying version tag signatures;
 2. we define a result image:
    1. installing some needed dependencies;
    2. copying binaries from builder image;
