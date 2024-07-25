@@ -57,7 +57,7 @@ $ nano .env
 
 ```dotenv
 # bitcoin
-BITCOIN_VERSION=26.1.knots20240513
+BITCOIN_VERSION=26.1.knots20240621
 BITCOIN_ADDRESS=172.16.21.4
 BITCOIN_GID=1100
 BITCOIN_UID=1100
@@ -474,7 +474,7 @@ Check for a new image called `mobybolt/bitcoin:<version>`:
 
 ```
 $ docker images | grep bitcoin
-> mobybolt/bitcoin                    26.1.knots20240513   30adc7959c8e   About a minute ago   795MB
+> mobybolt/bitcoin                    26.1.knots20240621   30adc7959c8e   About a minute ago   795MB
 ```
 
 # Run
@@ -492,7 +492,7 @@ Check the container logs:
 
 ```
 $ docker logs mobybolt_bitcoin
-> 2024-05-25T11:55:44Z Bitcoin Knots version v26.1.knots20240513 (release build)
+> 2024-05-25T11:55:44Z Bitcoin Knots version v26.1.knots20240621 (release build)
 > ...
 > 2024-05-25T11:55:44Z Default data directory /home/bitcoin/.bitcoin
 > 2024-05-25T11:55:44Z Using data directory /home/bitcoin/.bitcoin
@@ -511,7 +511,7 @@ Check the container status:
 
 ```
 $ docker ps | grep bitcoin
-> 5bd04a4dbc34   mobybolt/bitcoin:26.1.knots20240513        "docker-entrypoint.sh"   About a minute ago   Up About a minute (health: starting)   8332/tcp, 8334/tcp                                                                                 mobybolt_bitcoin
+> 5bd04a4dbc34   mobybolt/bitcoin:26.1.knots20240621        "docker-entrypoint.sh"   About a minute ago   Up About a minute (health: starting)   8332/tcp, 8334/tcp                                                                                 mobybolt_bitcoin
 ```
 
 :warning: The output of the previous command must be **`(healthy)`**, or **`(health: starting)`**. Any other status is incorrect.
@@ -610,13 +610,13 @@ If everything is ok, you can clear the old image and build cache, like in the fo
 
 ```
 $ docker image ls | grep bitcoin
-> mobybolt/bitcoin                    26.1.knots20240513   30adc7959c8e   46 minutes ago   795MB
-> mobybolt/bitcoin                    26.1.knots20240325   56f39c90e8ac   4 weeks ago      795MB
+> mobybolt/bitcoin                    26.1.knots20240621   30adc7959c8e   46 minutes ago   795MB
+> mobybolt/bitcoin                    26.1.knots20240513   56f39c90e8ac   4 weeks ago      795MB
 ```
 
 ```
-$ docker image rm mobybolt/bitcoin:26.1.knots20240325
-> Untagged: mobybolt/bitcoin:26.1.knots20240325
+$ docker image rm mobybolt/bitcoin:26.1.knots20240513
+> Untagged: mobybolt/bitcoin:26.1.knots20240513
 > Deleted: sha256:56f39c90e8accbfae77a3c8ed9e6e5794d67c62d1944c2c0ce4c7bc3dd233f07
 ```
 
@@ -644,7 +644,7 @@ Follow the next steps to uninstall bitcoin:
 2. Remove the image:
    ```
    $ docker image rm $(docker images | grep bitcoin | awk '{print $3}')
-   > Untagged: mobybolt/bitcoin:26.1.knots20240513
+   > Untagged: mobybolt/bitcoin:26.1.knots20240621
    > Deleted: sha256:13afebf08e29c6b9a526a6e54ab1f93e745b25080add4e37af8f08bdf6cfbcc6
    ```
 
