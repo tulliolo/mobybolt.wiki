@@ -515,3 +515,77 @@ To perform this configuration:
   $ docker ps | grep tor
   > bfc225986e0d   mobybolt/tor:0.4.8.12                      "docker-entrypoint.sh"   3 hours ago      Up About a minute (healthy)   9050-9051/tcp
   ```
+
+# Upgrade
+
+Check the [Fulcrum release page](https://github.com/cculianu/Fulcrum/releases) for a new version and change the `FULCRUM_VERSION` value in the `.env` file.
+Then, redo the steps described in:
+
+1. [Build](#build)
+2. [Run](#run)
+
+If everything is ok, you can clear the old image and build cache, like in the following example:
+
+```
+$ docker images | grep fulcrum
+> mobybolt/fulcrum     1.11.0   03c38d632c76   3 minutes ago    345MB
+> mobybolt/fulcrum     1.10.0   3613ae3d3613   14 minutes ago   322MB
+```
+
+```
+$ docker image rm mobybolt/fulcrum:1.10.0
+> Untagged: mobybolt/fulcrum:0.4.8.10
+> Deleted: sha256:3613ae3d36137e9e4dd38e93d40edd21b8e4aa17df5527e934aed2013087537a
+```
+
+```
+$ docker buildx prune
+> WARNING! This will remove all dangling build cache. Are you sure you want to continue? [y/N] y
+> ID                                              RECLAIMABLE     SIZE            LAST ACCESSED
+> pbzeixdrvu87hv3rajkrfprr8                       true            398B            24 minutes ago
+> xdufppotcvx2kegu5gc3zscg6*                      true            621.8MB         17 minutes ago
+> ...
+> Total:  1.853GB
+```
+
+# Uninstall
+
+Follow the next steps to uninstall fulcrum:
+
+1. Unlink nginx
+   1. pippo
+1. Remove the container:
+   ```
+   $ docker compose down tor
+   > [+] Running 2/1
+   > ✔ Container mobybolt_tor  Removed
+   > ...
+   ```
+
+2. Remove the image:
+   ```
+   $ docker image rm $(docker images | grep tor | awk '{print $3}')
+   > Untagged: mobybolt/tor:0.4.8.11
+   > Deleted: sha256:13afebf08e29c6b9a526a6e54ab1f93e745b25080add4e37af8f08bdf6cfbcc6
+   ```
+
+3. Clean the build cache:
+   ```
+   $ docker buildx prune
+   > WARNING! This will remove all dangling build cache. Are you sure you want to continue? [y/N] y
+   > ID                                              RECLAIMABLE     SIZE            LAST ACCESSED
+   > 7r8ccrpq0g0e03deu2dh53ob6*                      true            9.69MB          19 minutes ago
+   > ndrhcdo756vejnx17qm775t08*                      true            1.212kB         24 minutes ago
+   > ...
+   ```
+
+4. Remove the volume (optional):
+   ```
+   $ docker volume rm mobybolt_tor-data
+   > mobybolt_tor-data
+   ```
+
+5. Remove files and directories (optional):
+   ```
+   $ rm -rf tor
+   ```
