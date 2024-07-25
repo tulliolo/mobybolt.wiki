@@ -409,9 +409,9 @@ When you see logs like this SrvMgr: starting 3 services ..., which means that Fu
 [2024-06-09 10:28:56.707] <Controller> Starting ZMQ Notifier (hashblock) ...
 ```
 
-# Remote HTTPS access
+# Remote access over SSL/TLS
 
-As mentioned above, even though Fulcrum supports HTTPS connections, we'll still use nginx for these connections.
+As mentioned above, even though Fulcrum supports SSL/TLS connections, we'll still use nginx for these connections.
 
 To perform this configuration:
 
@@ -450,7 +450,7 @@ To perform this configuration:
   restart: unless-stopped
   ```
 
-  :bulb: This configuration will allow the Fulcrum https port in the docker-managed firewall.
+  :bulb: This configuration will allow the Fulcrum ssl/tls port in the docker-managed firewall.
 
   **:warning: Be very careful to respect the indentation. Yaml is very sensitive to this! :warning:**
 
