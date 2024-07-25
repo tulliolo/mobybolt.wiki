@@ -14,3 +14,9 @@ $ cd apps/mobybolt
 
 - [Bitcoin Knots](bitcoin-knots) or [Bitcoin Core](bitcoin-core)
 - [Fulcrum](fulcrum) or [Electrs](electrs)
+
+# Introduction
+
+After the MobyBolt runs your own fully validated node, and even acts as a backend for your hardware wallet with [Fulcrum](fulcrum), the last important puzzle piece to improve privacy and financial sovereignty is your own Blockchain Explorer. It lets you query transactions, addresses, and blocks of your choice. You no longer need to leak information by querying a third-party blockchain explorer that can be used to get your location and cluster addresses.
+
+[BTC RPC Explorer](https://github.com/janoside/btc-rpc-explorer) provides a lightweight and easy to use web interface to accomplish just that. It's a database-free, self-hosted Bitcoin blockchain explorer, querying [Bitcoin Knots](bitcoin-knots) and [Fulcrum](fulcrum) via RPC.
