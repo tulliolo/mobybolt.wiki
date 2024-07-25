@@ -17,6 +17,7 @@
    3. ### Bitcoin
       1. [Bitcoin Client: Bitcoin Knots](bitcoin-knots)
       2. [Electrum Server: Fulcrum](fulcrum)
+      3. [Blockchain Explorer: BTC RPC Explorer](btc-rpc-explorer)
    4. ### Lightning
 3. ## Bonus Guides
    1. ### System
