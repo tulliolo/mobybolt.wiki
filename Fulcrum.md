@@ -295,3 +295,21 @@ volumes:
    1. with the previously defined configuration ([bind mount](https://docs.docker.com/storage/bind-mounts/));
    2. with the bitcoin volume data, from which it will reach the RPC authentication cookie;
    3. with a [volume](https://docs.docker.com/storage/volumes/) named `mobybolt_fulcrum-data` to store persistent data.
+
+## Link the Docker Compose File
+
+Edit the main Docker Compose file and link the fulcrum docker compose file in the `include` section:
+
+```
+$ nano docker-compose.yml
+```
+
+The file should look like this:
+
+```MiniYaml
+include:
+  - ...
+  - fulcrum/docker-compose.yml
+```
+
+**:warning: Be very careful to respect the indentation. Yaml is very sensitive to this! :warning:**
