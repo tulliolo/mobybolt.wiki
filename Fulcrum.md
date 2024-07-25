@@ -477,3 +477,18 @@ To perform this configuration:
   $ docker ps | grep nginx
   > bc38795edbb3   mobybolt/nginx:mainline                    "/docker-entrypoint.…"   2 hours ago    Up 5 minutes (healthy)   0.0.0.0:4000->4000/tcp, :::4000->4000/tcp, 80/tcp, 0.0.0.0:50002->50002/tcp, :::50002->50002/tcp   mobybolt_nginx
   ```
+
+# Remote access over Tor
+
+* Edit the tor configuration file, adding the following content at the end:
+
+  ```
+  $ nano tor/torrc
+  ```
+  ```INI
+  ## Hidden Service Fulcrum
+  HiddenServiceDir /var/lib/tor/hidden_service_fulcrum/
+  HiddenServiceVersion 3
+  HiddenServicePoWDefensesEnabled 1
+  HiddenServicePort 50001 fulcrum:50001
+  ```
