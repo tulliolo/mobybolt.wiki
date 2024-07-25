@@ -340,3 +340,38 @@ $ docker images | grep fulcrum
 > mobybolt/fulcrum                    1.11.0               03c38d632c76   About a minute ago   345MB
 ```
 
+# Run
+
+Run the following command and check the output:
+
+```
+$ docker compose up -d fulcrum
+> [+] Running 2/2
+> ✔ Volume "mobybolt_fulcrum-data"  Created
+> ✔ Container mobybolt_fulcrum      Started
+```
+
+Check the container logs:
+
+```
+$ docker logs mobybolt_fulcrum
+> ...
+> [2024-07-25 08:16:13.743] <Controller> Processed height: 1000, 0.1%, 88.4 blocks/sec, 90.1 txs/sec, 92.4 addrs/sec
+> [2024-07-25 08:16:31.127] <Controller> Processed height: 2000, 0.2%, 57.5 blocks/sec, 58.2 txs/sec, 62.7 addrs/sec
+> [2024-07-25 08:16:41.038] <Controller> Processed height: 3000, 0.4%, 100.9 blocks/sec, 102.9 txs/sec, 106.9 addrs/sec
+> ...
+```
+
+Check the container status:
+
+```
+$ docker ps | grep fulcrum
+> fbbd387b08d7   mobybolt/fulcrum:1.11.0                    "docker-entrypoint.sh"   48 minutes ago      Up 48 minutes                0/tcp                                                                                              mobybolt_fulcrum
+```
+
+:information_source: If not already present, docker will also create the `mobybolt_fulcrum-data` volume. You can check for it with the command:
+
+```
+$ docker volume ls | grep fulcrum
+> local     mobybolt_fulcrum-data
+```
