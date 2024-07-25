@@ -492,3 +492,11 @@ To perform this configuration:
   HiddenServicePoWDefensesEnabled 1
   HiddenServicePort 50001 fulcrum:50001
   ```
+
+* Check the tor configuration file:
+
+  ```
+  $ docker exec mobybolt_tor tor -f /etc/tor/torrc --verify-config
+  > ...
+  > Configuration was valid
+  ```
