@@ -441,3 +441,9 @@ To perform this configuration:
   [+] Restarting 1/1
   ✔ Container mobybolt_nginx  Started
   ```
+
+* check nginx container status (it should be `healthy`, if not repeat the command):
+  ```
+  $ docker ps | grep nginx
+  > bc38795edbb3   mobybolt/nginx:mainline                    "/docker-entrypoint.…"   2 hours ago    Up 5 minutes (healthy)   0.0.0.0:4000->4000/tcp, :::4000->4000/tcp, 80/tcp, 0.0.0.0:50002->50002/tcp, :::50002->50002/tcp   mobybolt_nginx
+  ```
