@@ -389,4 +389,10 @@ Fulcrum will now index the whole Bitcoin blockchain so that it can provide all n
   $ docker compose down fulcrum
   > [+] Running 2/1
   > ✔ Container mobybolt_fulcrum  Removed
-  ``` 
+  ```
+* Remove Fulcrum volume:
+  ```
+  $ docker volume rm mobybolt_fulcrum-data
+  > mobybolt_fulcrum-data
+  ```
+* Follow the [run](#Run) section again
