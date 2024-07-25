@@ -626,30 +626,41 @@ $ docker compose down fulcrum
 
 1. Edit the main docker-compose file (`nano docker-compose.yaml`) and remove the Fulcrum line added [above](#link-the-docker-compose-file)
 
-5. Remove the image:
+2. Test the docker-compose file:
+
    ```
-   $ docker image rm $(docker images | grep fulcrum | awk '{print $3}')
-   > Untagged: mobybolt/fulcrum:1.11.0
-   > Deleted: sha256:13afebf08e29c6b9a526a6e54ab1f93e745b25080add4e37af8f08bdf6cfbcc6
+   $ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
+   > OK
    ```
 
-6. Clean the build cache:
-   ```
-   $ docker buildx prune
-   > WARNING! This will remove all dangling build cache. Are you sure you want to continue? [y/N] y
-   > ID                                              RECLAIMABLE     SIZE            LAST ACCESSED
-   > 7r8ccrpq0g0e03deu2dh53ob6*                      true            9.69MB          19 minutes ago
-   > ndrhcdo756vejnx17qm775t08*                      true            1.212kB         24 minutes ago
-   > ...
-   ```
+## Remove the image:
+  
+```
+$ docker image rm $(docker images | grep fulcrum | awk '{print $3}')
+> Untagged: mobybolt/fulcrum:1.11.0
+> Deleted: sha256:13afebf08e29c6b9a526a6e54ab1f93e745b25080add4e37af8f08bdf6cfbcc6
+```
 
-7. Remove the volume (optional):
-   ```
-   $ docker volume rm mobybolt_fulcrum-data
-   > mobybolt_fulcrum-data
-   ```
+## Clean the build cache:
+  
+```
+$ docker buildx prune
+> WARNING! This will remove all dangling build cache. Are you sure you want to continue? [y/N] y
+> ID                                              RECLAIMABLE     SIZE            LAST ACCESSED
+> 7r8ccrpq0g0e03deu2dh53ob6*                      true            9.69MB          19 minutes ago
+> ndrhcdo756vejnx17qm775t08*                      true            1.212kB         24 minutes ago
+> ...
+```
 
-8. Remove files and directories (optional):
-   ```
-   $ rm -rf fulcrum
-   ```
+## Remove the volume (optional):
+   
+```
+$ docker volume rm mobybolt_fulcrum-data
+> mobybolt_fulcrum-data
+```
+
+## Remove files and directories (optional):
+
+```
+$ rm -rf fulcrum
+```
