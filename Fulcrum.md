@@ -415,7 +415,7 @@ As mentioned above, even though Fulcrum supports HTTPS connections, we'll still 
 
 To perform this configuration:
 
-* Create the `fulcrum-reverse-proxy.conf` file with the following contents:
+* create the `fulcrum-reverse-proxy.conf` file with the following contents:
 
   ```
   $ nano nginx/streams-enabled/fulcrum-reverse-proxy.conf
@@ -428,4 +428,16 @@ To perform this configuration:
     listen 50002 ssl;
     proxy_pass fulcrum;
   }
+  ```
+* test the configuration:
+  ```
+  $ docker exec mobybolt_nginx nginx -t
+  > nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+  > nginx: configuration file /etc/nginx/nginx.conf test is successful
+  ```
+* restart nginx:
+  ```
+  $ docker compose restart nginx
+  [+] Restarting 1/1
+  ✔ Container mobybolt_nginx  Started
   ```
