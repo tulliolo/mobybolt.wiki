@@ -10,7 +10,7 @@ Run your own private blockchain explorer with [BTC RPC Explorer](https://github.
 $ cd apps/mobybolt
 ```
 
-## Table of contents
->
-
 # Requirements
+
+- [Bitcoin Knots](bitcoin-knots) or [Bitcoin Core](bitcoin-core)
+- [Fulcrum](fulcrum) or [Electrs](electrs)
