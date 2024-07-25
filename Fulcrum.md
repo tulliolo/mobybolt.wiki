@@ -561,7 +561,30 @@ Follow the next steps to uninstall fulcrum:
   
    2. Edit the nginx docker-compose file and remove the line `- "50002:50002" # fulcrum` in the `ports` section (or remove the entire `ports` section, if fulcrum is the only entry)
 
-   
+   3. Test the docker-compose file:
+
+      ```
+      $ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
+      > OK
+      ```
+
+   4. Recreate the nginx container:
+
+      ```
+      $ docker compose down nginx && docker compose up -d nginx
+      > [+] Running 2/1
+      >  ✔ Container mobybolt_nginx  Removed                                                                                                0.8s 
+      >  ! Network mobybolt_default  Resource is still in use                                                                               0.0s 
+      > [+] Running 1/1
+      >  ✔ Container mobybolt_nginx  Started
+      ```
+
+   5. Check the nginx container status (it should be `healthy`, if not repeat the command):
+
+      ```
+      $ docker ps | grep nginx
+      > bc38795edbb3   mobybolt/nginx:mainline                    "/docker-entrypoint.…"   2 hours ago    Up 5 minutes (healthy)   0.0.0.0:4000->4000/tcp, :::4000->4000/tcp, 80/tcp, 0.0.0.0:50002->50002/tcp, :::50002->50002/tcp   mobybolt_nginx
+      ```
 
 1. Remove the container:
    ```
