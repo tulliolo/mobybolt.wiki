@@ -550,84 +550,90 @@ $ docker buildx prune
 
 # Uninstall
 
-Follow the next steps to uninstall fulcrum:
+Follow the next steps to uninstall fulcrum.
 
-1. Unlink nginx
-   1. Remove the fulcrum-reverse-proxy configuration file:
+## Unlink nginx
 
-      ```
-      $ rm nginx/streams-enabled/fulcrum-reverse-proxy.conf
-      ```
+1. Remove the fulcrum-reverse-proxy configuration file:
+
+   ```
+   $ rm nginx/streams-enabled/fulcrum-reverse-proxy.conf
+   ```
   
-   2. Edit the nginx docker-compose file and remove the line `- "50002:50002" # fulcrum` in the `ports` section (or remove the entire `ports` section, if fulcrum is the only entry)
+2. Edit the nginx docker-compose file and remove the line `- "50002:50002" # fulcrum` in the `ports` section (or remove the entire `ports` section, if fulcrum is the only entry)
 
-   3. Test the docker-compose file:
+3. Test the docker-compose file:
 
-      ```
-      $ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
-      > OK
-      ```
-
-   4. Recreate the nginx container:
-
-      ```
-      $ docker compose down nginx && docker compose up -d nginx
-      > [+] Running 2/1
-      >  ✔ Container mobybolt_nginx  Removed                                                                                                0.8s 
-      >  ! Network mobybolt_default  Resource is still in use                                                                               0.0s 
-      > [+] Running 1/1
-      >  ✔ Container mobybolt_nginx  Started
-      ```
-
-   5. Check the nginx container status (it should be `healthy`, if not repeat the command):
-
-      ```
-      $ docker ps | grep nginx
-      > bc38795edbb3   mobybolt/nginx:mainline                    "/docker-entrypoint.…"   2 hours ago    Up 5 minutes (healthy)   0.0.0.0:4000->4000/tcp, :::4000->4000/tcp, 80/tcp, 0.0.0.0:50002->50002/tcp, :::50002->50002/tcp   mobybolt_nginx
-      ```
-
-2. Unlink tor:
-   1. Edit the tor configuration file (`nano tor/torrc`) and remove all the Fulcrum lines added [above](#remote-access-over-tor)
-
-   2. Check the tor configuration file:
-
-      ```
-      $ docker exec mobybolt_tor tor -f /etc/tor/torrc --verify-config
-      > ...
-      > Configuration was valid
-      ```
-
-   3. Restart tor:
-
-      ```
-      $ docker compose restart tor
-      > [+] Restarting 1/1
-      >  ✔ Container mobybolt_tor  Started
-      ```
-
-   4. Check the tor container status (it should be `healthy`, if not repeat the command):
-
-      ```
-      $ docker ps | grep tor
-      > bfc225986e0d   mobybolt/tor:0.4.8.12                      "docker-entrypoint.sh"   3 hours ago      Up About a minute (healthy)   9050-9051/tcp
-      ```
-
-1. Remove the container:
    ```
-   $ docker compose down tor
+   $ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
+   > OK
+   ```
+
+4. Recreate the nginx container:
+
+   ```
+   $ docker compose down nginx && docker compose up -d nginx
    > [+] Running 2/1
-   > ✔ Container mobybolt_tor  Removed
-   > ...
+   >  ✔ Container mobybolt_nginx  Removed                                                                                                0.8s 
+   >  ! Network mobybolt_default  Resource is still in use                                                                               0.0s 
+   > [+] Running 1/1
+   >  ✔ Container mobybolt_nginx  Started
    ```
 
-2. Remove the image:
+5. Check the nginx container status (it should be `healthy`, if not repeat the command):
+
    ```
-   $ docker image rm $(docker images | grep tor | awk '{print $3}')
-   > Untagged: mobybolt/tor:0.4.8.11
+   $ docker ps | grep nginx
+   > bc38795edbb3   mobybolt/nginx:mainline                    "/docker-entrypoint.…"   2 hours ago    Up 5 minutes (healthy)   0.0.0.0:4000->4000/tcp, :::4000->4000/tcp, 80/tcp, 0.0.0.0:50002->50002/tcp, :::50002->50002/tcp   mobybolt_nginx
+   ```
+
+## Unlink tor:
+1. Edit the tor configuration file (`nano tor/torrc`) and remove all the Fulcrum lines added [above](#remote-access-over-tor)
+
+2. Check the tor configuration file:
+
+   ```
+   $ docker exec mobybolt_tor tor -f /etc/tor/torrc --verify-config
+   > ...
+   > Configuration was valid
+   ```
+
+3. Restart tor:
+
+   ```
+   $ docker compose restart tor
+   > [+] Restarting 1/1
+   >  ✔ Container mobybolt_tor  Started
+   ```
+
+4. Check the tor container status (it should be `healthy`, if not repeat the command):
+
+   ```
+   $ docker ps | grep tor
+   > bfc225986e0d   mobybolt/tor:0.4.8.12                      "docker-entrypoint.sh"   3 hours ago      Up About a minute (healthy)   9050-9051/tcp
+   ```
+
+## Remove the container
+
+```
+$ docker compose down fulcrum
+> [+] Running 2/1
+> ✔ Container mobybolt_fulcrum  Removed
+> ...
+```
+
+## Unlink fulcrum
+
+1. Edit the main docker-compose file (`nano docker-compose.yaml`) and remove the Fulcrum line added [above](#link-the-docker-compose-file)
+
+5. Remove the image:
+   ```
+   $ docker image rm $(docker images | grep fulcrum | awk '{print $3}')
+   > Untagged: mobybolt/fulcrum:1.11.0
    > Deleted: sha256:13afebf08e29c6b9a526a6e54ab1f93e745b25080add4e37af8f08bdf6cfbcc6
    ```
 
-3. Clean the build cache:
+6. Clean the build cache:
    ```
    $ docker buildx prune
    > WARNING! This will remove all dangling build cache. Are you sure you want to continue? [y/N] y
@@ -637,13 +643,13 @@ Follow the next steps to uninstall fulcrum:
    > ...
    ```
 
-4. Remove the volume (optional):
+7. Remove the volume (optional):
    ```
-   $ docker volume rm mobybolt_tor-data
-   > mobybolt_tor-data
+   $ docker volume rm mobybolt_fulcrum-data
+   > mobybolt_fulcrum-data
    ```
 
-5. Remove files and directories (optional):
+8. Remove files and directories (optional):
    ```
-   $ rm -rf tor
+   $ rm -rf fulcrum
    ```
