@@ -416,10 +416,11 @@ As mentioned above, even though Fulcrum supports HTTPS connections, we'll still 
 To perform this configuration:
 
 * Create the `fulcrum-reverse-proxy.conf` file with the following contents:
+
   ```
-  $ vi nginx/streams-enabled/fulcrum-reverse-proxy.conf
+  $ nano nginx/streams-enabled/fulcrum-reverse-proxy.conf
   ```
-  ```ini
+  ```JSON
   upstream fulcrum {
     server fulcrum:50001;
   }
