@@ -415,7 +415,7 @@ As mentioned above, even though Fulcrum supports HTTPS connections, we'll still 
 
 To perform this configuration:
 
-* create the `fulcrum-reverse-proxy.conf` file with the following contents:
+* create the fulcrum-reverse-proxy configuration file with the following contents:
 
   ```
   $ nano nginx/streams-enabled/fulcrum-reverse-proxy.conf
@@ -429,6 +429,7 @@ To perform this configuration:
     proxy_pass fulcrum;
   }
   ```
+
 * test nginx configuration:
 
   ```
@@ -436,7 +437,8 @@ To perform this configuration:
   > nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
   > nginx: configuration file /etc/nginx/nginx.conf test is successful
   ```
-* edit nginx docker-compose.yml file adding a `ports` section between `image` and `restart`; the file should look like below:
+
+* edit the nginx docker-compose file adding a `ports` section between `image` and `restart`; the file should look like below:
   
   ```
   $ nano nginx/docker-compose.yml
@@ -449,17 +451,28 @@ To perform this configuration:
   ```
 
   :bulb: This configuration will allow the Fulcrum https port in the docker-managed firewall.
+
   **:warning: Be very careful to respect the indentation. Yaml is very sensitive to this! :warning:**
 
-* restart nginx:
-
+* test the docker compose file:
   ```
-  $ docker compose restart nginx
-  [+] Restarting 1/1
-  ✔ Container mobybolt_nginx  Started
+  $ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
+  > OK
   ```
 
-* check nginx container status (it should be `healthy`, if not repeat the command):
+* recreate the nginx container:
+
+  ```
+  $ docker compose down nginx && docker compose up -d nginx
+  > [+] Running 2/1
+  >  ✔ Container mobybolt_nginx  Removed                                                                                                0.8s 
+  >  ! Network mobybolt_default  Resource is still in use                                                                               0.0s 
+  > [+] Running 1/1
+  >  ✔ Container mobybolt_nginx  Started
+  ```
+
+* check the nginx container status (it should be `healthy`, if not repeat the command):
+
   ```
   $ docker ps | grep nginx
   > bc38795edbb3   mobybolt/nginx:mainline                    "/docker-entrypoint.…"   2 hours ago    Up 5 minutes (healthy)   0.0.0.0:4000->4000/tcp, :::4000->4000/tcp, 80/tcp, 0.0.0.0:50002->50002/tcp, :::50002->50002/tcp   mobybolt_nginx
