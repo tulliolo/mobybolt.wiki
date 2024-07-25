@@ -544,6 +544,13 @@ To perform this configuration:
   > bfc225986e0d   mobybolt/tor:0.4.8.12                      "docker-entrypoint.sh"   3 hours ago      Up About a minute (healthy)   9050-9051/tcp
   ```
 
+* get your onion address:
+
+  ```
+  $ docker exec mobybolt_tor cat /var/lib/tor/hidden_service_fulcrum/hostname
+  > abcdefg..............xyz.onion
+  ```
+  
 # Upgrade
 
 Check the [Fulcrum release page](https://github.com/cculianu/Fulcrum/releases) for a new version and change the `FULCRUM_VERSION` value in the `.env` file.
