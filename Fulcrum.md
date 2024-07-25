@@ -410,3 +410,21 @@ When you see logs like this SrvMgr: starting 3 services ..., which means that Fu
 ```
 
 # Remote HTTPS access
+
+As mentioned above, even though Fulcrum supports HTTPS connections, we'll still use nginx for these connections.
+
+To perform this configuration:
+
+* Create the `fulcrum-reverse-proxy.conf` file with the following contents:
+  ```
+  $ vi nginx/streams-enabled/fulcrum-reverse-proxy.conf
+  ```
+  ```ini
+  upstream fulcrum {
+    server fulcrum:50001;
+  }
+  server {
+    listen 50002 ssl;
+    proxy_pass fulcrum;
+  }
+  ```
