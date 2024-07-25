@@ -553,7 +553,15 @@ $ docker buildx prune
 Follow the next steps to uninstall fulcrum:
 
 1. Unlink nginx
-   1. pippo
+   1. Remove the fulcrum-reverse-proxy configuration file:
+
+   ```
+   $ rm nginx/streams-enabled/fulcrum-reverse-proxy.conf
+   ```
+   2. Edit the nginx docker-compose file and remove the line `- "50002:50002" # fulcrum` in the `ports` section (or remove the entire `ports` section, if fulcrum is the only entry)
+
+   
+
 1. Remove the container:
    ```
    $ docker compose down tor
