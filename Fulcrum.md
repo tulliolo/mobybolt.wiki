@@ -411,7 +411,7 @@ When you see logs like this SrvMgr: starting 3 services ..., which means that Fu
 
 # Remote access over SSL/TLS
 
-As mentioned above, even though Fulcrum supports SSL/TLS connections, we'll still use nginx for these connections.
+As mentioned [above](reverse-proxy-(nginx)), even though Fulcrum supports SSL/TLS connections, we'll still use nginx for these connections.
 
 To perform this configuration:
 
