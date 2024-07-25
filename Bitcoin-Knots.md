@@ -518,7 +518,7 @@ $ docker ps | grep bitcoin
 
 :bulb: If the container is in **`(health: starting)`** state, wait a few minutes and repeat the above command until the state changes to **`(healthy)`**. If this does not happen, the run has failed.
 
-:information_source: If not already present, docker will also create the `mobybolt_tor-data` volume. You can check for it with the command:
+:information_source: If not already present, docker will also create the `mobybolt_bitcoin-data` volume. You can check for it with the command:
 
 ```
 $ docker volume ls | grep bitcoin
