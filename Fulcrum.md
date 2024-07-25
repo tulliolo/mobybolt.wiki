@@ -589,6 +589,29 @@ Follow the next steps to uninstall fulcrum:
 2. Unlink tor:
    1. Edit the tor configuration file (`nano tor/torrc`) and remove all the Fulcrum lines added [above](#remote-access-over-tor)
 
+   2. Check the tor configuration file:
+
+      ```
+      $ docker exec mobybolt_tor tor -f /etc/tor/torrc --verify-config
+      > ...
+      > Configuration was valid
+      ```
+
+   3. Restart tor:
+
+      ```
+      $ docker compose restart tor
+      > [+] Restarting 1/1
+      >  ✔ Container mobybolt_tor  Started
+      ```
+
+   4. Check the tor container status (it should be `healthy`, if not repeat the command):
+
+      ```
+      $ docker ps | grep tor
+      > bfc225986e0d   mobybolt/tor:0.4.8.12                      "docker-entrypoint.sh"   3 hours ago      Up About a minute (healthy)   9050-9051/tcp
+      ```
+
 1. Remove the container:
    ```
    $ docker compose down tor
