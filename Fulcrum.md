@@ -25,6 +25,7 @@ $ cd apps/mobybolt
 >- [Build](#build)
 >- [Run](#run)
 >   * [Fulcrum is syncing](#fulcrum-is-syncing)
+>   * [Fulcrum Admin Script](#fulcrum-admin-script)
 >- [Remote access over SSL/TLS](#remote-access-over-ssltls)
 >- [Remote access over Tor](#remote-access-over-tor)
 >- [Upgrade](#upgrade)
@@ -426,6 +427,7 @@ Fulcrum will now index the whole Bitcoin blockchain so that it can provide all n
 * Follow the [run](#Run) section again.
 
 When you see logs like this SrvMgr: starting 3 services ..., which means that Fulcrum is fully indexed
+
 ```
 [2024-06-09 10:28:56.705] SrvMgr: starting 3 services ...
 [2024-06-09 10:28:56.706] Starting listener service for TcpSrv 0.0.0.0:50001 ...
@@ -436,6 +438,27 @@ When you see logs like this SrvMgr: starting 3 services ..., which means that Fu
 [2024-06-09 10:28:56.707] Service started, listening for connections on 127.0.0.1:8000
 [2024-06-09 10:28:56.707] <Controller> Starting ZMQ Notifier (hashblock) ...
 ```
+
+## Fulcrum Admin Script
+
+Fulcrum comes with an admin script. The admin service, only available once Fulcrum is fully synchronized, is used for sending special control commands to the server. You may send commands to Fulcrum using this script.
+
+Type the next command to see a list of possible subcommands that you can send to Fulcrum
+
+```
+$ docker exec mobybolt_fulcrum FulcrumAdmin -h
+> usage: FulcrumAdmin [-h] -p port [-j] [-H [host]]
+                  {addpeer,ban,banpeer,bitcoind_throttle...
+> ...
+```
+
+Type the next command to get complete server information
+
+```
+$ docker exec mobybolt_fulcrum FulcrumAdmin -p 8000 getinfo
+```
+
+:information_source: Get more information about this command in the official documentation [section](https://github.com/cculianu/Fulcrum#admin-script-fulcrumadmin)
 
 # Remote access over SSL/TLS
 
