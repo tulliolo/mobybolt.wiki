@@ -500,3 +500,18 @@ To perform this configuration:
   > ...
   > Configuration was valid
   ```
+
+* Restart tor:
+
+  ```
+  $ docker compose restart tor
+  > [+] Restarting 1/1
+  >  ✔ Container mobybolt_tor  Started
+  ```
+
+* check the tor container status (it should be `healthy`, if not repeat the command):
+
+  ```
+  $ docker ps | grep tor
+  > bfc225986e0d   mobybolt/tor:0.4.8.12                      "docker-entrypoint.sh"   3 hours ago      Up About a minute (healthy)   9050-9051/tcp
+  ```
