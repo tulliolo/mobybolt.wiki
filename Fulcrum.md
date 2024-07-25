@@ -30,7 +30,7 @@ $ cd apps/mobybolt
 >- [Upgrade](#upgrade)
 >- [Uninstall](#uninstall)
 >   * [Unlink nginx](#unlink-nginx)
->   * [Unlink tor:](#unlink-tor)
+>   * [Unlink tor](#unlink-tor)
 >   * [Remove the container](#remove-the-container)
 >   * [Unlink fulcrum](#unlink-fulcrum)
 >   * [Remove the image:](#remove-the-image)
@@ -615,7 +615,7 @@ Follow the next steps to uninstall fulcrum.
    > bc38795edbb3   mobybolt/nginx:mainline                    "/docker-entrypoint.…"   2 hours ago    Up 5 minutes (healthy)   0.0.0.0:4000->4000/tcp, :::4000->4000/tcp, 80/tcp, 0.0.0.0:50002->50002/tcp, :::50002->50002/tcp   mobybolt_nginx
    ```
 
-## Unlink tor:
+## Unlink tor
 1. Edit the tor configuration file (`nano tor/torrc`) and remove all the Fulcrum lines added [above](#remote-access-over-tor)
 
 2. Check the tor configuration file:
