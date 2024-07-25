@@ -395,4 +395,16 @@ Fulcrum will now index the whole Bitcoin blockchain so that it can provide all n
   $ docker volume rm mobybolt_fulcrum-data
   > mobybolt_fulcrum-data
   ```
-* Follow the [run](#Run) section again
+* Follow the [run](#Run) section again.
+
+When you see logs like this SrvMgr: starting 3 services ..., which means that Fulcrum is fully indexed
+```
+[2024-06-09 10:28:56.705] SrvMgr: starting 3 services ...
+[2024-06-09 10:28:56.706] Starting listener service for TcpSrv 0.0.0.0:50001 ...
+[2024-06-09 10:28:56.706] Service started, listening for connections on 0.0.0.0:50001
+[2024-06-09 10:28:56.706] Starting listener service for SslSrv 0.0.0.0:50002 ...
+[2024-06-09 10:28:56.706] Service started, listening for connections on 0.0.0.0:50002
+[2024-06-09 10:28:56.707] Starting listener service for AdminSrv 127.0.0.1:8000 ...
+[2024-06-09 10:28:56.707] Service started, listening for connections on 127.0.0.1:8000
+[2024-06-09 10:28:56.707] <Controller> Starting ZMQ Notifier (hashblock) ...
+```
