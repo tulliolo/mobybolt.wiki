@@ -10,6 +10,34 @@
 $ cd apps/mobybolt
 ```
 
+## Table of contents
+>- [Requirements](#requirements)
+>- [Introduction](#introduction)
+>- [Prepare](#prepare)
+>   * [Prepare the environment](#prepare-the-environment)
+>   * [Prepare the banner](#prepare-the-banner)
+>   * [Prepare the Dockerfile](#prepare-the-dockerfile)
+>   * [Create the entrypoint](#create-the-entrypoint)
+>   * [Configure Fulcrum](#configure-fulcrum)
+>   * [Prepare the Docker Compose file](#prepare-the-docker-compose-file)
+>   * [Link the Docker Compose File](#link-the-docker-compose-file)
+>   * [Test the Docker Compose File](#test-the-docker-compose-file)
+>- [Build](#build)
+>- [Run](#run)
+>   * [Fulcrum is syncing](#fulcrum-is-syncing)
+>- [Remote access over SSL/TLS](#remote-access-over-ssl-tls)
+>- [Remote access over Tor](#remote-access-over-tor)
+>- [Upgrade](#upgrade)
+>- [Uninstall](#uninstall)
+>   * [Unlink nginx](#unlink-nginx)
+>   * [Unlink tor:](#unlink-tor)
+>   * [Remove the container](#remove-the-container)
+>   * [Unlink fulcrum](#unlink-fulcrum)
+>   * [Remove the image:](#remove-the-image)
+>   * [Clean the build cache:](#clean-the-build-cache)
+>   * [Remove the volume (optional):](#remove-the-volume-(optional))
+>   * [Remove files and directories (optional):](#remove-files-and-directories-(optional))
+
 # Requirements
 
 - [Bitcoin Knots](bitcoin-knots) or [Bitcoin Core](bitcoin-core)
