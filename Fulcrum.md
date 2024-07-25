@@ -375,3 +375,11 @@ $ docker ps | grep fulcrum
 $ docker volume ls | grep fulcrum
 > local     mobybolt_fulcrum-data
 ```
+
+## Fulcrum is syncing
+
+Fulcrum must first fully index the blockchain and compact its database before you can connect to it with your wallets. This can take up to ~1.5 - 4 days or more, depending on the hardware. Only proceed with the [Blockchain explorer: BTC RPC Explorer](blockchain-explorer) and [Desktop Wallet Section](desktop-wallet) once Fulcrum is ready.
+
+Fulcrum will now index the whole Bitcoin blockchain so that it can provide all necessary information to wallets. With this, the wallets you use no longer need to connect to any third-party server to communicate with the Bitcoin peer-to-peer network.
+
+:exclamation: **DO NOT REBOOT OR STOP THE SERVICE DURING THE DB CREATION PROCESS. YOU MAY CORRUPT THE FILES** - in case that happens, start the sync from scratch by deleting the `mobybolt_fulcrum-data volume`, follow the next steps:
