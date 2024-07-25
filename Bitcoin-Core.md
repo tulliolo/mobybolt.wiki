@@ -56,7 +56,7 @@ $ nano .env
 
 ```dotenv
 # bitcoin
-BITCOIN_VERSION=27.0
+BITCOIN_VERSION=27.1
 BITCOIN_ADDRESS=172.16.21.4
 BITCOIN_GID=1100
 BITCOIN_UID=1100
@@ -513,7 +513,7 @@ Check for a new image called `mobybolt/bitcoin:<version>`:
 
 ```
 $ docker images | grep bitcoin
-> mobybolt/bitcoin                    27.0   30adc7959c8e   About a minute ago   795MB
+> mobybolt/bitcoin                    27.1   30adc7959c8e   About a minute ago   795MB
 ```
 
 # Run
@@ -550,7 +550,7 @@ Check the container status:
 
 ```
 $ docker ps | grep bitcoin
-> 5bd04a4dbc34   mobybolt/bitcoin:27.0        "docker-entrypoint.sh"   About a minute ago   Up About a minute (health: starting)   8332/tcp, 8334/tcp                                                                                 mobybolt_bitcoin
+> 5bd04a4dbc34   mobybolt/bitcoin:27.1        "docker-entrypoint.sh"   About a minute ago   Up About a minute (health: starting)   8332/tcp, 8334/tcp                                                                                 mobybolt_bitcoin
 ```
 
 :warning: The output of the previous command must be **`(healthy)`**, or **`(health: starting)`**. Any other status is incorrect.
@@ -649,13 +649,13 @@ If everything is ok, you can clear the old image and build cache, like in the fo
 
 ```
 $ docker image ls | grep bitcoin
-> mobybolt/bitcoin                    27.0   30adc7959c8e   46 minutes ago   795MB
-> mobybolt/bitcoin                    26.1   56f39c90e8ac   4 weeks ago      795MB
+> mobybolt/bitcoin                    27.1   30adc7959c8e   46 minutes ago   795MB
+> mobybolt/bitcoin                    27.0   56f39c90e8ac   4 weeks ago      795MB
 ```
 
 ```
-$ docker image rm mobybolt/bitcoin:26.1
-> Untagged: mobybolt/bitcoin:26.1
+$ docker image rm mobybolt/bitcoin:27.0
+> Untagged: mobybolt/bitcoin:27.0
 > Deleted: sha256:56f39c90e8accbfae77a3c8ed9e6e5794d67c62d1944c2c0ce4c7bc3dd233f07
 ```
 
@@ -683,7 +683,7 @@ Follow the next steps to uninstall bitcoin:
 2. Remove the image:
    ```
    $ docker image rm $(docker images | grep bitcoin | awk '{print $3}')
-   > Untagged: mobybolt/bitcoin:27.0
+   > Untagged: mobybolt/bitcoin:27.1
    > Deleted: sha256:13afebf08e29c6b9a526a6e54ab1f93e745b25080add4e37af8f08bdf6cfbcc6
    ```
 
