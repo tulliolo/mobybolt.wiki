@@ -420,7 +420,7 @@ To perform this configuration:
   ```
   $ nano nginx/streams-enabled/fulcrum-reverse-proxy.conf
   ```
-  ```json
+  ```Nginx
   upstream fulcrum {
     server fulcrum:50001;
   }
