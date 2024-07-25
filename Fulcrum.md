@@ -429,13 +429,30 @@ To perform this configuration:
     proxy_pass fulcrum;
   }
   ```
-* test the configuration:
+* test nginx configuration:
+
   ```
   $ docker exec mobybolt_nginx nginx -t
   > nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
   > nginx: configuration file /etc/nginx/nginx.conf test is successful
   ```
+* edit nginx docker-compose.yml file adding a `ports` section between `image` and `restart`; the file should look like below:
+  
+  ```
+  $ nano nginx/docker-compose.yml
+  ```
+  ```MiniYaml
+  image: ${COMPOSE_PROJECT_NAME}/nginx:${NGINX_VERSION}
+  ports:
+    - "50002:50002" # fulcrum
+  restart: unless-stopped
+  ```
+
+  :bulb: This configuration will allow the Fulcrum https port in the docker-managed firewall.
+  **:warning: Be very careful to respect the indentation. Yaml is very sensitive to this! :warning:**
+
 * restart nginx:
+
   ```
   $ docker compose restart nginx
   [+] Restarting 1/1
