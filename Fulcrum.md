@@ -383,3 +383,10 @@ Fulcrum must first fully index the blockchain and compact its database before yo
 Fulcrum will now index the whole Bitcoin blockchain so that it can provide all necessary information to wallets. With this, the wallets you use no longer need to connect to any third-party server to communicate with the Bitcoin peer-to-peer network.
 
 :exclamation: **DO NOT REBOOT OR STOP THE SERVICE DURING THE DB CREATION PROCESS. YOU MAY CORRUPT THE FILES** - in case that happens, start the sync from scratch by deleting the `mobybolt_fulcrum-data volume`, follow the next steps:
+
+* Remove Fulcrum container:
+  ```
+  $ docker compose down fulcrum
+  > [+] Running 2/1
+  > ✔ Container mobybolt_fulcrum  Removed
+  ``` 
