@@ -580,7 +580,7 @@ $ docker compose down electrs
 > ...
 ```
 
-## Unlink fulcrum
+## Unlink Electrs
 
 1. Edit the main docker-compose file (`nano docker-compose.yaml`) and remove the Electrs line added [above](#link-the-docker-compose-file)
 
