@@ -16,7 +16,7 @@ We install [Sparrow Wallet](https://github.com/sparrowwallet/sparrow) on a compu
 >   * [Sparrow configuration](#sparrow-configuration)
 >- [(Optional) Set up a Tor proxy for external services](#optional-set-up-a-tor-proxy-for-external-services)
 >   * [Wallet configuration](#wallet-configuration)
->- [For the future: Sparrow update](#for-the-future--sparrow-update)
+>- [For the future: Sparrow update](#for-the-future-sparrow-update)
 
 # Introduction
 
