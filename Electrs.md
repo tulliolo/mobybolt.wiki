@@ -1,5 +1,5 @@
 <p align="center">
-  <img atl="Electrs Logo" src="https://raw.githubusercontent.com/romanz/electrs/e47477fcb2d7a380e60adf5dbf16e8f840ffeafe/logo/logo.svg" />
+  <img atl="Electrs Logo" width="40%" src="https://raw.githubusercontent.com/romanz/electrs/e47477fcb2d7a380e60adf5dbf16e8f840ffeafe/logo/logo.svg" />
 </p>
 
 [Electrs](https://github.com/romanz/electrs/) is an efficient re-implementation of Electrum Server in Rust, inspired by [ElectrumX](https://github.com/kyuupichan/electrumx), [Electrum Personal Server](https://github.com/chris-belcher/electrum-personal-server) and [bitcoincore-indexd](https://github.com/jonasschnelli/bitcoincore-indexd).
