@@ -516,7 +516,7 @@ $ docker ps | grep btcrpcexplorer
 
 :bulb: If the container is in **`(health: starting)`** state, wait a few minutes and repeat the above command until the state changes to **`(healthy)`** (this should happen within 10 minutes). If this does not happen, the run has failed.
 
-# Remote access over SSL/TLS
+# Remote access over HTTPS
 
 In the docker compose file we have not opened ports for BTC RPC Explorer. To reach the web interface in https, we need to configure nginx as follows:
 
@@ -580,8 +580,12 @@ In the docker compose file we have not opened ports for BTC RPC Explorer. To rea
 
   ```
   $ docker ps | grep nginx
-  > bc38795edbb3   mobybolt/nginx:mainline                    "/docker-entrypoint.…"   2 hours ago    Up 5 minutes (healthy)   0.0.0.0:4000->4000/tcp, :::4000->4000/tcp, 80/tcp, 0.0.0.0:50002->50002/tcp, :::50002->50002/tcp   mobybolt_nginx
+  > bc38795edbb3   mobybolt/nginx:mainline                    "/docker-entrypoint.…"   2 hours ago    Up 5 minutes (healthy)   0.0.0.0:4000-4000/tcp, :::4000->4000/tcp, 80/tcp, 0.0.0.0:50002->50002/tcp, :::50002->50002/tcp   mobybolt_nginx
   ```
+
+Try connecting from a PC browser on your local network at [https://mobybolt.local:4000](https://mobybolt.local:4000):
+
+![image](https://github.com/user-attachments/assets/098a33e0-1b55-41de-9abd-d0b3946174bc)
 
 # Remote access over Tor
 
