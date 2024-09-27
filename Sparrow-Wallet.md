@@ -11,10 +11,10 @@ We install [Sparrow Wallet](https://github.com/sparrowwallet/sparrow) on a compu
 >   * [Launch Sparrow](#launch-sparrow)
 >   * [Connect to Fulcrum](#connect-to-fulcrum)
 >- [Sparrow in action](#sparrow-in-action)
->- [(Optional) Remote connection over Tor](#-optional--remote-connection-over-tor)
+>- [(Optional) Remote connection over Tor](#optional-remote-connection-over-tor)
 >   * [Server Tor address](#server-tor-address)
 >   * [Sparrow configuration](#sparrow-configuration)
->- [(Optional) Set up a Tor proxy for external services](#-optional--set-up-a-tor-proxy-for-external-services)
+>- [(Optional) Set up a Tor proxy for external services](#optional-set-up-a-tor-proxy-for-external-services)
 >   * [Wallet configuration](#wallet-configuration)
 >- [For the future: Sparrow update](#for-the-future--sparrow-update)
 
