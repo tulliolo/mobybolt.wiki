@@ -116,11 +116,12 @@ $ docker exec mobybolt_tor cat /var/lib/tor/hidden_service_fulcrum/hostname
   ```
 
 <p align="center">
-  <img alt="Sparrow connect to Fulcrum via Tor" src="https://github.com/user-attachments/assets/44ecebe5-2d03-4020-a819-612c51369808"/>
+  <img alt="Sparrow connect to Fulcrum via Tor" src="https://github.com/user-attachments/assets/be98b932-2d6d-41eb-87d5-a8db80cb52c8"/>
 </p>
 
 You're set! Sparrow is now configured to connect to your node over Tor and you can use it wherever you are.
-(Optional) Set up a Tor proxy for external services
+
+# (Optional) Set up a Tor proxy for external services
 
 If a Tor proxy is configured in Sparrow, all external connections use Tor. This includes rate fetching, coinjoin etc - even transaction broadcasting is then done via external service (like blockstream.info) over Tor for additional privacy. Where-ever possible, the onion URLs of these services are used.
 
@@ -152,7 +153,9 @@ Wallet configuration
     > Connected to [...] on protocol version 1.4
     > [...]
 
-Tor daemon proxy usage
+<p align="center">
+  <img alt="Tor daemon proxy usage" src="https://github.com/user-attachments/assets/44ecebe5-2d03-4020-a819-612c51369808"/>
+</p>
 
 Now, let's go back to the wallet and check that the proxy is working properly.
 
