@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="Tor Logo" src="https://sparrowwallet.com/assets/images/sparrow.png" />
+  <img alt="Tor Logo" width="30%" src="https://sparrowwallet.com/assets/images/sparrow.png" />
 </p>
 
 We install [Sparrow Wallet](https://github.com/sparrowwallet/sparrow) on a computer and connect it to your Electrum server on your node for private bitcoin on-chain transactions.
