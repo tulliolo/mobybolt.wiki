@@ -11,7 +11,6 @@ $ cd apps/mobybolt
 ```
 
 >## Table of contents
->  * [Table of contents](#table-of-contents)
 >- [Requirements](#requirements)
 >- [Introduction](#introduction)
 >- [Prepare](#prepare)
