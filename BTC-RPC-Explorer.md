@@ -436,3 +436,34 @@ volumes:
 5. we provide the container:
    1. with the previously defined configuration ([bind mount](https://docs.docker.com/storage/bind-mounts/));
    2. with the bitcoin volume data, from which it will reach the RPC authentication cookie.
+
+## Link the Docker Compose File
+
+Edit the main Docker Compose file and link the BTC RPC Explorer docker compose file in the `include` section:
+
+```
+$ nano docker-compose.yml
+```
+
+The file should look like this:
+
+```MiniYaml
+include:
+  - ...
+  - btcrpcexplorer/docker-compose.yml
+```
+
+**:warning: Be very careful to respect the indentation. Yaml is very sensitive to this! :warning:**
+
+## Test the Docker Compose File
+
+Run the following command and check the output:
+
+```
+$ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
+> OK
+```
+
+:bulb: If the output is not `OK`, check the error reported... Maybe some wrong indentation in the yaml files?
+
+# Build
