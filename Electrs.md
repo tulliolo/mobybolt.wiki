@@ -34,8 +34,8 @@ $ cd apps/mobybolt
   * [Unlink Electrs](#unlink-electrs)
   * [Remove the image](#remove-the-image)
   * [Clean the build cache](#clean-the-build-cache)
-  * [Remove the volume (optional)](#remove-the-volume--optional-)
-  * [Remove files and directories (optional)](#remove-files-and-directories--optional-)
+  * [Remove the volume (optional)](#remove-the-volume-optional)
+  * [Remove files and directories (optional)](#remove-files-and-directories-optional)
 
 # Requirements
 
