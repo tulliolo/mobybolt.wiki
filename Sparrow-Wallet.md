@@ -54,48 +54,53 @@ We now configure Sparrow to connect to your node within your local network.
 
 If there is a connection error message, try the following troubleshooting:
 
-    Make sure that your computer is not connected to any “guest” WiFi network at home. A “guest” WiFi network prevents the computer to connect to any other devices on the local network, such as your node.
-    If you have used Sparrow Wallet before on this computer, try to connect again after deleting the existing certificates that are stored within the certs folder:
-        On Windows: C:\Users\<username>\AppData\Roaming\Sparrow\certs
-        On macOS: ~/.sparrow/certs
-        On Linux: ~/.sparrow/certs
+- Make sure that your computer is not connected to any “guest” WiFi network at home. A “guest” WiFi network prevents the computer to connect to any other devices on the local network, such as your node.
+- If you have used Sparrow Wallet before on this computer, try to connect again after deleting the existing certificates that are stored within the certs folder:
+  * On Windows: `C:\Users\<username>\AppData\Roaming\Sparrow\certs`
+  * On macOS: `~/.sparrow/certs`
+  * On Linux: `~/.sparrow/certs`
 
 Let's go back to the wallet and check that it is connected to our own Electrum server.
 
-    Close the server configuration window
-    Check the icon in the bottom right corner of the wallet window status icon
-        The icon should be a blue slider button and a mouse over should display “Connected to […] at height […]”
+- Close the server configuration window
+- Check the icon in the bottom right corner of the wallet window status icon
+  * The icon should be a blue slider button and a mouse over should display “Connected to […] at height […]”
 
 You're set! Sparrow is now configured to connect to your Electrum server from within your local network.
 
-For maximal privacy, we highly recommend that you set up the Tor proxy when using Sparrow within your local network over clearnet. Check the [optional section](https://raspibolt.org/guide/bitcoin/desktop-wallet.html#optional-set-up-a-tor-proxy-for-external-services) at the end of this guide.
-Sparrow in action
+For maximal privacy, we highly recommend that you set up the Tor proxy when using Sparrow within your local network over clearnet. Check the [optional section](#optional-set-up-a-tor-proxy-for-external-services) at the end of this guide.
+
+# Sparrow in action
 
 Congratulations, you have now a Bitcoin desktop wallet, capable of securing your bitcoin, running with your own trustless Bitcoin full node!
 Sparrow is a powerful wallet that allows you to use the most advanced features for securing your bitcoins and preserve your privacy.
 
 With Sparrow you can:
 
-    Connect any hardware wallet
-    Send and receive bitcoins
-    Have full control throughout the transaction creation and signing process: coin control, PSBT, labelling, byte level transaction viewer…
-    Create batched transactions to save on miner fees
-    Create multisig wallets for improved security
-    Coinjoin your coins for improved privacy
-    Analyse your tansactions with the built-in blockchain explorer
+- Connect any hardware wallet
+- Send and receive bitcoins
+- Have full control throughout the transaction creation and signing process: coin control, PSBT, labelling, byte level transaction viewer…
+- Create batched transactions to save on miner fees
+- Create multisig wallets for improved security
+- Coinjoin your coins for improved privacy
+- Analyse your tansactions with the built-in blockchain explorer
 
 For more information, tutorials and support, visit the [Sparrow documentation webpage](https://sparrowwallet.com/docs/) and their [Telegram group](https://t.me/sparrowwallet).
-(Optional) Remote connection over Tor
+
+# (Optional) Remote connection over Tor
 
 If you want to use Sparrow outside your home network, when you're on the go, you can use a connection over Tor.
-Server Tor address
 
-To connect via Tor to Fulcrum, the server must have a Tor hidden service connection address. Make sure you have set up a Tor hidden service as explained in the [“Electrum server” guide](https://raspibolt.org/guide/bitcoin/electrum-server.html#remote-access-over-tor-optional).
+## Server Tor address
+
+To connect via Tor to Fulcrum, the server must have a Tor hidden service connection address. Make sure you have set up a Tor hidden service as explained in the [“Electrum server” guide](fulcrum).
 
 If you've already set up the hidden service but lost the connection address, you can obtain it again by running the following command with “admin” on your node:
 
-  $ sudo cat /var/lib/tor/hidden_service_electrs/hostname
-  > abcd...1234.onion
+```
+$ docker exec mobybolt_tor cat /var/lib/tor/hidden_service_fulcrum/hostname
+> abcd...1234.onion
+```
 
 Sparrow configuration
 
