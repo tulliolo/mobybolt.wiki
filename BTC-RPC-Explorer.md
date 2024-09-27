@@ -388,5 +388,51 @@ BTCEXP_NO_RATES=true
    BTCEXP_PRIVACY_MODE=true
    BTCEXP_NO_RATES=true
    ```
-   :bulb: if you prioritize the amount of information over privacy, you can change both parameters to false.
+   :bulb: if you prioritize the amount of information over privacy, you can change both parameters to `false`.
 
+## Prepare the Docker Compose file
+
+Create the [Docker Compose file](https://qubitpi.github.io/docker-docs/compose/compose-yaml-file/) and populate it with the following content:
+
+```
+$ nano btcrpcexplorer/docker-compose.yml
+```
+
+```MiniYaml
+services:
+  btcrpcexplorer:
+    build:
+      context: .
+      args:
+        BTCEXP_VERSION: ${BTCEXP_VERSION}
+        BTCEXP_GID: ${BTCEXP_GID}
+        BTCEXP_UID: ${BTCEXP_UID}
+    container_name: ${COMPOSE_PROJECT_NAME}_btcrpcexplorer
+    depends_on:
+      - bitcoin
+    expose:
+      - "3002"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fk http://localhost:3002 >/dev/null || exit 1"]
+      interval: 1m
+      timeout: 10s
+      retries: 3
+    image: ${COMPOSE_PROJECT_NAME}/btcrpcexplorer:${BTCEXP_VERSION}
+    restart: unless-stopped
+    volumes:
+      - ./btcrpcexplorer.env:/home/node/.env
+      - bitcoin-data:/data/bitcoin/:ro
+
+volumes:
+  btcrpcexplorer-conf:
+
+```
+
+:bulb: In this file:
+1. we `build` the Dockerfile and create an image named `mobybolt/btcrpcexplorer:<version>`;
+2. we define the `restart` policy of the container in case of failures;
+3. we define a HealthCheck task that polls the server every minute;
+4. we declare the bitcoin service as a dependency (BTC RPC Explorer will not run if bitcoin is not active);
+5. we provide the container:
+   1. with the previously defined configuration ([bind mount](https://docs.docker.com/storage/bind-mounts/));
+   2. with the bitcoin volume data, from which it will reach the RPC authentication cookie.
