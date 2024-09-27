@@ -370,3 +370,7 @@ BTCEXP_NO_RATES=true
 #BTCEXP_CDN_BASE_URL=xxx
 
 ```
+
+:bulb: In this file we define the environment variables used for the configuration of BTC RPC Explorer. In particular:
+1. we instruct BTC RPC Explorer to connect to Bitcoin Knots/Core;
+2. we instruct BTC RPC Explorer to connect to Fulcrum (or Electrs) to get address balances;
