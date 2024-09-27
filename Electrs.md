@@ -24,7 +24,7 @@ $ cd apps/mobybolt
 - [Build](#build)
 - [Run](#run)
   * [Electrs is syncing](#electrs-is-syncing)
-- [Remote access over SSL/TLS](#remote-access-over-ssl-tls)
+- [Remote access over SSL/TLS](#remote-access-over-ssltls)
 - [Remote access over Tor](#remote-access-over-tor)
 - [Upgrade](#upgrade)
 - [Uninstall](#uninstall)
