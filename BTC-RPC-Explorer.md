@@ -382,4 +382,11 @@ BTCEXP_NO_RATES=true
    ```INI
    BTCEXP_ADDRESS_API=electrum
    BTCEXP_ELECTRUM_SERVERS=tcp://fulcrum:50001   
-   ```  
+   ```
+3. we optimize the configuration for more privacy (no external queries):
+   ```INI
+   BTCEXP_PRIVACY_MODE=true
+   BTCEXP_NO_RATES=true
+   ```
+   :bulb: if you prioritize the amount of information over privacy, you can change both parameters to false.
+
