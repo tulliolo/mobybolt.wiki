@@ -631,6 +631,8 @@ Try connecting from a PC browser on your local network at [https://mobybolt.loca
   $ docker exec mobybolt_tor cat /var/lib/tor/hidden_service_btcrpcexplorer/hostname
   > abcdefg..............xyz.onion
   ```
+
+Try connecting from Tor Browser (Using your onion address above) at http://abcdefg..............xyz.onion.
   
 # Upgrade
 
