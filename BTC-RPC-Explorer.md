@@ -629,3 +629,33 @@ In the docker compose file we have not opened ports for BTC RPC Explorer. To rea
   ```
   
 # Upgrade
+
+Check the [BTC RPC Explorer release page](https://github.com/janoside/btc-rpc-explorer/releases) for a new version and change the `BTCEXP_VERSION` value in the `.env` file.
+Then, redo the steps described in:
+
+1. [Build](#build)
+2. [Run](#run)
+
+If everything is ok, you can clear the old image and build cache, like in the following example:
+
+```
+$ docker images | grep btcrpcexplorer
+> mobybolt/btcrpcexplorer             3.4.0   03c38d632c76   3 minutes ago    1.26GB
+> mobybolt/btcrpcexplorer             3.3.0   3613ae3d3613   14 minutes ago   1.24GB
+```
+
+```
+$ docker image rm mobybolt/btcrpcexplorer:3.3.0
+> Untagged: mobybolt/btcrpcexplorer:3.3.0
+> Deleted: sha256:3613ae3d36137e9e4dd38e93d40edd21b8e4aa17df5527e934aed2013087537a
+```
+
+```
+$ docker buildx prune
+> WARNING! This will remove all dangling build cache. Are you sure you want to continue? [y/N] y
+> ID                                              RECLAIMABLE     SIZE            LAST ACCESSED
+> pbzeixdrvu87hv3rajkrfprr8                       true            398B            24 minutes ago
+> xdufppotcvx2kegu5gc3zscg6*                      true            621.8MB         17 minutes ago
+> ...
+> Total:  1.853GB
+```
