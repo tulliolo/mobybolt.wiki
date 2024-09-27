@@ -467,3 +467,120 @@ $ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
 :bulb: If the output is not `OK`, check the error reported... Maybe some wrong indentation in the yaml files?
 
 # Build
+
+Let's build the BTC RPC Explorer image by typing:
+
+```
+$ docker compose build btcrpcexplorer
+```
+
+Check for a new image called `mobybolt/btcrpcexplorer:<version>`:
+
+```
+$ docker images | grep btcrpcexplorer
+> mobybolt/btcrpcexplorer             3.4.0                fe31f5c849c2   5 months ago     1.26GB
+```
+
+# Run
+
+Run the following command and check the output:
+
+```
+$ docker compose up -d btcrpcexplorer
+> [+] Running 2/2
+> ✔ Container mobybolt_btcrpcexplorer      Started
+```
+
+Check the container logs:
+
+```
+$ docker logs mobybolt_btcrpcexplorer
+> > btc-rpc-explorer@3.4.0 start
+> > node ./bin/www
+>
+> 2024-09-27T10:37:56.760Z btcexp:app Searching for config files...
+> 2024-09-27T10:37:56.761Z btcexp:app Config file not found at /home/node/.config/btc-rpc-explorer.env, continuing...
+> 2024-09-27T10:37:56.761Z btcexp:app Config file not found at /etc/btc-rpc-explorer/.env, continuing...
+> 2024-09-27T10:37:56.761Z btcexp:app Config file found at /home/node/.env, loading...
+> ...
+```
+
+Check the container status:
+
+```
+$ docker ps | grep btcrpcexplorer
+> be4d3eb0e7f5   mobybolt/btcrpcexplorer:3.4.0              "npm start"              3 minutes ago       Up 3 minutes (healthy)       3002/tcp                                                                                           mobybolt_btcrpcexplorer
+```
+
+:warning: The output of the previous command must be **`(healthy)`**, or **`(health: starting)`**. Any other status is incorrect.
+
+:bulb: If the container is in **`(health: starting)`** state, wait a few minutes and repeat the above command until the state changes to **`(healthy)`** (this should happen within 10 minutes). If this does not happen, the run has failed.
+
+# Remote access over SSL/TLS
+
+In the docker compose file we have not opened ports for BTC RPC Explorer. To reach the web interface in https, we need to configure nginx as follows:
+
+* create the btcrpcexplorer-reverse-proxy configuration file with the following contents:
+
+  ```
+  $ nano nginx/config/sites-enabled/btcrpcexplorer-reverse-proxy.conf
+  ```
+  ```Nginx
+  server {
+    listen 4000 ssl;
+    error_page 497 =301 https://$host:$server_port$request_uri;
+    location / {
+      proxy_pass http://btcrpcexplorer:3002;
+    }
+  }
+  ```
+
+* test nginx configuration:
+
+  ```
+  $ docker exec mobybolt_nginx nginx -t
+  > nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+  > nginx: configuration file /etc/nginx/nginx.conf test is successful
+  ```
+
+* edit the nginx docker-compose file adding a `ports` section between `image` and `restart`; the file should look like below:
+  
+  ```
+  $ nano nginx/docker-compose.yml
+  ```
+  ```MiniYaml
+  image: ${COMPOSE_PROJECT_NAME}/nginx:${NGINX_VERSION}
+  ports:
+    - "4000:4000"   # btcrpcexplorer
+  restart: unless-stopped
+  ```
+
+  :bulb: This configuration will allow the BTC RPC Explorer https port in the docker-managed firewall.
+
+  **:warning: Be very careful to respect the indentation. Yaml is very sensitive to this! :warning:**
+
+* test the docker compose file:
+  ```
+  $ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
+  > OK
+  ```
+
+* recreate the nginx container:
+
+  ```
+  $ docker compose down nginx && docker compose up -d nginx
+  > [+] Running 2/1
+  >  ✔ Container mobybolt_nginx  Removed                                                                                                0.8s 
+  >  ! Network mobybolt_default  Resource is still in use                                                                               0.0s 
+  > [+] Running 1/1
+  >  ✔ Container mobybolt_nginx  Started
+  ```
+
+* check the nginx container status (it should be `healthy`, if not repeat the command):
+
+  ```
+  $ docker ps | grep nginx
+  > bc38795edbb3   mobybolt/nginx:mainline                    "/docker-entrypoint.…"   2 hours ago    Up 5 minutes (healthy)   0.0.0.0:4000->4000/tcp, :::4000->4000/tcp, 80/tcp, 0.0.0.0:50002->50002/tcp, :::50002->50002/tcp   mobybolt_nginx
+  ```
+
+# Remote access over Tor
