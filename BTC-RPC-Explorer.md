@@ -659,3 +659,113 @@ $ docker buildx prune
 > ...
 > Total:  1.853GB
 ```
+
+# Uninstall
+
+Follow the next steps to uninstall BTC RPC Explorer.
+
+## Unlink nginx
+
+1. Remove the btcrpcexplorer-reverse-proxy configuration file:
+
+   ```
+   $ rm nginx/config/sites-enabled/btcrpcexplorer-reverse-proxy.conf
+   ```
+  
+2. Edit the nginx docker-compose file and remove the line `- "4000:4000"   # btcrpcexplorer` in the `ports` section
+
+3. Test the docker-compose file:
+
+   ```
+   $ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
+   > OK
+   ```
+
+4. Recreate the nginx container:
+
+   ```
+   $ docker compose down nginx && docker compose up -d nginx
+   > [+] Running 2/1
+   >  ✔ Container mobybolt_nginx  Removed                                                                                                0.8s 
+   >  ! Network mobybolt_default  Resource is still in use                                                                               0.0s 
+   > [+] Running 1/1
+   >  ✔ Container mobybolt_nginx  Started
+   ```
+
+5. Check the nginx container status (it should be `healthy`, if not repeat the command):
+
+   ```
+   $ docker ps | grep nginx
+   > bc38795edbb3   mobybolt/nginx:mainline                    "/docker-entrypoint.…"   2 hours ago    Up 5 minutes (healthy)   0.0.0.0:4000->4000/tcp, :::4000->4000/tcp, 80/tcp, 0.0.0.0:50002->50002/tcp, :::50002->50002/tcp   mobybolt_nginx
+   ```
+
+## Unlink tor
+1. Edit the tor configuration file (`nano tor/torrc`) and remove all the BTC RPC Explorer lines added [above](#remote-access-over-tor)
+
+2. Check the tor configuration file:
+
+   ```
+   $ docker exec mobybolt_tor tor -f /etc/tor/torrc --verify-config
+   > ...
+   > Configuration was valid
+   ```
+
+3. Restart tor:
+
+   ```
+   $ docker compose restart tor
+   > [+] Restarting 1/1
+   >  ✔ Container mobybolt_tor  Started
+   ```
+
+4. Check the tor container status (it should be `healthy`, if not repeat the command):
+
+   ```
+   $ docker ps | grep tor
+   > bfc225986e0d   mobybolt/tor:0.4.8.12                      "docker-entrypoint.sh"   3 hours ago      Up About a minute (healthy)   9050-9051/tcp
+   ```
+
+## Remove the container
+
+```
+$ docker compose down btcrpcexplorer
+> [+] Running 2/1
+> ✔ Container mobybolt_btcrpcexplorer  Removed
+> ...
+```
+
+## Unlink BTC RPC Explorer
+
+1. Edit the main docker-compose file (`nano docker-compose.yaml`) and remove the BTC RPC Explorer line added [above](#link-the-docker-compose-file)
+
+2. Test the docker-compose file:
+
+   ```
+   $ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
+   > OK
+   ```
+
+## Remove the image
+  
+```
+$ docker image rm $(docker images | grep btcrpcexplorer | awk '{print $3}')
+> Untagged: mobybolt/btcrpcexplorer:3.4.0
+> Deleted: sha256:13afebf08e29c6b9a526a6e54ab1f93e745b25080add4e37af8f08bdf6cfbcc6
+```
+
+## Clean the build cache
+  
+```
+$ docker buildx prune
+> WARNING! This will remove all dangling build cache. Are you sure you want to continue? [y/N] y
+> ID                                              RECLAIMABLE     SIZE            LAST ACCESSED
+> 7r8ccrpq0g0e03deu2dh53ob6*                      true            9.69MB          19 minutes ago
+> ndrhcdo756vejnx17qm775t08*                      true            1.212kB         24 minutes ago
+> ...
+```
+
+## Remove files and directories (optional)
+
+```
+$ rm -rf btcrpcexplorer
+```
