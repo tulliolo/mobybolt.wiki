@@ -103,6 +103,7 @@ $ docker exec mobybolt_tor cat /var/lib/tor/hidden_service_fulcrum/hostname
 ```
 
 ## Sparrow configuration
+
 - Open Sparrow
 - Navigate to the server configuration page by hitting Ctrl+P, or Cmd+, on OSX, then click on “Server”
 - Click on the “Private Electrum” tab. If you've already have an existing clearnet connection, click on “Edit Existing Connection”.
@@ -125,7 +126,7 @@ You're set! Sparrow is now configured to connect to your node over Tor and you c
 
 If a Tor proxy is configured in Sparrow, all external connections use Tor. This includes rate fetching, coinjoin etc - even transaction broadcasting is then done via external service (like blockstream.info) over Tor for additional privacy. Where-ever possible, the onion URLs of these services are used.
 
-Sparrow can be configured to use an internal (bundled) or external Tor proxy. To use the internal proxy, an onion Electrum server URL must be specified, and the ‘Use Proxy’ toggle must be off. Therefore, the following section only applies if you connect to your Electrum server using the local IP address within your local network (e.g., raspibolt.local or 192.168.0.20). If you're using a Tor onion address to connect to your node, then Sparrow is already using the internal proxy and there is nothing else to be done!
+Sparrow can be configured to use an internal (bundled) or external Tor proxy. To use the internal proxy, an onion Electrum server URL must be specified, and the ‘Use Proxy’ toggle must be off. Therefore, the following section only applies if you connect to your Electrum server using the local IP address within your local network (e.g., `mobybolt.local` or `192.168.0.20`). If you're using a Tor onion address to connect to your node, then Sparrow is already using the internal proxy and there is nothing else to be done!
 
 If you're using a local connection, we recommend that you set up this external Tor proxy as described below for maximal privacy.
 Preparations on your computer
@@ -134,24 +135,26 @@ For Sparrow Wallet to connect to the external services via Tor, Tor has to be ru
 
 Here, we'll use the Tor Browser and port 9150 as it is easier to set up on Windows and macOS.
 
-    Install the Tor Browser on your computer by following [this guide](https://tb-manual.torproject.org/installation/).
-    Launch the Tor Browser
-    Click on “Always connect automatically” and “Connect”
-    Keep the Tor Browser running while using Sparrow
+- Install the Tor Browser on your computer by following [this guide](https://tb-manual.torproject.org/installation/).
+- Launch the Tor Browser
+- Click on “Always connect automatically” and “Connect”
+- Keep the Tor Browser running while using Sparrow
 
-Note: For Linux Debian-based OS users, you might prefer to just have Tor running in the background and not have to open the Tor Browser each time you're using Sparrow Wallet. If so, instead of intalling the browser, simply install Tor with sudo apt install tor and check that it is running with systemctl status tor. Remember that when using the Tor daemon, the Tor proxy will communicate on port 9050.
-Wallet configuration
+:information_source: For Linux Debian-based OS users, you might prefer to just have Tor running in the background and not have to open the Tor Browser each time you're using Sparrow Wallet. If so, instead of intalling the browser, simply install Tor following this [guide](https://support.torproject.org/apt/) and check that it is running with systemctl status tor. Remember that when using the Tor daemon, the Tor proxy will communicate on port 9050.
 
-    Open Sparrow
-    Navigate to the server configuration page by hitting Ctrl+P, or Cmd+, on OSX, then click on “Server”
-    Click on the “Private Electrum” tab. If you've already have an existing clearnet connection, click on “Edit Existing Connection”.
-    Enable the Tor proxy by clicking on the “Use proxy” slider
-    On the “Proxy URL” line, paste 127.0.0.1 in the first box and either 9150 or 9050 in the second box depending if you run the Tor Browser or Tor as a background service.
+## Wallet configuration
 
-    Click on “Test Connection”. A green tick should appear on the button and you should see something similar to the following output:
+- Open Sparrow
+- Navigate to the server configuration page by hitting `Ctrl+P`, or `Cmd+`, on OSX, then click on “Server”
+- Click on the “Private Electrum” tab. If you've already have an existing clearnet connection, click on “Edit Existing Connection”.
+- Enable the Tor proxy by clicking on the “Use proxy” slider
+- On the “Proxy URL” line, paste `127.0.0.1` in the first box and either `9150` or `9050` in the second box depending if you run the Tor Browser or Tor as a background service.
+- Click on “Test Connection”. A green tick should appear on the button and you should see something similar to the following output:
 
-    > Connected to [...] on protocol version 1.4
-    > [...]
+  ```
+  > Connected to [...] on protocol version 1.4
+  > [...]
+  ```
 
 <p align="center">
   <img alt="Tor daemon proxy usage" src="https://github.com/user-attachments/assets/44ecebe5-2d03-4020-a819-612c51369808"/>
@@ -159,11 +162,12 @@ Wallet configuration
 
 Now, let's go back to the wallet and check that the proxy is working properly.
 
-    Close the server configuration window
-    Check the two icons in the bottom right corner of the wallet window status icons
-        The first icon should be grey, not red; and a mouse hover should display “External Tor proxy enabled”
+- Close the server configuration window
+- Check the two icons in the bottom right corner of the wallet window status icons
+  * The first icon should be grey, not red; and a mouse hover should display “External Tor proxy enabled”
 
 You're set! Sparrow Wallet is now configured to use the Tor proxy when fetching the Bitcoin price and when communicating with the Whirlpool server during CoinJoins.
-For the future: Sparrow update
+
+# For the future: Sparrow update
 
 Sparrow will automatically notify you when an update is available. Simply install the updates using the usual method for your OS.
