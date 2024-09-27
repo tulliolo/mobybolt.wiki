@@ -393,7 +393,7 @@ To enable nginx reverse proxy to add SSL/TLS encryption to the Electrs communica
 * create the electrs-reverse-proxy configuration file with the following contents:
 
   ```
-  $ nano nginx/streams-enabled/electrs-reverse-proxy.conf
+  $ nano nginx/config/streams-enabled/electrs-reverse-proxy.conf
   ```
   ```Nginx
   upstream electrs {
@@ -539,7 +539,7 @@ Follow the next steps to uninstall electrs.
 1. Remove the electrs-reverse-proxy configuration file:
 
    ```
-   $ rm nginx/streams-enabled/electrs-reverse-proxy.conf
+   $ rm nginx/config/streams-enabled/electrs-reverse-proxy.conf
    ```
   
 2. Edit the nginx docker-compose file and remove the line `- "50002:50002" # electrs` in the `ports` section
