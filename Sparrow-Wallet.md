@@ -93,7 +93,7 @@ If you want to use Sparrow outside your home network, when you're on the go, you
 
 ## Server Tor address
 
-To connect via Tor to Fulcrum, the server must have a Tor hidden service connection address. Make sure you have set up a Tor hidden service as explained in the [“Electrum server” guide](fulcrum).
+To connect via Tor to Fulcrum, the server must have a Tor hidden service connection address. Make sure you have set up a Tor hidden service as explained in the [“Electrum server” guide](fulcrum#remote-access-over-tor).
 
 If you've already set up the hidden service but lost the connection address, you can obtain it again by running the following command with “admin” on your node:
 
@@ -102,20 +102,22 @@ $ docker exec mobybolt_tor cat /var/lib/tor/hidden_service_fulcrum/hostname
 > abcd...1234.onion
 ```
 
-Sparrow configuration
+## Sparrow configuration
+- Open Sparrow
+- Navigate to the server configuration page by hitting Ctrl+P, or Cmd+, on OSX, then click on “Server”
+- Click on the “Private Electrum” tab. If you've already have an existing clearnet connection, click on “Edit Existing Connection”.
+- On the “URL” line, paste your Tor hidden service connection address (e.g. `abcd…1234.onion`) in the first box and `50002` in the second box
+- Enable SSL by clicking on the slider
+- Click on “Test Connection”. A green tick should appear on the button and you should see something similar to the following output:
 
-    Open Sparrow
-    Navigate to the server configuration page by hitting Ctrl+P, or Cmd+, on OSX, then click on “Server”
-    Click on the “Private Electrum” tab. If you've already have an existing clearnet connection, click on “Edit Existing Connection”.
-    On the “URL” line, paste your Tor hidden service connection address (e.g. “abcd…1234.onion”) in the first box and 50002 in the second box
-    Enable SSL by clicking on the slider
+  ```
+  > Connected to Fulcrum x.x.x on protocol version...
+  > [...]
+  ```
 
-    Click on “Test Connection”. A green tick should appear on the button and you should see something similar to the following output:
-
-    > Connected to [...] on protocol version 1.4
-    > [...]
-
-Sparrow connect to Fulcrum via Tor
+<p align="center">
+  <img alt="Sparrow connect to Fulcrum via Tor" src="https://github.com/user-attachments/assets/44ecebe5-2d03-4020-a819-612c51369808"/>
+</p>
 
 You're set! Sparrow is now configured to connect to your node over Tor and you can use it wherever you are.
 (Optional) Set up a Tor proxy for external services
