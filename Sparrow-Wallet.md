@@ -1,21 +1,5 @@
 We install [Sparrow Wallet](https://github.com/sparrowwallet/sparrow) on a computer and connect it to your Electrum server on your node for private bitcoin on-chain transactions.
 
-Sparrow wallet
-Table of contents
-
-    [Introduction](https://raspibolt.org/guide/bitcoin/desktop-wallet.html#introduction)
-    [Installation](https://raspibolt.org/guide/bitcoin/desktop-wallet.html#installation)
-    [Local connection](https://raspibolt.org/guide/bitcoin/desktop-wallet.html#local-connection)
-        [Launch Sparrow](https://raspibolt.org/guide/bitcoin/desktop-wallet.html#launch-sparrow)
-        [Connect to Electrs](https://raspibolt.org/guide/bitcoin/desktop-wallet.html#connect-to-electrs)
-    [Sparrow in action](https://raspibolt.org/guide/bitcoin/desktop-wallet.html#sparrow-in-action)
-    [(Optional) Remote connection over Tor](https://raspibolt.org/guide/bitcoin/desktop-wallet.html#optional-remote-connection-over-tor)
-        [Server Tor address](https://raspibolt.org/guide/bitcoin/desktop-wallet.html#server-tor-address)
-        [Sparrow configuration](https://raspibolt.org/guide/bitcoin/desktop-wallet.html#sparrow-configuration)
-    [(Optional) Set up a Tor proxy for external services](https://raspibolt.org/guide/bitcoin/desktop-wallet.html#optional-set-up-a-tor-proxy-for-external-services)
-        [Preparations on your computer](https://raspibolt.org/guide/bitcoin/desktop-wallet.html#preparations-on-your-computer)
-        [Wallet configuration](https://raspibolt.org/guide/bitcoin/desktop-wallet.html#wallet-configuration)
-    [For the future: Sparrow update](https://raspibolt.org/guide/bitcoin/desktop-wallet.html#for-the-future-sparrow-update)
 
 Introduction
 
