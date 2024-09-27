@@ -378,4 +378,8 @@ BTCEXP_NO_RATES=true
    BTCEXP_BITCOIND_PORT=8332
    BTCEXP_BITCOIND_COOKIE=/data/bitcoin/.cookie   
    ```
-2. we instruct BTC RPC Explorer to connect to Fulcrum (or Electrs) to get address balances;
+2. we instruct BTC RPC Explorer to connect to Fulcrum (or Electrs) to get address balances:
+   ```INI
+   BTCEXP_ADDRESS_API=electrum
+   BTCEXP_ELECTRUM_SERVERS=tcp://fulcrum:50001   
+   ```  
