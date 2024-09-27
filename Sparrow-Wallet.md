@@ -4,7 +4,6 @@
 
 We install [Sparrow Wallet](https://github.com/sparrowwallet/sparrow) on a computer and connect it to your Electrum server on your node for private bitcoin on-chain transactions.
 
-
 # Introduction
 
 Sparrow Wallet is an excellent software wallet to use with your MobyBolt: it's reliable and transparently shows what it's doing under the hood.
@@ -12,7 +11,7 @@ Sparrow Wallet is an excellent software wallet to use with your MobyBolt: it's r
 We will connect Sparrow Wallet to our own Electrum server as it is the most private option. For more information about the privacy and security trade-offs of the various server connection options, read the following [article](https://www.sparrowwallet.com/docs/best-practices.html) by Craig Raw, the author of the wallet.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/fca1e92d-29b3-4ad3-b41f-9db7ddb6b240"/>
+  <img alt="Sparror connections" src="https://github.com/user-attachments/assets/fca1e92d-29b3-4ad3-b41f-9db7ddb6b240"/>
 </p>
 
 We will set up Sparrow to connect to Fulcrum (or Electrs) within your local network. There is also an optional section at the end that explains how to connect Sparrow to Fulcrum using Tor for when you're on the move.
@@ -49,8 +48,9 @@ We now configure Sparrow to connect to your node within your local network.
   > Connected to Fulcrum x.x.x on protocol version...
   > [...]
   ```
-
-Sparrow connect to Fulcrum
+<p align="center">
+  <img alt="Sparrow connects to Fulcrum" src="https://github.com/user-attachments/assets/3190a065-a8a0-4b8f-83fb-7386c18a485a" />
+</p>
 
 If there is a connection error message, try the following troubleshooting:
 
