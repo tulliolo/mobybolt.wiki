@@ -10,6 +10,31 @@ Run your own private blockchain explorer with [BTC RPC Explorer](https://github.
 $ cd apps/mobybolt
 ```
 
+>## Table of contents
+>  * [Table of contents](#table-of-contents)
+>- [Requirements](#requirements)
+>- [Introduction](#introduction)
+>- [Prepare](#prepare)
+>  * [Prepare the environment](#prepare-the-environment)
+>  * [Prepare the Dockerfile](#prepare-the-dockerfile)
+>  * [Configure BTC RPC Explorer](#configure-btc-rpc-explorer)
+>  * [Prepare the Docker Compose file](#prepare-the-docker-compose-file)
+>  * [Link the Docker Compose File](#link-the-docker-compose-file)
+>  * [Test the Docker Compose File](#test-the-docker-compose-file)
+>- [Build](#build)
+>- [Run](#run)
+>- [Remote access over HTTPS](#remote-access-over-https)
+>- [Remote access over Tor](#remote-access-over-tor)
+>- [Upgrade](#upgrade)
+>- [Uninstall](#uninstall)
+>  * [Unlink nginx](#unlink-nginx)
+>  * [Unlink tor](#unlink-tor)
+>  * [Remove the container](#remove-the-container)
+>  * [Unlink BTC RPC Explorer](#unlink-btc-rpc-explorer)
+>  * [Remove the image](#remove-the-image)
+>  * [Clean the build cache](#clean-the-build-cache)
+>  * [Remove files and directories (optional)](#remove-files-and-directories-optional)
+
 # Requirements
 
 - [Bitcoin Knots](bitcoin-knots) or [Bitcoin Core](bitcoin-core)
