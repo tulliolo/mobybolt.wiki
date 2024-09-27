@@ -584,3 +584,48 @@ In the docker compose file we have not opened ports for BTC RPC Explorer. To rea
   ```
 
 # Remote access over Tor
+
+* Edit the tor configuration file, adding the following content at the end:
+
+  ```
+  $ nano tor/torrc
+  ```
+  ```INI
+  ## Hidden Service BTC RPC Explorer
+  HiddenServiceDir /var/lib/tor/hidden_service_btcrpcexplorer/
+  HiddenServiceVersion 3
+  HiddenServicePoWDefensesEnabled 1
+  HiddenServicePort 80 btcrpcexplorer:3002
+  ```
+
+* Check the tor configuration file:
+
+  ```
+  $ docker exec mobybolt_tor tor -f /etc/tor/torrc --verify-config
+  > ...
+  > Configuration was valid
+  ```
+
+* Restart tor:
+
+  ```
+  $ docker compose restart tor
+  > [+] Restarting 1/1
+  >  ✔ Container mobybolt_tor  Started
+  ```
+
+* check the tor container status (it should be `healthy`, if not repeat the command):
+
+  ```
+  $ docker ps | grep tor
+  > bfc225986e0d   mobybolt/tor:0.4.8.12                      "docker-entrypoint.sh"   3 hours ago      Up About a minute (healthy)   9050-9051/tcp
+  ```
+
+* get your onion address:
+
+  ```
+  $ docker exec mobybolt_tor cat /var/lib/tor/hidden_service_btcrpcexplorer/hostname
+  > abcdefg..............xyz.onion
+  ```
+  
+# Upgrade
