@@ -73,7 +73,7 @@ $ nano .env
 
 ```dotenv
 # fulcrum
-FULCRUM_VERSION=1.11.0
+FULCRUM_VERSION=1.11.1
 FULCRUM_GID=1101
 FULCRUM_UID=1101
 
@@ -366,7 +366,7 @@ Check for a new image called `mobybolt/fulcrum:<version>`:
 
 ```
 $ docker images | grep fulcrum
-> mobybolt/fulcrum                    1.11.0               03c38d632c76   About a minute ago   345MB
+> mobybolt/fulcrum                    1.11.1               03c38d632c76   About a minute ago   345MB
 ```
 
 # Run
@@ -395,7 +395,7 @@ Check the container status:
 
 ```
 $ docker ps | grep fulcrum
-> fbbd387b08d7   mobybolt/fulcrum:1.11.0                    "docker-entrypoint.sh"   48 minutes ago      Up 48 minutes                0/tcp                                                                                              mobybolt_fulcrum
+> fbbd387b08d7   mobybolt/fulcrum:1.11.1                    "docker-entrypoint.sh"   48 minutes ago      Up 48 minutes                0/tcp                                                                                              mobybolt_fulcrum
 ```
 
 :information_source: If not already present, docker will also create the `mobybolt_fulcrum-data` volume. You can check for it with the command:
@@ -586,7 +586,7 @@ If everything is ok, you can clear the old image and build cache, like in the fo
 
 ```
 $ docker images | grep fulcrum
-> mobybolt/fulcrum     1.11.0   03c38d632c76   3 minutes ago    345MB
+> mobybolt/fulcrum     1.11.1   03c38d632c76   3 minutes ago    345MB
 > mobybolt/fulcrum     1.10.0   3613ae3d3613   14 minutes ago   322MB
 ```
 
@@ -695,7 +695,7 @@ $ docker compose down fulcrum
   
 ```
 $ docker image rm $(docker images | grep fulcrum | awk '{print $3}')
-> Untagged: mobybolt/fulcrum:1.11.0
+> Untagged: mobybolt/fulcrum:1.11.1
 > Deleted: sha256:13afebf08e29c6b9a526a6e54ab1f93e745b25080add4e37af8f08bdf6cfbcc6
 ```
 
