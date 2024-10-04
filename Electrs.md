@@ -71,7 +71,7 @@ $ nano .env
 
 ```dotenv
 # electrs
-ELECTRS_VERSION=0.10.5
+ELECTRS_VERSION=0.10.6
 ELECTRS_GID=1101
 ELECTRS_UID=1101
 
@@ -322,7 +322,7 @@ Check for a new image called `mobybolt/electrs:<version>`:
 
 ```
 $ docker images | grep electrs
-> mobybolt/electrs                    0.10.5               5389bd930062   37 seconds ago   102MB
+> mobybolt/electrs                    0.10.6               5389bd930062   37 seconds ago   102MB
 ```
 
 # Run
@@ -341,8 +341,8 @@ Check the container logs:
 ```
 $ docker logs mobybolt_electrs
 $ docker logs mobybolt_fulcrum
-> mobybolt/electrs:0.10.5
-> Starting electrs 0.10.5 on x86_64 linux with Config { network: Bitcoin, db_path: "/home/electrs/db/bitcoin", db_log_dir: None, daemon_dir: "/data/bitcoin", daemon_auth: CookieFile("/data/bitcoin/.cookie"), daemon_rpc_addr: 172.16.21.4:8332, daemon_p2p_addr: 172.16.21.4:8333, electrum_rpc_addr: 0.0.0.0:50001, monitoring_addr: 127.0.0.1:4224, wait_duration: 10s, jsonrpc_timeout: 15s, index_batch_size: 10, index_lookup_limit: None, reindex_last_blocks: 0, auto_reindex: true, ignore_mempool: false, sync_once: false, skip_block_download_wait: true, disable_electrum_rpc: false, server_banner: "Welcome to electrs (Electrum Rust Server) running on a MobyBolt node!", signet_magic: f9beb4d9, args: [] }
+> mobybolt/electrs:0.10.6
+> Starting electrs 0.10.6 on x86_64 linux with Config { network: Bitcoin, db_path: "/home/electrs/db/bitcoin", db_log_dir: None, daemon_dir: "/data/bitcoin", daemon_auth: CookieFile("/data/bitcoin/.cookie"), daemon_rpc_addr: 172.16.21.4:8332, daemon_p2p_addr: 172.16.21.4:8333, electrum_rpc_addr: 0.0.0.0:50001, monitoring_addr: 127.0.0.1:4224, wait_duration: 10s, jsonrpc_timeout: 15s, index_batch_size: 10, index_lookup_limit: None, reindex_last_blocks: 0, auto_reindex: true, ignore_mempool: false, sync_once: false, skip_block_download_wait: true, disable_electrum_rpc: false, server_banner: "Welcome to electrs (Electrum Rust Server) running on a MobyBolt node!", signet_magic: f9beb4d9, args: [] }
 > [2024-09-27T09:01:14.688Z INFO  electrs::metrics::metrics_impl] serving Prometheus metrics on 127.0.0.1:4224
 > [2024-09-27T09:01:14.688Z INFO  electrs::server] serving Electrum RPC on 0.0.0.0:50001
 > [2024-09-27T09:01:14.808Z INFO  electrs::db] "/home/electrs/db/bitcoin": 0 SST files, 0 GB, 0 Grows
@@ -355,7 +355,7 @@ Check the container status:
 
 ```
 $ docker ps | grep electrs
-> fbbd387b08d7   mobybolt/electrs:0.10.5                    "docker-entrypoint.sh"   48 minutes ago      Up 48 minutes                0/tcp                                                                                              mobybolt_electrs
+> fbbd387b08d7   mobybolt/electrs:0.10.6                    "docker-entrypoint.sh"   48 minutes ago      Up 48 minutes                0/tcp                                                                                              mobybolt_electrs
 ```
 
 :information_source: If not already present, docker will also create the `mobybolt_electrs-data` volume. You can check for it with the command:
@@ -510,13 +510,13 @@ If everything is ok, you can clear the old image and build cache, like in the fo
 
 ```
 $ docker images | grep electrs
-> mobybolt/electrs     0.10.5   03c38d632c76   3 minutes ago    345MB
-> mobybolt/electrs     0.10.4   3613ae3d3613   14 minutes ago   322MB
+> mobybolt/electrs     0.10.6   03c38d632c76   3 minutes ago    345MB
+> mobybolt/electrs     0.10.5   3613ae3d3613   14 minutes ago   322MB
 ```
 
 ```
-$ docker image rm mobybolt/electrs:0.10.4
-> Untagged: mobybolt/electrs:0.10.4
+$ docker image rm mobybolt/electrs:0.10.5
+> Untagged: mobybolt/electrs:0.10.5
 > Deleted: sha256:3613ae3d36137e9e4dd38e93d40edd21b8e4aa17df5527e934aed2013087537a
 ```
 
@@ -619,7 +619,7 @@ $ docker compose down electrs
   
 ```
 $ docker image rm $(docker images | grep electrs | awk '{print $3}')
-> Untagged: mobybolt/electrs:0.10.5
+> Untagged: mobybolt/electrs:0.10.6
 > Deleted: sha256:13afebf08e29c6b9a526a6e54ab1f93e745b25080add4e37af8f08bdf6cfbcc6
 ```
 
