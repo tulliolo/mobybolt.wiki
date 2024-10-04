@@ -233,7 +233,6 @@ skip_block_download_wait = true
 
 # Logging
 log_filters = "INFO"
-timestamp = true
 
 ```
 
