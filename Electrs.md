@@ -22,6 +22,7 @@ $ cd apps/mobybolt
 >   * [Link the Docker Compose File](#link-the-docker-compose-file)
 >   * [Test the Docker Compose File](#test-the-docker-compose-file)
 >- [Build](#build)
+>- [Test](#test)
 >- [Run](#run)
 >   * [Electrs is syncing](#electrs-is-syncing)
 >- [Remote access over SSL/TLS](#remote-access-over-ssltls)
@@ -324,6 +325,23 @@ $ docker images | grep electrs
 > mobybolt/electrs                    0.10.6               5389bd930062   37 seconds ago   102MB
 ```
 
+# Test
+
+Run the following command and check the output:
+
+```
+$ docker run --rm --network mobybolt_default -v mobybolt_bitcoin-data:/data/bitcoin/:ro -v ./electrs/electrs.conf:/home/electrs/electrs.conf:ro mobybolt/electrs:0.10.6
+> Starting electrs 0.10.6 on x86_64 linux with Config { network: Bitcoin, db_path: "/home/electrs/db/bitcoin", db_log_dir: None, daemon_dir: "/data/bitcoin", daemon_auth: CookieFile("/data/bitcoin/.cookie"), daemon_rpc_addr: 172.16.21.4:8332, daemon_p2p_addr: 172.16.21.4:8333, electrum_rpc_addr: 0.0.0.0:50001, monitoring_addr: 127.0.0.1:4224, wait_duration: 10s, jsonrpc_timeout: 15s, index_batch_size: 10, index_lookup_limit: None, reindex_last_blocks: 0, auto_reindex: true, ignore_mempool: false, sync_once: false, skip_block_download_wait: true, disable_electrum_rpc: false, server_banner: "Welcome to electrs (Electrum Rust Server) running on a MobyBolt node!", signet_magic: f9beb4d9 }
+> [2024-10-04T08:55:46.391Z INFO  electrs::metrics::metrics_impl] serving Prometheus metrics on 127.0.0.1:4224
+> [2024-10-04T08:55:46.391Z INFO  electrs::server] serving Electrum RPC on 0.0.0.0:50001
+> [2024-10-04T08:55:46.543Z INFO  electrs::db] "/home/electrs/db/bitcoin": 0 SST files, 0 GB, 0 Grows
+> [2024-10-04T08:55:46.596Z INFO  electrs::index] indexing 2000 blocks: [1..2000]
+> [2024-10-04T08:55:46.800Z INFO  electrs::chain] chain updated: tip=00000000dfd5d65c9d8561b4b8f60a63018fe3933ecb131fb37f905f87da951a, height=2000
+> ...
+```
+
+Press `CTRL-C` to exit.
+
 # Run
 
 Run the following command and check the output:
@@ -503,7 +521,8 @@ Check the [Electrs release page](https://github.com/romanz/electrs/releases) for
 Then, redo the steps described in:
 
 1. [Build](#build)
-2. [Run](#run)
+2. [Test](#test)
+3. [Run](#run)
 
 If everything is ok, you can clear the old image and build cache, like in the following example:
 
