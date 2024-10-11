@@ -286,7 +286,7 @@ volumes:
    1. with the previously defined configuration ([bind mount](https://docs.docker.com/storage/bind-mounts/));
    2. with the bitcoin volume data, from which it will reach the RPC authentication cookie;
    3. with a [volume](https://docs.docker.com/storage/volumes/) named `mobybolt_electrs-data` to store persistent data;
-   4. with the `ELECTRS_ADDRESS` static address;
+   4. with the `ELECTRS_ADDRESS` static address.
 
 ## Link the Docker Compose File
 
