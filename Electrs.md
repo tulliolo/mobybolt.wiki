@@ -73,6 +73,7 @@ $ nano .env
 ```dotenv
 # electrs
 ELECTRS_VERSION=0.10.6
+ELECTRS_ADDRESS=172.16.21.5
 ELECTRS_GID=1101
 ELECTRS_UID=1101
 
@@ -80,7 +81,8 @@ ELECTRS_UID=1101
 
 :bulb: In this file:
 1. we define the `ELECTRS_VERSION` (check the latest available version [here](https://github.com/romanz/electrs/releases));
-2. we define the `uid` (user id) and `gid` (group id) of the electrs user.
+2. we define a static address for the container;
+3. we define the `uid` (user id) and `gid` (group id) of the electrs user.
 
 ## Prepare the Dockerfile
 
@@ -261,6 +263,9 @@ services:
     expose:
       - "50001:50001"
     image: ${COMPOSE_PROJECT_NAME}/electrs:${ELECTRS_VERSION}
+    networks:
+      default:
+        ipv4_address: ${ELECTRS_ADDRESS}
     restart: unless-stopped
     stop_grace_period: 3m
     volumes:
@@ -280,7 +285,8 @@ volumes:
 4. we provide the container:
    1. with the previously defined configuration ([bind mount](https://docs.docker.com/storage/bind-mounts/));
    2. with the bitcoin volume data, from which it will reach the RPC authentication cookie;
-   3. with a [volume](https://docs.docker.com/storage/volumes/) named `mobybolt_electrs-data` to store persistent data.
+   3. with a [volume](https://docs.docker.com/storage/volumes/) named `mobybolt_electrs-data` to store persistent data;
+   4. with the `ELECTRS_ADDRESS` static address;
 
 ## Link the Docker Compose File
 
