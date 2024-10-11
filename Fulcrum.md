@@ -544,8 +544,8 @@ To perform this configuration:
   $ nano tor/torrc
   ```
   ```INI
-  ## Hidden Service Fulcrum
-  HiddenServiceDir /var/lib/tor/hidden_service_fulcrum/
+  ## Hidden Service Electrum Server
+  HiddenServiceDir /var/lib/tor/hidden_service_electrumserver/
   HiddenServiceVersion 3
   HiddenServicePoWDefensesEnabled 1
   HiddenServicePort 50001 172.16.21.5:50001
@@ -577,7 +577,7 @@ To perform this configuration:
 * get your onion address:
 
   ```
-  $ docker exec mobybolt_tor cat /var/lib/tor/hidden_service_fulcrum/hostname
+  $ docker exec mobybolt_tor cat /var/lib/tor/hidden_service_electrumserver/hostname
   > abcdefg..............xyz.onion
   ```
   
