@@ -64,6 +64,7 @@ $ nano .env
 ```dotenv
 # BTC RPC Explorer
 BTCEXP_VERSION=3.4.0
+BTCEXP_ADDRESS=172.16.21.6
 BTCEXP_GID=1102
 BTCEXP_UID=1102
 
@@ -71,7 +72,8 @@ BTCEXP_UID=1102
 
 :bulb: In this file:
 1. we define the `BTCEXP_VERSION` (check the latest available version [here](https://github.com/janoside/btc-rpc-explorer/releases));
-2. we define the `uid` (user id) and `gid` (group id) of the explorer user.
+2. we define a static address for the container;
+3. we define the `uid` (user id) and `gid` (group id) of the explorer user.
 
 ## Prepare the Dockerfile
 
@@ -443,6 +445,9 @@ services:
       timeout: 10s
       retries: 3
     image: ${COMPOSE_PROJECT_NAME}/btcrpcexplorer:${BTCEXP_VERSION}
+    networks:
+      default:
+        ipv4_address: ${BTCEXP_ADDRESS}
     restart: unless-stopped
     volumes:
       - ./btcrpcexplorer.env:/home/node/.env
