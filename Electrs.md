@@ -484,8 +484,8 @@ To enable nginx reverse proxy to add SSL/TLS encryption to the Electrs communica
   $ nano tor/torrc
   ```
   ```INI
-  ## Hidden Service Electrs
-  HiddenServiceDir /var/lib/tor/hidden_service_electrs/
+  ## Hidden Service Electum Server
+  HiddenServiceDir /var/lib/tor/hidden_service_electrumserver/
   HiddenServiceVersion 3
   HiddenServicePoWDefensesEnabled 1
   HiddenServicePort 50001 172.16.21.5:50001
@@ -517,7 +517,7 @@ To enable nginx reverse proxy to add SSL/TLS encryption to the Electrs communica
 * get your onion address:
 
   ```
-  $ docker exec mobybolt_tor cat /var/lib/tor/hidden_service_electrs/hostname
+  $ docker exec mobybolt_tor cat /var/lib/tor/hidden_service_electrumserver/hostname
   > abcdefg..............xyz.onion
   ```
   
