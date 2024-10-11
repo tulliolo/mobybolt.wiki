@@ -465,7 +465,8 @@ volumes:
 4. we declare the bitcoin service as a dependency (BTC RPC Explorer will not run if bitcoin is not active);
 5. we provide the container:
    1. with the previously defined configuration ([bind mount](https://docs.docker.com/storage/bind-mounts/));
-   2. with the bitcoin volume data, from which it will reach the RPC authentication cookie.
+   2. with the bitcoin volume data, from which it will reach the RPC authentication cookie;
+   3. with the `BTCEXP_ADDRESS` static address.
 
 ## Link the Docker Compose File
 
