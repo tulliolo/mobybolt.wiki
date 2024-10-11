@@ -256,7 +256,8 @@ services:
         ELECTRS_UID: ${ELECTRS_UID}
     container_name: ${COMPOSE_PROJECT_NAME}_electrs
     depends_on:
-      - bitcoin
+      bitcoin:
+        condition: service_healthy
     expose:
       - "50001:50001"
     image: ${COMPOSE_PROJECT_NAME}/electrs:${ELECTRS_VERSION}
