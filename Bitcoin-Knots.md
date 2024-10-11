@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://bitcoinknots.org/knots-long.png" alt="Bitcoin Knots logo" />
+  <img src="https://avatars.githubusercontent.com/u/16998432?s=200&v=4" alt="Bitcoin Knots logo" />
 </p>
 
 We install [Bitcoin Knots](https://bitcoinknots.org/), an alternative client implementation of the Bitcoin network. If you prefer to use [Bitcoin Core](https://bitcoin.org/en/bitcoin-core/), please refer to the [bonus guide](bitcoin-core).
