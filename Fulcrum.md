@@ -473,18 +473,18 @@ As mentioned [above](reverse-proxy-(nginx)), even though Fulcrum supports SSL/TL
 
 To perform this configuration:
 
-* create the fulcrum-reverse-proxy configuration file with the following contents:
+* create the electrumserver-reverse-proxy configuration file with the following contents:
 
   ```
-  $ nano nginx/config/streams-enabled/fulcrum-reverse-proxy.conf
+  $ nano nginx/config/streams-enabled/electrumserver-reverse-proxy.conf
   ```
   ```Nginx
-  upstream fulcrum {
+  upstream electrumserver {
     server fulcrum:50001;
   }
   server {
     listen 50002 ssl;
-    proxy_pass fulcrum;
+    proxy_pass electrumserver;
   }
   ```
 
@@ -504,7 +504,7 @@ To perform this configuration:
   ```MiniYaml
   image: ${COMPOSE_PROJECT_NAME}/nginx:${NGINX_VERSION}
   ports:
-    - "50002:50002" # fulcrum
+    - "50002:50002" # electrumserver
   restart: unless-stopped
   ```
 
@@ -548,7 +548,7 @@ To perform this configuration:
   HiddenServiceDir /var/lib/tor/hidden_service_fulcrum/
   HiddenServiceVersion 3
   HiddenServicePoWDefensesEnabled 1
-  HiddenServicePort 50001 fulcrum:50001
+  HiddenServicePort 50001 172.16.21.5:50001
   ```
 
 * Check the tor configuration file:
@@ -619,13 +619,13 @@ Follow the next steps to uninstall fulcrum.
 
 ## Unlink nginx
 
-1. Remove the fulcrum-reverse-proxy configuration file:
+1. Remove the electrumserver-reverse-proxy configuration file:
 
    ```
-   $ rm nginx/config/streams-enabled/fulcrum-reverse-proxy.conf
+   $ rm nginx/config/streams-enabled/electrumserver-reverse-proxy.conf
    ```
   
-2. Edit the nginx docker-compose file and remove the line `- "50002:50002" # fulcrum` in the `ports` section (or remove the entire `ports` section, if fulcrum is the only entry)
+2. Edit the nginx docker-compose file and remove the line `- "50002:50002" # electrumserver` in the `ports` section (or remove the entire `ports` section, if fulcrum is the only entry)
 
 3. Test the docker-compose file:
 
