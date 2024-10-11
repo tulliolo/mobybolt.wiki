@@ -413,18 +413,18 @@ Electrs will now index the whole Bitcoin blockchain so that it can provide all n
 
 To enable nginx reverse proxy to add SSL/TLS encryption to the Electrs communication, follow the next steps:
 
-* create the electrs-reverse-proxy configuration file with the following contents:
+* create the electrumserver-reverse-proxy configuration file with the following contents:
 
   ```
-  $ nano nginx/config/streams-enabled/electrs-reverse-proxy.conf
+  $ nano nginx/config/streams-enabled/electrumserver-reverse-proxy.conf
   ```
   ```Nginx
-  upstream electrs {
-    server electrs:50001;
+  upstream electrumserver {
+    server 172.16.21.5:50001;
   }
   server {
     listen 50002 ssl;
-    proxy_pass electrs;
+    proxy_pass electrumserver;
   }
   ```
 
@@ -488,7 +488,7 @@ To enable nginx reverse proxy to add SSL/TLS encryption to the Electrs communica
   HiddenServiceDir /var/lib/tor/hidden_service_electrs/
   HiddenServiceVersion 3
   HiddenServicePoWDefensesEnabled 1
-  HiddenServicePort 50001 electrs:50001
+  HiddenServicePort 50001 172.16.21.5:50001
   ```
 
 * Check the tor configuration file:
@@ -560,10 +560,10 @@ Follow the next steps to uninstall electrs.
 
 ## Unlink nginx
 
-1. Remove the electrs-reverse-proxy configuration file:
+1. Remove the electrumserver-reverse-proxy configuration file:
 
    ```
-   $ rm nginx/config/streams-enabled/electrs-reverse-proxy.conf
+   $ rm nginx/config/streams-enabled/electrumserver-reverse-proxy.conf
    ```
   
 2. Edit the nginx docker-compose file and remove the line `- "50002:50002" # electrs` in the `ports` section
