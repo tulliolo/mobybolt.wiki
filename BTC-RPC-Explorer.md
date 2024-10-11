@@ -561,7 +561,7 @@ In the docker compose file we have not opened ports for BTC RPC Explorer. To rea
     listen 4000 ssl;
     error_page 497 =301 https://$host:$server_port$request_uri;
     location / {
-      proxy_pass http://btcrpcexplorer:3002;
+      proxy_pass http://172.16.21.6:3002;
     }
   }
   ```
@@ -630,7 +630,7 @@ Try connecting from a PC browser on your local network at [https://mobybolt.loca
   HiddenServiceDir /var/lib/tor/hidden_service_btcrpcexplorer/
   HiddenServiceVersion 3
   HiddenServicePoWDefensesEnabled 1
-  HiddenServicePort 80 btcrpcexplorer:3002
+  HiddenServicePort 80 172.16.21.6:3002
   ```
 
 * Check the tor configuration file:
