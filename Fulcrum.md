@@ -300,7 +300,8 @@ services:
         FULCRUM_UID: ${FULCRUM_UID}
     container_name: ${COMPOSE_PROJECT_NAME}_fulcrum
     depends_on:
-      - bitcoin
+      bitcoin:
+        condition: service_healthy
     expose:
       - "50001:50001"
     image: ${COMPOSE_PROJECT_NAME}/fulcrum:${FULCRUM_VERSION}
