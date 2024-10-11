@@ -480,7 +480,7 @@ To perform this configuration:
   ```
   ```Nginx
   upstream electrumserver {
-    server fulcrum:50001;
+    server 172.16.21.5:50001;
   }
   server {
     listen 50002 ssl;
