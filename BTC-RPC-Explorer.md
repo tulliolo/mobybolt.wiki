@@ -433,7 +433,8 @@ services:
         BTCEXP_UID: ${BTCEXP_UID}
     container_name: ${COMPOSE_PROJECT_NAME}_btcrpcexplorer
     depends_on:
-      - bitcoin
+      bitcoin:
+        condition: service_healthy
     expose:
       - "3002"
     healthcheck:
