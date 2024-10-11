@@ -27,6 +27,6 @@
       3. [Migrate Docker Data](migrate-docker-data)
       4. [SSH remote access through Tor](ssh-remote-access-through-tor)
    2. ### Bitcoin
-      1. [Bitcoin Core](bitcoin-core)
-      2. [Electrs](electrs)
+      1. [Bitcoin Client: Bitcoin Core](bitcoin-core)
+      2. [Electrum Server: Electrs](electrs)
    3. ### Lightning
