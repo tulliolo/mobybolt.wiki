@@ -74,6 +74,7 @@ $ nano .env
 ```dotenv
 # fulcrum
 FULCRUM_VERSION=1.11.1
+FULCRUM_ADDRESS=172.16.21.5
 FULCRUM_GID=1101
 FULCRUM_UID=1101
 
@@ -81,7 +82,8 @@ FULCRUM_UID=1101
 
 :bulb: In this file:
 1. we define the `FULCRUM_VERSION` (check the latest available version [here](https://github.com/cculianu/Fulcrum/releases));
-2. we define the `uid` (user id) and `gid` (group id) of the fulcrum user.
+2. we define a static address for the container;
+3. we define the `uid` (user id) and `gid` (group id) of the fulcrum user.
 
 ## Prepare the banner
 
@@ -305,6 +307,9 @@ services:
     expose:
       - "50001:50001"
     image: ${COMPOSE_PROJECT_NAME}/fulcrum:${FULCRUM_VERSION}
+    networks:
+      default:
+        ipv4_address: ${FULCRUM_ADDRESS}
     restart: unless-stopped
     stop_grace_period: 3m
     volumes:
@@ -321,7 +326,8 @@ volumes:
 1. we `build` the Dockerfile and create an image named `mobybolt/fulcrum:<version>`;
 2. we define the `restart` policy of the container in case of failures;
 3. we declare the bitcoin service as a dependency (Fulcrum will not run if bitcoin is not active);
-4. we provide the container:
+4. we provide the container with the `FULCRUM_ADDRESS` static address;
+5. we provide the container:
    1. with the previously defined configuration ([bind mount](https://docs.docker.com/storage/bind-mounts/));
    2. with the bitcoin volume data, from which it will reach the RPC authentication cookie;
    3. with a [volume](https://docs.docker.com/storage/volumes/) named `mobybolt_fulcrum-data` to store persistent data.
