@@ -249,7 +249,7 @@ $ nano electrs/docker-compose.yml
 
 ```MiniYaml
 services:
-  electrs:
+  electrumserver:
     build:
       context: .
       args:
@@ -322,7 +322,7 @@ $ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
 Let's build the electrs image by typing:
 
 ```
-$ docker compose build electrs
+$ docker compose build electrumserver
 ```
 
 Check for a new image called `mobybolt/electrs:<version>`:
@@ -354,7 +354,7 @@ Press `CTRL-C` to exit.
 Run the following command and check the output:
 
 ```
-$ docker compose up -d electrs
+$ docker compose up -d electrumserver
 > [+] Running 2/2
 > ✔ Volume "mobybolt_electrs-data"  Created
 > ✔ Container mobybolt_electrs      Started
@@ -398,7 +398,7 @@ Electrs will now index the whole Bitcoin blockchain so that it can provide all n
 
 * Remove Electrs container:
   ```
-  $ docker compose down electrs
+  $ docker compose down electrumserver
   > [+] Running 2/1
   > ✔ Container mobybolt_electrs  Removed
   ```
@@ -622,7 +622,7 @@ Follow the next steps to uninstall electrs.
 ## Remove the container
 
 ```
-$ docker compose down electrs
+$ docker compose down electrumserver
 > [+] Running 2/1
 > ✔ Container mobybolt_electrs  Removed
 > ...
