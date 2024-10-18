@@ -231,7 +231,7 @@ BTCEXP_ADDRESS_API=electrum
 # This variable was formerly named BTCEXP_ELECTRUMX_SERVERS and that name still works.
 #
 # Default: none
-BTCEXP_ELECTRUM_SERVERS=tcp://fulcrum:50001
+BTCEXP_ELECTRUM_SERVERS=tcp://electrumserver:50001
 
 
 # Whether to use the Electrum server as an external txindex.
@@ -435,8 +435,8 @@ services:
         BTCEXP_UID: ${BTCEXP_UID}
     container_name: ${COMPOSE_PROJECT_NAME}_btcrpcexplorer
     depends_on:
-      bitcoin:
-        condition: service_healthy
+      electrumserver:
+        condition: service_started
     expose:
       - "3002"
     healthcheck:
