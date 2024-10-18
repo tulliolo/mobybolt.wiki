@@ -366,7 +366,7 @@ $ docker compose config --quiet && printf "OK\n" || printf "ERROR\n"
 Let's build the fulcrum image by typing:
 
 ```
-$ docker compose build fulcrum
+$ docker compose build electrumserver
 ```
 
 Check for a new image called `mobybolt/fulcrum:<version>`:
@@ -381,7 +381,7 @@ $ docker images | grep fulcrum
 Run the following command and check the output:
 
 ```
-$ docker compose up -d fulcrum
+$ docker compose up -d electrumserver
 > [+] Running 2/2
 > ✔ Volume "mobybolt_fulcrum-data"  Created
 > ✔ Container mobybolt_fulcrum      Started
@@ -422,7 +422,7 @@ Fulcrum will now index the whole Bitcoin blockchain so that it can provide all n
 
 * Remove Fulcrum container:
   ```
-  $ docker compose down fulcrum
+  $ docker compose down electrumserver
   > [+] Running 2/1
   > ✔ Container mobybolt_fulcrum  Removed
   ```
@@ -681,7 +681,7 @@ Follow the next steps to uninstall fulcrum.
 ## Remove the container
 
 ```
-$ docker compose down fulcrum
+$ docker compose down electrumserver
 > [+] Running 2/1
 > ✔ Container mobybolt_fulcrum  Removed
 > ...
