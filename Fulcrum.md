@@ -293,7 +293,7 @@ $ nano fulcrum/docker-compose.yml
 
 ```MiniYaml
 services:
-  fulcrum:
+  electrumserver:
     build:
       context: .
       args:
